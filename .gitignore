@@ -1,0 +1,30 @@
+# Per-machine skill indexes
+/.atl/skill-registry.md
+/.atl/.skill-registry.cache.json
+
+# Local Spec Kit Python bytecode
+/.specify/scripts/python/__pycache__/
+
+# Local settings and build artifacts
+.env
+.env.*
+!.env.example
+*.exe
+*.test
+*.out
+node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+*.tsbuildinfo
+*.log
+*.tmp
+*.swp
+vendor/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

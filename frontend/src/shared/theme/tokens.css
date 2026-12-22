@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --font-access: system-ui, sans-serif;
+  --spacing-access-stack: 1rem;
+  --spacing-access-control: 2.875rem;
+  --color-access-ink: #172b3a;
+  --color-access-border: #758692;
+  --color-access-muted: #eef4f7;
+  --color-access-primary: #174f67;
+  --color-access-primary-hover: #103d52;
+  --color-access-focus: #075985;
+  --color-access-danger: #a32127;
+  --color-access-danger-hover: #851a20;
+  --color-access-error-bg: #fff1ef;
+  --color-access-success: #146140;
+  --color-access-success-bg: #e8f8ed;
+}

@@ -1,0 +1,50 @@
+{
+  "start": "2026-12-16T09:00:00-05:00",
+  "owner": { "email": "owner@example.invalid" },
+  "clients": {
+    "visitor": { "role": "visitor", "ip": "192.0.2.1" },
+    "owner": { "role": "admin", "ip": "192.0.2.2" },
+    "phone101": { "role": "unit", "unit": "101", "ip": "192.0.2.10" },
+    "laptop101": { "role": "unit", "unit": "101", "ip": "192.0.2.10" },
+    "phone102": { "role": "unit", "unit": "102", "ip": "192.0.2.20" }
+  },
+  "units": {
+    "101": {
+      "username": "PROP001-DEP101",
+      "publishedTitle": "Courtyard studio",
+      "pendingTitle": "Renovated courtyard studio"
+    },
+    "102": {
+      "username": "PROP001-DEP102",
+      "publishedTitle": null,
+      "pendingTitle": "Garden studio"
+    }
+  },
+  "stays": {
+    "alex": {
+      "id": "stay-101-a", "unit": "101", "occupant": "Alex",
+      "moveIn": "2026-12-01", "moveOut": null
+    },
+    "formerAlex": {
+      "id": "stay-101-a", "unit": "101", "occupant": "Alex",
+      "moveIn": "2026-12-01", "moveOut": "2026-12-12"
+    },
+    "sam": {
+      "id": "stay-101-b", "unit": "101", "occupant": "Sam",
+      "moveIn": "2026-12-14", "moveOut": null
+    },
+    "lee": {
+      "id": "stay-102-a", "unit": "102", "occupant": "Lee",
+      "moveIn": "2026-11-01", "moveOut": null
+    }
+  },
+  "scenarios": {
+    "access": ["alex", "lee"],
+    "handover": ["alex", "lee"],
+    "isolation": ["formerAlex", "sam", "lee"],
+    "devices": ["alex", "lee"],
+    "help": ["alex", "lee"],
+    "vacant": ["lee"],
+    "deferred": ["lee"]
+  }
+}
