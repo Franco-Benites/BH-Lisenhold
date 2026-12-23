@@ -12,6 +12,8 @@
 *.exe
 *.test
 *.out
+backend/$cov
+backend/$covFile
 node_modules/
 dist/
 build/
