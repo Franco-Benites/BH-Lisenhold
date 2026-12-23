@@ -1,22 +1,22 @@
 package main
 
 import (
-	"context"
 	"encoding/json"
-	"errors"
-	"regexp"
 	"strconv"
 	"strings"
 	"time"
 	"unicode"
+
+	"github.com/Franco-Benites/BH-Lisenhold/backend/internal/adapters/security"
 )
 
 type identityConfig struct {
 	serverConfig
-	turnstile                  turnstileConfig
-	passwordKeyRef, seedKeyRef string
-	limits                     signInLimits
-	passwordWork               *passwordLimiter
+	turnstile                      turnstileConfig
+	passwordKeyRef, seedKeyRef     string
+	passwordPrevious, seedPrevious []string
+	limits                         signInLimits
+	passwordWork                   *security.PasswordWorkPool
 }
 
 type turnstileConfig struct {
@@ -65,6 +65,20 @@ func (r *settingsReader) required(key string) string {
 	return value
 }
 
+func (r *settingsReader) references(key string) []string {
+	raw := r.getenv(key)
+	if raw == "" {
+		return nil
+	}
+	refs := strings.Split(raw, ",")
+	for _, ref := range refs {
+		if ref == "" || strings.ContainsAny(ref, "<>") || strings.IndexFunc(ref, unicode.IsSpace) >= 0 || strings.IndexFunc(ref, unicode.IsControl) >= 0 {
+			r.invalid(key)
+		}
+	}
+	return refs
+}
+
 func (r *settingsReader) count(key string, fallback, minimum int) int {
 	raw := r.getenv(key)
 	if raw == "" && fallback >= minimum {
@@ -98,8 +112,6 @@ func (r *settingsReader) proofLimit(stage string) proofLimit {
 	}
 }
 
-var widgetAction = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
-
 func loadIdentityConfig(getenv func(string) string, now func() time.Time) (*identityConfig, error) {
 	server, err := loadServerConfig(getenv, now)
 	if err != nil {
@@ -107,9 +119,11 @@ func loadIdentityConfig(getenv func(string) string, now func() time.Time) (*iden
 	}
 	r := settingsReader{getenv: getenv}
 	cfg := &identityConfig{
-		serverConfig:   server,
-		passwordKeyRef: r.required("UNIT_PASSWORD_KEY_REF"),
-		seedKeyRef:     r.required("AUTHENTICATOR_SEED_KEY_REF"),
+		serverConfig:     server,
+		passwordKeyRef:   r.required("UNIT_PASSWORD_KEY_REF"),
+		seedKeyRef:       r.required("AUTHENTICATOR_SEED_KEY_REF"),
+		passwordPrevious: r.references("UNIT_PASSWORD_PREVIOUS_KEY_REFS"),
+		seedPrevious:     r.references("AUTHENTICATOR_SEED_PREVIOUS_KEY_REFS"),
 		turnstile: turnstileConfig{
 			hostname:    r.required("TURNSTILE_HOSTNAME"),
 			adminAction: r.required("TURNSTILE_ADMIN_ACTION"),
@@ -132,10 +146,13 @@ func loadIdentityConfig(getenv func(string) string, now func() time.Time) (*iden
 		}
 	}
 	widget := cfg.turnstile
+	if widget.timeout > 3*time.Second {
+		r.invalid("TURNSTILE_TIMEOUT")
+	}
 	if widget.hostname != server.origin.Hostname() {
 		r.invalid("TURNSTILE_HOSTNAME")
 	}
-	if !widgetAction.MatchString(widget.adminAction) || !widgetAction.MatchString(widget.unitAction) || widget.adminAction == widget.unitAction {
+	if widget.adminAction != "admin_sign_in" || widget.unitAction != "unit_sign_in" {
 		r.invalid("TURNSTILE_ADMIN_ACTION / TURNSTILE_UNIT_ACTION")
 	}
 	for _, key := range []string{"VITE_TURNSTILE_SECRET", "VITE_UNIT_PASSWORD_KEY", "VITE_AUTHENTICATOR_SEED_KEY"} {
@@ -145,6 +162,13 @@ func loadIdentityConfig(getenv func(string) string, now func() time.Time) (*iden
 	}
 	if cfg.passwordKeyRef == cfg.seedKeyRef || widget.secretRef == cfg.passwordKeyRef || widget.secretRef == cfg.seedKeyRef {
 		r.invalid("distinct server key references")
+	}
+	seen := map[string]bool{cfg.passwordKeyRef: true, cfg.seedKeyRef: true, widget.secretRef: true, widget.siteKey: true}
+	for _, ref := range append(append([]string(nil), cfg.passwordPrevious...), cfg.seedPrevious...) {
+		if seen[ref] {
+			r.invalid("distinct server key references")
+		}
+		seen[ref] = true
 	}
 	if widget.siteKey == widget.secretRef || widget.siteKey == cfg.passwordKeyRef || widget.siteKey == cfg.seedKeyRef {
 		r.invalid("VITE_TURNSTILE_SITE_KEY")
@@ -161,60 +185,6 @@ func loadIdentityConfig(getenv func(string) string, now func() time.Time) (*iden
 	if r.err != nil {
 		return nil, r.err
 	}
-	cfg.passwordWork = &passwordLimiter{
-		active:  make(chan struct{}, workers),
-		waiting: make(chan struct{}, queue),
-		maxWait: wait,
-	}
+	cfg.passwordWork = security.NewPasswordWorkPool(workers, queue, wait)
 	return cfg, nil
-}
-
-var errPasswordCapacity = errors.New("password work capacity exhausted")
-
-type passwordLimiter struct {
-	active, waiting chan struct{}
-	maxWait         time.Duration
-}
-
-// Do admits work before hashing memory is allocated. Cancellation stops a
-// pending call, but a running hash owns its slot until the callback returns.
-func (l *passwordLimiter) Do(ctx context.Context, work func() error) error {
-	if err := ctx.Err(); err != nil {
-		return err
-	}
-	select {
-	case l.active <- struct{}{}:
-	default:
-		if err := l.wait(ctx); err != nil {
-			return err
-		}
-	}
-	defer func() { <-l.active }()
-	if err := ctx.Err(); err != nil {
-		return err
-	}
-	return work()
-}
-
-func (l *passwordLimiter) wait(ctx context.Context) error {
-	select {
-	case l.waiting <- struct{}{}:
-		defer func() { <-l.waiting }()
-	default:
-		return errPasswordCapacity
-	}
-	wait, cancel := context.WithTimeout(ctx, l.maxWait)
-	defer cancel()
-	select {
-	case l.active <- struct{}{}:
-		if wait.Err() == nil {
-			return nil
-		}
-		<-l.active
-	case <-wait.Done():
-	}
-	if err := ctx.Err(); err != nil {
-		return err
-	}
-	return errPasswordCapacity
 }

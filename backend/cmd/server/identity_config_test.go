@@ -6,10 +6,11 @@ import (
 	"errors"
 	"maps"
 	"net/url"
-	"runtime"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/Franco-Benites/BH-Lisenhold/backend/internal/adapters/security"
 )
 
 func identityTestSettings() map[string]string {
@@ -113,7 +114,9 @@ func TestIdentityConfigRejectsUnsafeSettings(t *testing.T) {
 		{"missing hostname", "TURNSTILE_HOSTNAME", ""},
 		{"missing widget action", "TURNSTILE_UNIT_ACTION", ""},
 		{"same widget action", "TURNSTILE_ADMIN_ACTION", "unit_sign_in"},
+		{"unsupported widget action", "TURNSTILE_ADMIN_ACTION", "other_action"},
 		{"invalid provider timeout", "TURNSTILE_TIMEOUT", "0s"},
+		{"excessive provider timeout", "TURNSTILE_TIMEOUT", "4s"},
 		{"missing public key", "VITE_TURNSTILE_SITE_KEY", ""},
 		{"blank provider secret", "TURNSTILE_SECRET_REF", "  "},
 		{"unicode blank password key", "UNIT_PASSWORD_KEY_REF", "\u00a0"},
@@ -255,7 +258,7 @@ func TestIdentityProcessSharesPasswordCapacity(t *testing.T) {
 	running, stop := context.WithCancel(ctx)
 	defer stop()
 	go func() {
-		finished <- login.passwordWork.Do(running, func() error {
+		finished <- login.passwordWork.Run(running, func() error {
 			close(started)
 			select {
 			case <-release:
@@ -272,15 +275,15 @@ func TestIdentityProcessSharesPasswordCapacity(t *testing.T) {
 	}
 	// A canceled caller cannot free the memory of a hash still in progress.
 	stop()
-	err = history.passwordWork.Do(ctx, func() error {
+	err = history.passwordWork.Run(ctx, func() error {
 		t.Error("history check bypassed the busy login worker")
 		return nil
 	})
 	close(release)
-	if !errors.Is(err, errPasswordCapacity) || !errors.Is(<-finished, failure) {
+	if !errors.Is(err, security.ErrPasswordCapacity) || !errors.Is(<-finished, failure) {
 		t.Fatal("expected immediate overload and the original worker failure")
 	}
-	if err := history.passwordWork.Do(ctx, func() error { return nil }); err != nil {
+	if err := history.passwordWork.Run(ctx, func() error { return nil }); err != nil {
 		t.Fatal("worker capacity was not released")
 	}
 }
@@ -295,7 +298,7 @@ func TestIdentityPasswordQueueCancellation(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
-	run := cfg.passwordWork.Do
+	run := cfg.passwordWork.Run
 	queued := func(waiter context.Context) <-chan error {
 		t.Helper()
 		result := make(chan error, 1)
@@ -303,11 +306,8 @@ func TestIdentityPasswordQueueCancellation(t *testing.T) {
 			result <- run(waiter, func() error { return nil })
 		}()
 		// Synchronize with admission without depending on scheduler delays.
-		for len(cfg.passwordWork.waiting) == 0 {
-			if ctx.Err() != nil {
-				t.Fatal("work did not enter the queue")
-			}
-			runtime.Gosched()
+		if err := cfg.passwordWork.WaitQueued(ctx, 1); err != nil {
+			t.Fatal("work did not enter the queue")
 		}
 		return result
 	}
@@ -316,7 +316,7 @@ func TestIdentityPasswordQueueCancellation(t *testing.T) {
 		waiter, stop := context.WithCancel(ctx)
 		defer stop()
 		pending := queued(waiter)
-		if err := run(ctx, func() error { return nil }); !errors.Is(err, errPasswordCapacity) {
+		if err := run(ctx, func() error { return nil }); !errors.Is(err, security.ErrPasswordCapacity) {
 			t.Fatal("expected overflow while the queue is full")
 		}
 		stop()
@@ -342,7 +342,7 @@ func TestIdentityPasswordQueueDeadline(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
-	run := cfg.passwordWork.Do
+	run := cfg.passwordWork.Run
 	err = run(ctx, func() error {
 		return run(ctx, func() error {
 			never := func() error { t.Fatal("unadmitted work ran"); return nil }
@@ -352,7 +352,7 @@ func TestIdentityPasswordQueueDeadline(t *testing.T) {
 				t.Fatal("cancellation must be preserved")
 			}
 			start := time.Now()
-			if !errors.Is(run(ctx, never), errPasswordCapacity) || time.Since(start) < 5*time.Millisecond {
+			if !errors.Is(run(ctx, never), security.ErrPasswordCapacity) || time.Since(start) < 5*time.Millisecond {
 				t.Fatal("queued work must respect the configured wait")
 			}
 			return nil
