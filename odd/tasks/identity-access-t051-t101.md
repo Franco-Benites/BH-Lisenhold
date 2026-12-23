@@ -14,7 +14,7 @@ S2 — The authoritative requirements, acceptance criteria and examples are the 
 - [X] T052 | S2 | delegated | verified
 - [X] T053 | S2 | delegated | verified; single activity on selected unit, lifecycle fixtures pass
 - [X] T054 | S2 | delegated | verified
-- [ ] T055 | S2 | delegated | in progress
+- [ ] T055 | S2 | delegated | partial: the task's named adapter test file is absent; rollback/snapshot and composed catalog tests exist at the PostgreSQL/server paths recorded in quickstart; PG17 rerun and real 003 registration caller remain pending
 - [X] T056 | S2 | delegated | verified: HTTP command tests cover first assignment, explicit closure, stale version/stay, orphan date, current/retired password rejection, overloaded work without commits and secret-free no-store responses; admin and application Go suites passed
 - [X] T057 | S2 | delegated | verified: Lima date boundaries, blank/cleared name, same-day close and successor; A→B→A is rejected per unit while 102 remains independent; invalid dates commit nothing; domain/application Go tests pass
 - [ ] T058 | S2 | delegated | in progress: integration coverage exists, but the latest tagged PostgreSQL suite is unavailable without PG17/test DB
@@ -158,3 +158,5 @@ L45 — 2026-12-23: Refreshed T100's backend non-integration checks: `go test -c
 L46 — 2026-12-23: T059's closure browser fixture now takes the phone offline before closure and verifies the first session check after reconnect returns 401. The focused six-test handover suite passed, then typecheck and all 41 Playwright tests passed. Future notification delivery and live 003 behavior remain unverified. T059 stays partial. Risk: none (E2E fixture and evidence only).
 
 L47 — 2026-12-23: T081's application test now verifies that single-device revocation forwards the exact unit/stay/device tuple and bulk revocation forwards the same unit/stay with an empty device and `all=true`. The focused application and admin HTTP tests and full `go test -count=1 ./...` passed. T081 remains partial for PostgreSQL persistence proof and the absent future-delivery caller. Risk: none (application test only).
+
+L48 — 2026-12-23: Corrected T055's stale test path: `backend/internal/adapters/identity/provisioning_test.go` is absent. The current username, registration rollback/snapshot, public preview and occupancy tests are in the `stay_test.go`, `registry_integration_test.go`, `provision_integration_test.go`, `identity_catalog_integration_test.go` and composed `TestProductionCatalogWithPostgres` paths recorded in quickstart. T055 remains partial until tagged PostgreSQL 17 and actual 003 registration checks run. Risk: none (task and evidence documentation only).
