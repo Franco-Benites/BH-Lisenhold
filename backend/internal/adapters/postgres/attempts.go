@@ -2,7 +2,6 @@ package postgres
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/binary"
 	"encoding/hex"
 	"errors"
@@ -181,11 +180,7 @@ func NewAttemptRepository(pool *pgxpool.Pool, policy LimitPolicy) (*AttemptRepos
 // normalized identifier. Unknown identifiers produce keys indistinguishable from
 // real accounts without disclosing existence.
 func AccountLimitKey(role domain.Role, normalizedIdentifier string) []byte {
-	h := sha256.New()
-	writeKeyPart(h, "bh-lisenhold:limit:v1")
-	writeKeyPart(h, string(role))
-	writeKeyPart(h, normalizedIdentifier)
-	return h.Sum(nil)
+	return domain.PasswordLimitKey(role, normalizedIdentifier)
 }
 
 func writeKeyPart(w io.Writer, value string) {
