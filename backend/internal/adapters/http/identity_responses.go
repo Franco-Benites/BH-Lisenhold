@@ -55,8 +55,8 @@ func WriteIdentityFailure(w http.ResponseWriter, err error) {
 			wait = proof.RetryAfter
 		}
 		seconds := int64((wait + time.Second - 1) / time.Second)
-		if seconds < 1 {
-			seconds = 1
+		if seconds < 0 {
+			seconds = 0
 		}
 		w.Header().Set("Retry-After", strconv.FormatInt(seconds, 10))
 	}
