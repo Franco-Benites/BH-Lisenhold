@@ -301,7 +301,7 @@ test('handover dates are inclusive and retired passwords stay scoped to one unit
   } finally { await browser.close() }
 })
 
-test('closing a stay revokes both prior clients, preserves unit 102 and blocks vacant sign-in', async ({ playwright }) => {
+test('closing a stay revokes connected and offline clients, preserves unit 102 and blocks vacant sign-in', async ({ playwright }) => {
   const files = await buildIdentityApp()
   const browser = await launchBrowser(playwright.chromium, {})
   const username = (unit: string) => `PROP001-DEP${unit}`
@@ -386,6 +386,7 @@ test('closing a stay revokes both prior clients, preserves unit 102 and blocks v
       await expect(owner.page.getByText(`${username('101')} — Occupied`)).toBeVisible()
       await expect(owner.page.getByRole('listitem').filter({ hasText: 'Phone' })).toBeVisible()
       await expect(owner.page.getByRole('listitem').filter({ hasText: 'Laptop' })).toBeVisible()
+      await phone.context.setOffline(true)
 
       await owner.page.getByLabel('End stay').check()
       await owner.page.getByLabel('New password').fill('synthetic-closure-password')
@@ -394,7 +395,10 @@ test('closing a stay revokes both prior clients, preserves unit 102 and blocks v
       await expect(owner.page.getByText('No signed-in devices.')).toBeVisible()
 
       for (const formerClient of [phone, laptop]) {
+        if (formerClient === phone) await phone.context.setOffline(false)
+        const sessionCheck = formerClient.page.waitForResponse(response => new URL(response.url()).pathname.endsWith('/auth/session'))
         await formerClient.page.reload()
+        expect((await sessionCheck).status()).toBe(401)
         await formerClient.page.locator('input[name="username"]').waitFor({ state: 'visible' })
         for (const oldPassword of ['synthetic-former-password', 'synthetic-closure-password']) {
           await formerClient.page.locator('input[name="username"]').fill(username('101'))

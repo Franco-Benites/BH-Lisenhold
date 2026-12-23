@@ -1370,6 +1370,8 @@ Frontend typechecking and 42 unit tests passed. The access and owner-recovery Pl
 
 ## T060–T062 username and stay transitions
 
+T059's closure fixture now disconnects the phone browser context before the owner closes the stay. On reconnect, the first `/auth/session` request returns 401 and the sign-in form replaces the former occupant view. `npm run test:e2e -- tests/e2e/identity-handover.spec.ts` passed all six focused tests, `npm run typecheck` passed, and the complete `npm run test:e2e` passed all 41 tests. This fixture still does not exercise real notification delivery; there is no future-delivery caller in this feature.
+
 `go test -count=1 ./internal/identity/domain ./internal/identity/application ./internal/adapters/postgres` and `go test -count=1 ./internal/adapters/http/admin` passed. Domain tests cover generated username formatting and rejection of missing/whitespace property codes and non-positive unit numbers, named and blank arrivals, inclusive stay dates, explicit departure confirmation and same-day succession. The provision adapter retains the supplied registry unit ID, and the registry request decoder rejects client-supplied identity/credential fields. Current and retired credential checks are scoped per unit; the admin HTTP boundary rejects stale stays and invalid dates before writes.
 
 ## T063–T070 application, persistence and handover status
@@ -1448,7 +1450,7 @@ The 46 numbered scenarios are reconciled below. "Partial" means the listed test 
 | 1 - Access and recovery | 12-14 | Partial: `owner-recovery.spec.ts` and PostgreSQL factor integration cover enrollment, single-use and replacement state. | Physical authenticator and complete real-browser/installed-app sequence. |
 | 1 - Access and recovery | 15 | Partial: PostgreSQL replacement cancellation/rollback coverage exists. | Full independent browser runs with actual enrollment and persistence. |
 | 1 - Access and recovery | 16 | Partial: limit boundary and retry tests exist. | Complete scenario in real browser and installed app with observed state. |
-| 2 - Handover and dates | 1-3 | Partial: PostgreSQL closure/revocation and concurrency coverage in `handover_integration_test.go`; `cmd/server/composition_integration_test.go` now exercises the composed owner routes. | Real client isolation and the full installed-app sequence. |
+| 2 - Handover and dates | 1-3 | Partial: PostgreSQL closure/revocation and concurrency coverage in `handover_integration_test.go`; `cmd/server/composition_integration_test.go` exercises composed owner routes; `identity-handover.spec.ts` disconnects a client during closure and verifies its first reconnected session check is 401. | Real client isolation, notification delivery and the full installed-app sequence. |
 | 2 - Handover and dates | 4, 7 | Partial: rejected commands and rollback state are checked in PostgreSQL and HTTP tests. | Full real-client cancellation and failed-write walkthrough. |
 | 2 - Handover and dates | 5-6 | Partial: domain and PostgreSQL tests cover vacant replacement and stay changes; the frontend catalog fixture reloads one public ID/revision from vacant to rented. | Actual published listing, real 003 consumer and live owner flow. |
 | 2 - Handover and dates | 8-9 | Partial: registry tests and the composed PostgreSQL host test cover deferral, stable username, rename and first named assignment. | Reopen and assign in the real 003 browser and installed app. |
