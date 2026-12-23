@@ -17,6 +17,38 @@ import (
 	"github.com/Franco-Benites/BH-Lisenhold/backend/internal/identity/domain"
 )
 
+func TestVerifierUsesConfiguredTotalBudget(t *testing.T) {
+	var calls atomic.Int32
+	client := &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		calls.Add(1)
+		<-r.Context().Done()
+		return nil, r.Context().Err()
+	})}
+	v := NewVerifierWithBudget("https://example.invalid/siteverify", "example.invalid", "synthetic-secret", client, 10*time.Millisecond)
+	if ok, err := v.Verify(context.Background(), "attempt", application.AdministratorSignIn, "synthetic-token"); ok || err == nil || calls.Load() != 1 {
+		t.Fatal("configured verification budget was not enforced")
+	}
+	v = NewVerifierWithBudget("https://example.invalid/siteverify", "example.invalid", "synthetic-secret", client, 0)
+	if ok, err := v.Verify(context.Background(), "attempt", application.AdministratorSignIn, "synthetic-token"); ok || err == nil || calls.Load() != 1 {
+		t.Fatal("invalid budget reached the provider")
+	}
+	v = NewVerifierWithBudget("https://example.invalid/siteverify", "example.invalid", "synthetic-secret", client, 4*time.Second)
+	if ok, err := v.Verify(context.Background(), "attempt", application.AdministratorSignIn, "synthetic-token"); ok || err == nil || calls.Load() != 1 {
+		t.Fatal("excessive budget reached the provider")
+	}
+}
+
+func TestVerifierAcceptsEquivalentIPv6Hostnames(t *testing.T) {
+	client := &http.Client{Transport: roundTripFunc(func(*http.Request) (*http.Response, error) {
+		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"application/json"}},
+			Body: io.NopCloser(strings.NewReader(`{"success":true,"hostname":"0:0:0:0:0:0:0:1","action":"admin_sign_in"}`))}, nil
+	})}
+	v := NewVerifier("https://example.invalid/siteverify", "::1", "synthetic-secret", client)
+	if ok, err := v.Verify(context.Background(), "attempt", application.AdministratorSignIn, "synthetic-token"); !ok || err != nil {
+		t.Fatal("equivalent IPv6 hostnames were rejected")
+	}
+}
+
 // NewVerifier(endpoint, hostname, secret, client) constructs the Siteverify adapter.
 func TestVerifyRequiresMatchingHostnameAndAction(t *testing.T) {
 	for _, tc := range []struct {

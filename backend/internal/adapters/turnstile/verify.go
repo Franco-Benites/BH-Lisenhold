@@ -71,6 +71,11 @@ var _ application.SignInVerifier = (*Verifier)(nil)
 // without mutating it and disables redirects so secrets and tokens are never
 // forwarded to another host.
 func NewVerifier(endpoint, hostname, secret string, client *http.Client) *Verifier {
+	return NewVerifierWithBudget(endpoint, hostname, secret, client, defaultBudget)
+}
+
+// NewVerifierWithBudget bounds the complete verification attempt, including retries.
+func NewVerifierWithBudget(endpoint, hostname, secret string, client *http.Client, budget time.Duration) *Verifier {
 	copied := &http.Client{}
 	if client != nil {
 		*copied = *client
@@ -78,13 +83,13 @@ func NewVerifier(endpoint, hostname, secret string, client *http.Client) *Verifi
 	copied.CheckRedirect = func(*http.Request, []*http.Request) error {
 		return http.ErrUseLastResponse
 	}
-	valid := isValidEndpoint(endpoint) && isValidHostname(hostname) && isValidSecret(secret)
+	valid := budget > 0 && budget <= defaultBudget && isValidEndpoint(endpoint) && isValidHostname(hostname) && isValidSecret(secret)
 	return &Verifier{
 		endpoint: endpoint,
 		hostname: strings.ToLower(hostname),
 		secret:   secret,
 		client:   copied,
-		budget:   defaultBudget,
+		budget:   budget,
 		cfgValid: valid,
 	}
 }
@@ -200,7 +205,7 @@ func (v *Verifier) evaluateResponse(parsed siteverifyResponse, wantAction string
 	if !parsed.hasHostname || parsed.hostname == "" || !parsed.hasAction || parsed.action == "" {
 		return false, false, ErrProviderUnavailable
 	}
-	if !isValidHostname(parsed.hostname) || !strings.EqualFold(parsed.hostname, v.hostname) {
+	if !isValidHostname(parsed.hostname) || !sameHostname(parsed.hostname, v.hostname) {
 		return false, false, nil
 	}
 	if parsed.action != wantAction {
@@ -424,6 +429,9 @@ func isValidHostname(host string) bool {
 	if len(host) == 0 || len(host) > 253 {
 		return false
 	}
+	if ip, err := netip.ParseAddr(host); err == nil {
+		return ip.Zone() == "" && !ip.Is4In6()
+	}
 	labels := strings.Split(host, ".")
 	for _, label := range labels {
 		if len(label) == 0 || len(label) > 63 {
@@ -440,6 +448,15 @@ func isValidHostname(host string) bool {
 		}
 	}
 	return true
+}
+
+func sameHostname(a, b string) bool {
+	first, errA := netip.ParseAddr(a)
+	second, errB := netip.ParseAddr(b)
+	if errA == nil && errB == nil {
+		return first == second
+	}
+	return strings.EqualFold(a, b)
 }
 
 func isValidSecret(secret string) bool {

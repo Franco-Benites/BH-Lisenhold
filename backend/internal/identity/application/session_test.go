@@ -2,111 +2,123 @@ package application
 
 import (
 	"context"
+	"encoding/hex"
+	"errors"
 	"testing"
 	"time"
+
+	"github.com/Franco-Benites/BH-Lisenhold/backend/internal/identity/domain"
 )
 
-// The session service owns deadline and renewal decisions; its repository is
-// supplied by the production implementation. All timestamps are UTC.
-func TestIndependentSessionLifetimes(t *testing.T) {
-	ctx := context.Background()
-	now := time.Date(2025, 1, 1, 9, 0, 0, 0, time.UTC)
-	svc := NewSessionService(NewMemorySessionRepository(), func() time.Time { return now })
-	admin, err := svc.SignInAdministrator(ctx, "owner")
-	if err != nil {
-		t.Fatal(err)
-	}
-	unit, err := svc.SignInUnit(ctx, "unit-101", "device-101")
-	if err != nil {
-		t.Fatal(err)
-	}
-	now = now.Add(40 * time.Minute)
-	if err := svc.RecordAdministratorAction(ctx, admin); err != nil {
-		t.Fatal(err)
-	}
-	now = time.Date(2025, 1, 1, 10, 39, 59, 0, time.UTC)
-	if err := svc.Authorize(ctx, admin); err != nil {
-		t.Fatalf("admin before deadline: %v", err)
-	}
-	if err := svc.Authorize(ctx, unit); err != nil {
-		t.Fatalf("unit before deadline: %v", err)
-	}
-	now = now.Add(time.Second)
-	if err := svc.Authorize(ctx, admin); err == nil {
-		t.Fatal("administrator remained active at idle deadline")
-	}
-	if err := svc.Authorize(ctx, unit); err != nil {
-		t.Fatalf("administrator expiry affected unit: %v", err)
-	}
-	now = time.Date(2025, 5, 1, 9, 0, 0, 0, time.UTC)
-	if err := svc.Authorize(ctx, unit); err != nil {
-		t.Fatalf("unit failed after 120 days: %v", err)
-	}
+type testSessionStore struct {
+	now      *time.Time
+	sessions map[string]SessionSnapshot
 }
 
-func TestUnitProofRenewalAndIndependentRevocation(t *testing.T) {
+func (s *testSessionStore) ResolveSession(_ context.Context, digest []byte) (SessionSnapshot, error) {
+	snapshot, ok := s.sessions[hex.EncodeToString(digest)]
+	if !ok || snapshot.Session.RevokedAt != nil {
+		return SessionSnapshot{}, ErrSessionRequired
+	}
+	if snapshot.Session.Role == domain.RoleAdministrator {
+		if err := snapshot.Session.CheckAdministratorAccess(*s.now); err != nil {
+			return SessionSnapshot{}, ErrSessionRequired
+		}
+		deadline, _ := snapshot.Session.IdleExpiresAt()
+		snapshot.IdleExpiresAt = &deadline
+	}
+	snapshot.ServerTime = *s.now
+	return snapshot, nil
+}
+func (s *testSessionStore) RecordActivity(ctx context.Context, digest []byte) (SessionSnapshot, error) {
+	state, err := s.ResolveSession(ctx, digest)
+	if err != nil {
+		return SessionSnapshot{}, err
+	}
+	state.Session, err = state.Session.RecordAdministratorAction(*s.now)
+	if err != nil {
+		return SessionSnapshot{}, err
+	}
+	s.sessions[hex.EncodeToString(digest)] = state
+	return s.ResolveSession(ctx, digest)
+}
+func (s *testSessionStore) SignOut(ctx context.Context, digest []byte) error {
+	state, err := s.ResolveSession(ctx, digest)
+	if err != nil {
+		return err
+	}
+	state.Session, err = state.Session.Revoke("sign_out", *s.now)
+	if err == nil {
+		s.sessions[hex.EncodeToString(digest)] = state
+	}
+	return err
+}
+
+func testBrowserSession(t *testing.T, store *testSessionStore, role domain.Role) string {
+	t.Helper()
+	token, digest, err := NewOpaqueToken(CryptoRandom, "session")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, binding, err := SessionCSRF(token)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var session domain.Session
+	scope := domain.UnitScope{UnitID: "unit", AccountID: "account", StayID: "stay"}
+	if role == domain.RoleAdministrator {
+		session, err = domain.NewAdministratorSession("admin-session", digest, binding, "owner", *store.now)
+	} else {
+		session, err = domain.NewUnitSession("unit-session", digest, binding, scope, "device", 1, *store.now)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	store.sessions[hex.EncodeToString(digest)] = SessionSnapshot{Session: session, Scope: scope,
+		Unit: UnitIdentityView{Username: "unit-101", Greeting: "Alex"}}
+	return token
+}
+
+func TestSessionReadsDoNotExtendIdleAndSignOutIsIndependent(t *testing.T) {
 	ctx := context.Background()
 	start := time.Date(2025, 1, 1, 9, 0, 0, 0, time.UTC)
 	now := start
-	svc := NewSessionService(NewMemorySessionRepository(), func() time.Time { return now })
-	unit, err := svc.SignInUnit(ctx, "unit-101", "device-101")
+	store := &testSessionStore{now: &now, sessions: map[string]SessionSnapshot{}}
+	svc, err := NewSessionService(store)
 	if err != nil {
 		t.Fatal(err)
 	}
-	// A request on day 399 returns the proof the browser should store.
-	now = start.AddDate(0, 0, 399)
-	renewed, err := svc.AccessUnit(ctx, unit)
-	if err != nil {
+	admin := testBrowserSession(t, store, domain.RoleAdministrator)
+	unit := testBrowserSession(t, store, domain.RoleUnit)
+	now = start.Add(40 * time.Minute)
+	view, err := svc.Current(ctx, admin)
+	if err != nil || !view.IdleExpiresAt.Equal(start.Add(time.Hour)) {
+		t.Fatalf("read: %+v %v", view, err)
+	}
+	if err := CheckCSRF(view, view.CSRF); err != nil {
 		t.Fatal(err)
 	}
-	if !renewed.ExpiresAt.After(unit.ExpiresAt) {
-		t.Fatal("access did not renew local proof")
+	if err := CheckCSRF(view, unit); !errors.Is(err, ErrInvalidCSRF) {
+		t.Fatal("accepted another token")
 	}
-	now = start.AddDate(0, 0, 401)
-	if _, err := svc.AccessUnit(ctx, renewed); err != nil {
-		t.Fatalf("renewed proof failed: %v", err)
-	}
-	if _, err := svc.AccessUnit(ctx, unit); err == nil {
-		t.Fatal("unrenewed local proof still accepted")
-	}
-	// Losing the browser proof must not revoke the underlying server session.
-	if err := svc.CheckUnitSession(ctx, unit.SessionID); err != nil {
-		t.Fatalf("local expiry ended server session: %v", err)
-	}
-	admin, err := svc.SignInAdministrator(ctx, "owner")
-	if err != nil {
+	if _, err := svc.RecordAdministratorAction(ctx, admin); err != nil {
 		t.Fatal(err)
 	}
-	if err := svc.Revoke(ctx, renewed); err != nil {
+	now = start.Add(100 * time.Minute)
+	if _, err := svc.RequireAdministrator(ctx, admin); !errors.Is(err, ErrSessionRequired) {
+		t.Fatalf("idle: %v", err)
+	}
+	now = start.AddDate(0, 4, 0)
+	if _, err := svc.ResolveCurrentStay(ctx, unit); err != nil {
+		t.Fatalf("unit: %v", err)
+	}
+	if _, err := svc.RequireAdministrator(ctx, unit); !errors.Is(err, ErrForbidden) {
+		t.Fatalf("role: %v", err)
+	}
+	if err := svc.SignOut(ctx, unit); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := svc.AccessUnit(ctx, renewed); err == nil {
-		t.Fatal("revoked unit allowed access")
-	}
-	if err := svc.Authorize(ctx, admin); err != nil {
-		t.Fatalf("unit revocation affected admin: %v", err)
-	}
-	if err := svc.SignOut(ctx, admin); err != nil {
-		t.Fatal(err)
-	}
-	if err := svc.Authorize(ctx, admin); err == nil {
-		t.Fatal("signed-out administrator allowed access")
-	}
-	unit2, err := svc.SignInUnit(ctx, "unit-101", "device-101")
-	if err != nil {
-		t.Fatal(err)
-	}
-	admin2, err := svc.SignInAdministrator(ctx, "owner")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := svc.SignOut(ctx, unit2); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := svc.AccessUnit(ctx, unit2); err == nil {
-		t.Fatal("signed-out unit allowed access")
-	}
-	if err := svc.Authorize(ctx, admin2); err != nil {
-		t.Fatalf("unit sign-out affected admin: %v", err)
+	if _, err := svc.Current(ctx, unit); !errors.Is(err, ErrSessionRequired) {
+		t.Fatalf("signed out: %v", err)
 	}
 }
