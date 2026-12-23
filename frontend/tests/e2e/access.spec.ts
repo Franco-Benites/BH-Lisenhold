@@ -110,6 +110,10 @@ function createIdentityAPI() {
       ownerIdleUntil = new Date(now.getTime() + 60 * 60 * 1000)
       return reply(200, { idle_expires_at: ownerIdleUntil.toISOString(), server_time: now.toISOString() })
     }
+    if (request.method() === 'GET' && url.pathname === '/api/v1/admin/authenticator') {
+      if (!hasSessionCookie(request, 'owner-session') || !ownerActive || now >= ownerIdleUntil) return reply(401, { code: 'session_required' })
+      return reply(200, { generation: 1, remaining_codes: 10 })
+    }
     if (request.method() === 'POST' && url.pathname === '/api/v1/auth/sign-out') {
       if (hasSessionCookie(request, 'owner-session')) ownerActive = false
       if (hasSessionCookie(request, 'unit-session')) unitActive = false
@@ -193,6 +197,7 @@ test('administrator password returns only a challenge before both factors succee
     const password = form.locator('input[name="password"]')
     await quickExpect(email).toBeVisible()
     await quickExpect(password).toBeVisible()
+    await quickExpect(page.getByRole('link', { name: 'Contact the owner for sign-in help' })).toHaveCount(0)
 
     await email.fill('owner@example.invalid')
     await password.fill('synthetic-owner-password')
@@ -257,6 +262,10 @@ test('unit form clears a wrong password, signs in without a factor, and rejects 
     const password = form.locator('input[name="password"]')
     await quickExpect(username).toBeVisible()
     await quickExpect(password).toBeVisible()
+    const help = page.getByRole('link', { name: 'Contact the owner for sign-in help' })
+    await quickExpect(help).toHaveAttribute('href', 'https://wa.me/15551234567')
+    expect((await help.getAttribute('href'))).not.toContain('PROP001-DEP101')
+    expect(api.calls.some(call => call.path.endsWith('/password/reveal'))).toBe(false)
 
     await username.fill('PROP001-DEP101')
     await password.fill('incorrect synthetic password')
@@ -412,6 +421,7 @@ test('a suspended owner tab revalidates on resume at the idle deadline', async (
     })
     await directFetch(page, '/api/v1/auth/admin/factor', 'POST', { attempt_id: 'synthetic-attempt', method: 'totp', code: '123456' })
     await page.reload()
+    await quickExpect(page.getByRole('heading', { name: 'Administrator', exact: true })).toBeVisible()
     api.setTime(new Date(startTime.getTime() + 40 * 60 * 1000))
     await directFetch(page, '/api/v1/admin/session/activity', 'POST', {})
     api.setTime(new Date(startTime.getTime() + 100 * 60 * 1000))
@@ -424,6 +434,8 @@ test('a suspended owner tab revalidates on resume at the idle deadline', async (
     })
     await quickExpect.poll(() => api.calls.filter(call => call.path === '/api/v1/auth/session').length).toBeGreaterThan(checksBeforeResume)
     expect((await directFetch(page, '/api/v1/auth/session')).status).toBe(401)
+    await quickExpect(page.getByRole('heading', { name: 'Administrator', exact: true })).toHaveCount(0)
+    await quickExpect(page.locator('input[name="email"]')).toBeVisible()
   } finally {
     await context.close()
   }

@@ -7,6 +7,8 @@ import (
 	"encoding/base64"
 	"errors"
 	"fmt"
+	"os"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -639,5 +641,128 @@ func TestPasswordWorkPoolRejectsSlotHandedOffAtOrAfterDeadline(t *testing.T) {
 				t.Fatalf("subsequent valid job: ran=%v err=%v", nextRan, err)
 			}
 		})
+	}
+}
+
+// TestConcurrentPasswordCapacityProbe measures the same production Argon2id
+// parameters used by sign-in and password-history checks. It is opt-in because
+// the result depends on the deployment's CPU and memory limits.
+func TestConcurrentPasswordCapacityProbe(t *testing.T) {
+	if os.Getenv("IDENTITY_CAPACITY_PROBE") != "1" {
+		t.Skip("set IDENTITY_CAPACITY_PROBE=1 to measure password work")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	credentials := NewCredentials(2, 8, 20*time.Second)
+	passwords := []string{"current synthetic password", "retired synthetic one", "retired synthetic two"}
+	verifiers := make([]application.PasswordVerifier, len(passwords))
+	for i, password := range passwords {
+		var err error
+		verifiers[i], err = credentials.Hash(ctx, []byte(password))
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer clear(verifiers[i])
+	}
+
+	runtime.GC()
+	var initial runtime.MemStats
+	runtime.ReadMemStats(&initial)
+	type memorySample struct{ heap, sys uint64 }
+	samples := make(chan memorySample, 1)
+	stop := make(chan struct{})
+	go func() {
+		ticker := time.NewTicker(2 * time.Millisecond)
+		defer ticker.Stop()
+		peak := memorySample{initial.HeapAlloc, initial.Sys}
+		for {
+			select {
+			case <-ticker.C:
+				var m runtime.MemStats
+				runtime.ReadMemStats(&m)
+				if m.HeapAlloc > peak.heap {
+					peak.heap = m.HeapAlloc
+				}
+				if m.Sys > peak.sys {
+					peak.sys = m.Sys
+				}
+			case <-stop:
+				samples <- peak
+				return
+			}
+		}
+	}()
+	type result struct {
+		kind    string
+		elapsed time.Duration
+		err     error
+	}
+	start := make(chan struct{})
+	results := make(chan result, 4)
+	for i := 0; i < 4; i++ {
+		history := i >= 2
+		go func() {
+			<-start
+			began := time.Now()
+			kind := "sign-in verification"
+			var failure error
+			if history {
+				kind = "full password history"
+				for _, verifier := range verifiers {
+					matched, err := credentials.Verify(ctx, []byte("new synthetic password"), verifier)
+					if err != nil || matched {
+						failure = fmt.Errorf("history verification: matched=%v err=%v", matched, err)
+						break
+					}
+				}
+			} else {
+				matched, err := credentials.Verify(ctx, []byte(passwords[0]), verifiers[0])
+				if err != nil || !matched {
+					failure = fmt.Errorf("sign-in verification: matched=%v err=%v", matched, err)
+				}
+			}
+			results <- result{kind, time.Since(began), failure}
+		}()
+	}
+	close(start)
+	for i := 0; i < 4; i++ {
+		r := <-results
+		t.Logf("%s latency=%s", r.kind, r.elapsed)
+		if r.err != nil {
+			t.Error(r.err)
+		}
+	}
+	close(stop)
+	peak := <-samples
+	t.Logf("workers=2 queue=8 peak_heap_alloc_bytes=%d peak_go_sys_bytes=%d", peak.heap, peak.sys)
+}
+
+func TestUnitPasswordBackupRestoreRequiresMatchingKeyVersions(t *testing.T) {
+	ctx := context.Background()
+	oldKey := bytes.Repeat([]byte{1}, 32)
+	newKey := bytes.Repeat([]byte{2}, 32)
+	old := NewUnitPasswordCipher("old", map[string][]byte{"old": oldKey}, "unit-password")
+	rotated := NewUnitPasswordCipher("new", map[string][]byte{"old": oldKey, "new": newKey}, "unit-password")
+	withoutOld := NewUnitPasswordCipher("new", map[string][]byte{"new": newKey}, "unit-password")
+	backup, err := old.Encrypt(ctx, "unit-a", 3, []byte("synthetic backup password"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain, err := rotated.Decrypt(ctx, "unit-a", 3, backup)
+	if err != nil || string(plain) != "synthetic backup password" {
+		t.Fatalf("restore with retained key failed: %v", err)
+	}
+	clear(plain)
+	plain, err = withoutOld.Decrypt(ctx, "unit-a", 3, backup)
+	if err == nil || len(plain) != 0 {
+		t.Fatal("restore without the backup key disclosed plaintext")
+	}
+	current, err := rotated.Encrypt(ctx, "unit-a", 4, []byte("synthetic current password"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain, err = old.Decrypt(ctx, "unit-a", 4, current)
+	if err == nil || len(plain) != 0 {
+		t.Fatal("old key unexpectedly restored the rotated credential")
 	}
 }

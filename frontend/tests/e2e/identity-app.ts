@@ -17,6 +17,7 @@ export async function buildIdentityApp() {
       define: {
         'import.meta.env.VITE_APP_ORIGIN': JSON.stringify(identityOrigin),
         'import.meta.env.VITE_TURNSTILE_SITE_KEY': JSON.stringify('synthetic-site-key'),
+        'import.meta.env.VITE_OWNER_WHATSAPP': JSON.stringify('15551234567'),
       },
       build: { write: false },
     })

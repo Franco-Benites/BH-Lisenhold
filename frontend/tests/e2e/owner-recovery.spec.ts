@@ -115,8 +115,12 @@ function createRecoveryAPI() {
     calls.push({ method: request.method(), path: url.pathname, fieldNames: Object.keys(input).sort() })
     const reply = (status: number, body?: unknown, headers?: Record<string, string>): ApiReply => ({ status, body, headers })
 
+    if (request.method() === 'GET' && url.pathname === '/api/v1/auth/context') {
+      return reply(200, { csrf_token: 'synthetic-csrf' })
+    }
+
     if (request.method() === 'POST' && url.pathname === '/api/v1/auth/setup/enrollments') {
-      if (!setupAuthorizationAvailable || !requestHasCookie(request, '__Host-fixture-setup', 'synthetic')) {
+      if (!setupAuthorizationAvailable || request.headers()['authorization'] !== 'Setup synthetic-setup-authorization') {
         return reply(403, { code: 'forbidden' })
       }
       if (generation !== 0 || pending) return reply(409, { code: 'stale_enrollment' })
@@ -267,7 +271,7 @@ async function directFetch(page: Page, path: string, method = 'GET', body?: unkn
   return page.evaluate(async ({ path, method, body }) => {
     const response = await fetch(path, {
       method,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json', 'X-CSRF-Token': 'synthetic-csrf' },
+      headers: body === undefined ? undefined : { 'Content-Type': 'application/json', 'X-CSRF-Token': 'synthetic-csrf', ...(path === '/api/v1/auth/setup/enrollments' ? { Authorization: 'Setup synthetic-setup-authorization' } : {}) },
       body: body === undefined ? undefined : JSON.stringify(body),
     })
     return { status: response.status, body: response.status === 204 ? null : await response.json() as Record<string, unknown> }
@@ -339,8 +343,9 @@ test('initial enrollment displays ten distinct codes once and then permits the f
   const { context, page } = await open('/admin', api)
   try {
     await api.installSetupContext(context)
-    await page.reload()
+    await page.goto(identityOrigin + '/admin/setup')
     await quickExpect(page.locator('form')).toHaveCount(1)
+    await page.locator('input[type="password"]').fill('synthetic-setup-authorization')
     const setupResponse = await submitForm(page, '/api/v1/auth/setup/enrollments')
     expect(setupResponse.status()).toBe(201)
     expect((await context.cookies(identityOrigin)).some(item => item.name === '__Host-session')).toBe(false)
@@ -408,6 +413,7 @@ test('recovery codes are single-use and replacement retires the old generation',
     expect(api.remainingCodes()).toBe(9)
 
     await page.locator('input[name="code"]').fill(api.pendingCode())
+    const pendingCode = api.pendingCode()
     const confirmed = await submitForm(page, `/api/v1/admin/authenticator/enrollments/${api.pendingID()}/confirm`)
     expect(confirmed.status()).toBe(200)
     expect(api.generation()).toBe(2)
@@ -416,7 +422,7 @@ test('recovery codes are single-use and replacement retires the old generation',
     const setCount = api.issueSetCount()
     const enrollmentID = api.pendingID()
     await page.getByRole('button', { name: 'Close' }).click()
-    const replay = await directFetch(page, `/api/v1/admin/authenticator/enrollments/${enrollmentID}/confirm`, 'POST', { code: api.pendingCode() })
+    const replay = await directFetch(page, `/api/v1/admin/authenticator/enrollments/${enrollmentID}/confirm`, 'POST', { code: pendingCode })
     expect(replay.status).toBe(409)
     expect(api.issueSetCount()).toBe(setCount)
 

@@ -25,10 +25,15 @@ func NewMeHandler(guard *identityhttp.SessionGuard) http.Handler {
 			identityhttp.WriteIdentityFailure(w, application.ErrInvalidSignIn)
 			return
 		}
+		unitView, err := application.CurrentUnitView(view)
+		if err != nil {
+			identityhttp.WriteIdentityFailure(w, err)
+			return
+		}
 		guard.RenewUnitCookies(w, r, view, token)
 		identityhttp.WriteIdentityJSON(w, http.StatusOK, struct {
 			Username string `json:"username"`
 			Greeting string `json:"greeting,omitempty"`
-		}{view.Unit.Username, view.Unit.Greeting})
+		}{unitView.Username, unitView.Greeting})
 	})
 }

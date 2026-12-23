@@ -58,13 +58,11 @@ func RunIdentityMigrations(dsn, schema string, integrated bool, apply func(strin
 	if _, err := identityTestTarget(dsn, schema); err != nil {
 		return err
 	}
-	registry := "testdata/identity_registry.sql"
+	files := []string{"002_00_unit_registry.sql", "002_01_owner.sql", "002_02_unit_accounts.sql", "002_03_stays.sql", "002_04_access.sql"}
 	if integrated {
-		registry = "003_01_registry.sql"
+		files = append(files, "003_01_registry.sql")
 	}
-	for _, file := range []string{
-		registry, "002_01_owner.sql", "002_02_unit_accounts.sql", "002_03_stays.sql", "002_04_access.sql",
-	} {
+	for _, file := range files {
 		if err := apply(file); err != nil {
 			return fmt.Errorf("apply %s: %w", file, err)
 		}
@@ -224,7 +222,7 @@ func (db *IdentityTestDB) dropSchema(ctx context.Context, tx pgx.Tx) error {
 	// A trigger in another schema must still prevent cleanup.
 	if _, err := tx.Exec(ctx, "DROP FUNCTION IF EXISTS "+quoted+".reject_unit_identity_change(), "+
 		quoted+".check_unit_retirement(), "+quoted+".check_stay_unlink_time(), "+
-		quoted+".check_replacement_proof(), "+quoted+".guard_widget_reservation() RESTRICT"); err != nil {
+		quoted+".check_replacement_proof(), "+quoted+".guard_widget_reservation(), "+quoted+".preserve_registry_identity() RESTRICT"); err != nil {
 		return err
 	}
 	_, err = tx.Exec(ctx, "DROP SCHEMA "+quoted+" RESTRICT")

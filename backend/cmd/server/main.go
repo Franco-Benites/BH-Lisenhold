@@ -44,6 +44,22 @@ func newServerHandler(catalog, owner http.Handler, identity *identityRuntime) ht
 	mux.Handle("/api/v1/admin/authenticator/", identity.factors)
 	mux.Handle("/api/v1/admin/session/activity", identity.activity)
 	mux.Handle("/api/v1/unit/me", identity.me)
+	if identity.unitDevices != nil {
+		mux.Handle("/api/v1/admin/units/{unit_id}/devices", identity.unitDevices)
+		mux.Handle("/api/v1/admin/units/{unit_id}/devices/{device_id}/sign-out", identity.unitDevices)
+		mux.Handle("/api/v1/admin/units/{unit_id}/devices/sign-out", identity.unitDevices)
+		mux.Handle("/api/v1/admin/units/{unit_id}/sign-in-events", identity.unitDevices)
+	}
+	if identity.unitPassword != nil {
+		mux.Handle("/api/v1/admin/units/{unit_id}/password/reveal", identity.unitPassword)
+	}
+	if identity.unitCredentials != nil {
+		handler := *identity.unitCredentials
+		if owner != nil {
+			handler.Fallback = identity.OwnerOnly(owner)
+		}
+		mux.Handle("/api/v1/admin/units/", handler)
+	}
 	if owner != nil {
 		mux.Handle("/api/v1/admin/", identity.OwnerOnly(owner))
 	}
@@ -96,7 +112,7 @@ func runServer(ctx context.Context, ownerSetup bool, addr, cert, key string) err
 	}
 	ticker := time.NewTicker(5 * time.Second)
 	defer ticker.Stop()
-	recovery := newRecoveryHandler(ctx, newServerHandler(nil, nil, nil), func(attempt context.Context) (http.Handler, func(), error) {
+	recovery := newRecoveryHandler(ctx, newProductionHandler(nil, nil), func(attempt context.Context) (http.Handler, func(), error) {
 		identity, pool, err := openIdentity(attempt)
 		if err != nil {
 			return nil, nil, err
@@ -107,7 +123,7 @@ func runServer(ctx context.Context, ownerSetup bool, addr, cert, key string) err
 			defer close(done)
 			identity.cleanupLoop(cleanupCtx)
 		}()
-		return newServerHandler(nil, nil, identity), func() {
+		return newProductionHandler(pool, identity), func() {
 			stopCleanup()
 			<-done
 			pool.Close()

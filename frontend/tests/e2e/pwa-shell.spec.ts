@@ -17,25 +17,34 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => { await server?.close() })
 
-test('direct public QR links and private areas load separate shell views', async ({ playwright }) => {
+test('public shell is read only and private views validate the session', async ({ playwright }) => {
   const browser = await launchBrowser(playwright.chromium, { headless: true })
   try {
     const page = await browser.newPage({ serviceWorkers: 'block' })
     const apiRequests: string[] = []
     page.on('request', request => {
-      if (new URL(request.url()).pathname.startsWith('/api/')) apiRequests.push(request.url())
+      const path = new URL(request.url()).pathname
+      if (path.startsWith('/api/')) apiRequests.push(path)
     })
-    for (const [path, title] of [
-      ['/l/sample-patio', 'Public listing'],
-      ['/', 'Public catalog'],
-      ['/admin', 'Administrator area'],
-      ['/unit', 'Unit area'],
-      ['/unknown', 'Page not found'],
-    ]) {
-      await page.goto(origin + path)
-      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
-    }
+    await page.route('**/api/v1/auth/session', route => route.fulfill({ status: 401, contentType: 'application/json', body: '{"code":"unauthenticated"}' }))
+    await page.route('**/api/v1/auth/context', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{"csrf_token":"synthetic-context"}' }))
+    await page.goto(origin + '/l/sample-patio')
+    await expect(page.getByRole('heading', { name: 'Public listing', exact: true })).toBeVisible()
+    await page.goto(origin + '/')
+    await expect(page.getByRole('heading', { name: 'Public catalog', exact: true })).toBeVisible()
     expect(apiRequests).toEqual([])
+
+    await page.goto(origin + '/admin')
+    await expect(page.getByLabel('Email')).toBeVisible()
+    await page.goto(origin + '/unit')
+    await expect(page.getByLabel('Username')).toBeVisible()
+    await page.goto(origin + '/unknown')
+    await expect(page.getByRole('heading', { name: 'Page not found', exact: true })).toBeVisible()
+    expect(apiRequests).toEqual([
+      '/api/v1/auth/session', '/api/v1/auth/context',
+      '/api/v1/auth/session', '/api/v1/auth/context',
+    ])
+    expect(apiRequests.filter(path => path.endsWith('/auth/sign-in'))).toHaveLength(0)
   } finally { await browser.close() }
 })
 

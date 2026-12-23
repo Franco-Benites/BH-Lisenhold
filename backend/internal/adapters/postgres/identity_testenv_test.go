@@ -55,7 +55,7 @@ func TestIdentityMigrationStopsAtFirstFailure(t *testing.T) {
 		}
 		return nil
 	})
-	if !errors.Is(err, failure) || !slices.Equal(applied, []string{"003_01_registry.sql", "002_01_owner.sql"}) {
+	if !errors.Is(err, failure) || !slices.Equal(applied, []string{"002_00_unit_registry.sql", "002_01_owner.sql"}) {
 		t.Fatalf("expected stop at owner migration, got %v, %v", applied, err)
 	}
 }
@@ -66,8 +66,8 @@ func TestIdentityMigrationOrder(t *testing.T) {
 		integrated bool
 		first      string
 	}{
-		{"disposable identity fixture", false, "testdata/identity_registry.sql"},
-		{"shared registry", true, "003_01_registry.sql"},
+		{"identity registry key", false, "002_00_unit_registry.sql"},
+		{"shared registry", true, "002_00_unit_registry.sql"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var applied []string
@@ -76,6 +76,9 @@ func TestIdentityMigrationOrder(t *testing.T) {
 				return nil
 			})
 			want := []string{tc.first, "002_01_owner.sql", "002_02_unit_accounts.sql", "002_03_stays.sql", "002_04_access.sql"}
+			if tc.integrated {
+				want = append(want, "003_01_registry.sql")
+			}
 			if err != nil || !slices.Equal(applied, want) {
 				t.Fatalf("applied %v, error %v; want %v", applied, err, want)
 			}

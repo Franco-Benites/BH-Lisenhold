@@ -26,7 +26,12 @@ import (
 func runnerFixture(t *testing.T, ctx context.Context) (*IdentityTestDB, fstest.MapFS) {
 	t.Helper()
 	db := newIdentityFixture(t, ctx)
+	registry, err := os.ReadFile("../../../migrations/002_00_unit_registry.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
 	files := fstest.MapFS{
+		"002_00_unit_registry.sql": {Data: registry},
 		"002_01_owner.sql":         {Data: []byte("CREATE TABLE probe (unit_id uuid REFERENCES rental_units(id))")},
 		"002_02_unit_accounts.sql": {Data: []byte("ALTER TABLE probe ADD COLUMN note text")},
 		"002_03_stays.sql":         {Data: []byte("ALTER TABLE probe ALTER COLUMN note SET NOT NULL")},
@@ -90,7 +95,7 @@ func TestIdentityGuardedReset(t *testing.T) {
 	checkProbe(t, ctx, db, 0)
 	checkProbe(t, ctx, other, 1)
 
-	files["003_01_registry.sql"] = &fstest.MapFile{Data: []byte("CREATE TABLE rental_units (id uuid PRIMARY KEY, registry_marker boolean)")}
+	files["003_01_registry.sql"] = &fstest.MapFile{Data: []byte("ALTER TABLE rental_units ADD COLUMN registry_marker boolean")}
 	if err := db.ResetIntegrated(ctx); err != nil {
 		t.Fatal(err)
 	}
@@ -119,7 +124,7 @@ func TestIdentityGuardedResetWithTemporaryRegistry(t *testing.T) {
 			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 			defer cancel()
 			db, files := runnerFixture(t, ctx)
-			files["003_01_registry.sql"] = &fstest.MapFile{Data: []byte("CREATE TABLE rental_units (id uuid PRIMARY KEY)")}
+			files["003_01_registry.sql"] = &fstest.MapFile{Data: []byte("ALTER TABLE rental_units ADD COLUMN registry_marker boolean")}
 
 			// Keep a second session open to check that cleanup stays local.
 			peer, err := db.Pool.Acquire(ctx)

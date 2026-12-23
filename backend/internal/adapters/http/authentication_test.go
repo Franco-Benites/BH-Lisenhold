@@ -356,6 +356,7 @@ func TestUnitSessionAndFailureMapping(t *testing.T) {
 		{application.ErrInvalidCredentials, 401, "invalid_credentials"},
 		{application.ErrVerificationFailed, 403, "verification_failed"},
 		{application.ErrVerificationUnavailable, 503, "verification_unavailable"},
+		{application.ErrIdentityUnavailable, 503, "identity_unavailable"},
 		{application.ErrUnitVacant, 403, "unit_vacant"},
 		{&application.SignInLimitError{RetryAfter: 1500 * time.Millisecond}, 429, "try_later"},
 	} {

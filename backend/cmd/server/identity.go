@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	identityhttp "github.com/Franco-Benites/BH-Lisenhold/backend/internal/adapters/http"
@@ -86,6 +87,9 @@ type identityRuntime struct {
 	principals                  *identityadapter.PrincipalResolver
 	setup                       *application.OwnerSetupService
 	auth, factors, activity, me http.Handler
+	unitCredentials             *admin.UnitCredentialsHandler
+	unitDevices                 http.Handler
+	unitPassword                http.Handler
 	repository                  interface{ CleanupExpiredEnrollments(context.Context) error }
 	attempts                    interface {
 		CleanupExpired(context.Context, time.Time) (postgres.CleanupResult, error)
@@ -215,11 +219,26 @@ func newIdentityRuntime(ctx context.Context, cfg *identityConfig, pool *pgxpool.
 	if err != nil {
 		return nil, err
 	}
+	cipher := security.NewUnitPasswordCipher(passwordID, passwordKeys, "unit-password")
+	credentials := application.CredentialService{Store: postgres.CredentialStore{Pool: pool, Clock: clock}, Passwords: passwords, Cipher: cipher, Clock: clock, Random: application.CryptoRandom}
+	unitCredentials := &admin.UnitCredentialsHandler{Guard: guard, Service: credentials, Clock: clock, Snapshots: postgres.IdentityTransactions{Pool: pool, Bind: func(tx pgx.Tx) application.UnitStore { return postgres.NewBoundUnitStore(tx) }}}
+	deviceStore, err := postgres.NewDeviceAccessRepository(pool)
+	if err != nil {
+		return nil, err
+	}
+	unitDevices := admin.NewUnitDevicesHandler(guard, application.NewDeviceAccessService(deviceStore))
+	unitPassword := admin.UnitPasswordHandler{
+		Guard: guard,
+		Service: application.DisclosureService{
+			Store: postgres.DisclosureStore{Pool: pool, Clock: clock}, Cipher: cipher,
+		},
+	}
 	return &identityRuntime{
 		guard: guard, principals: identityadapter.NewPrincipalResolver(sessionService), setup: setup,
 		auth: identityhttp.NewAuthenticationHandler(auth, guard), factors: admin.NewFactorHandler(guard, setup, replacement),
 		activity: admin.NewActivityHandler(guard), me: unit.NewMeHandler(guard), repository: factors, attempts: attempts, clock: clock,
-		unitPasswords: security.NewUnitPasswordCipher(passwordID, passwordKeys, "unit-password"),
+		unitPasswords: cipher, unitCredentials: unitCredentials,
+		unitDevices: unitDevices, unitPassword: unitPassword,
 	}, nil
 }
 
