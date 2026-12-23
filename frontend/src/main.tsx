@@ -7,6 +7,7 @@ import { SecondFactor } from './admin/SecondFactor'
 import { Authenticator } from './admin/Authenticator'
 import { IdentityPanel } from './admin/IdentityPanel'
 import { UnitHome } from './unit/UnitHome'
+import { PublicListingPage } from './catalog/Listing'
 import { useSession } from './pwa/session'
 import './shared/theme/tokens.css'
 
@@ -25,7 +26,12 @@ function Setup() {
   return csrf ? <Authenticator csrf={csrf} initial onClose={() => { window.location.href = '/admin' }} /> : <p>Checking setup context…</p>
 }
 const path = window.location.pathname
+const listingPath = path.match(/^\/l\/([^/]+)\/?$/)
+let listingPublicId = ''
+if (listingPath) {
+  try { listingPublicId = decodeURIComponent(listingPath[1]) } catch { listingPublicId = '' }
+}
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing application root')
-createRoot(root).render(<>{path === '/admin/setup' ? <header><h1>Administrator setup</h1></header> : <AppShell path={path} />}<main className="mx-auto max-w-4xl px-5">{path === '/admin/setup' ? <Setup /> : /^\/admin\/?$/.test(path) ? <PrivateArea role="admin" /> : /^\/unit\/?$/.test(path) ? <PrivateArea role="unit" /> : null}</main></>)
+createRoot(root).render(<>{path === '/admin/setup' ? <header><h1>Administrator setup</h1></header> : <AppShell path={path} />}<main className="mx-auto max-w-4xl px-5">{path === '/admin/setup' ? <Setup /> : /^\/admin\/?$/.test(path) ? <PrivateArea role="admin" /> : /^\/unit\/?$/.test(path) ? <PrivateArea role="unit" /> : listingPublicId ? <PublicListingPage key={listingPublicId} publicId={listingPublicId} /> : null}</main></>)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) window.addEventListener('load', () => { void navigator.serviceWorker.register('/service-worker.js').catch(() => {}) })

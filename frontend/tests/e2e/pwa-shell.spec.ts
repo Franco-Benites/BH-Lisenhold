@@ -28,11 +28,14 @@ test('public shell is read only and private views validate the session', async (
     })
     await page.route('**/api/v1/auth/session', route => route.fulfill({ status: 401, contentType: 'application/json', body: '{"code":"unauthenticated"}' }))
     await page.route('**/api/v1/auth/context', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{"csrf_token":"synthetic-context"}' }))
+    await page.route('**/api/v1/catalog/listings/sample-patio', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"code":"identity_unavailable"}' }))
     await page.goto(origin + '/l/sample-patio')
     await expect(page.getByRole('heading', { name: 'Public listing', exact: true })).toBeVisible()
+    await expect(page.getByRole('alert')).toContainText('No se pudo determinar el estado del alquiler')
+    const publicRequests = [...apiRequests]
     await page.goto(origin + '/')
     await expect(page.getByRole('heading', { name: 'Public catalog', exact: true })).toBeVisible()
-    expect(apiRequests).toEqual([])
+    expect(apiRequests).toEqual(publicRequests)
 
     await page.goto(origin + '/admin')
     await expect(page.getByLabel('Email')).toBeVisible()
@@ -41,6 +44,7 @@ test('public shell is read only and private views validate the session', async (
     await page.goto(origin + '/unknown')
     await expect(page.getByRole('heading', { name: 'Page not found', exact: true })).toBeVisible()
     expect(apiRequests).toEqual([
+      '/api/v1/catalog/listings/sample-patio',
       '/api/v1/auth/session', '/api/v1/auth/context',
       '/api/v1/auth/session', '/api/v1/auth/context',
     ])
