@@ -14,41 +14,41 @@ S2 — The authoritative requirements, acceptance criteria and examples are the 
 - [X] T052 | S2 | delegated | verified
 - [X] T053 | S2 | delegated | verified; single activity on selected unit, lifecycle fixtures pass
 - [X] T054 | S2 | delegated | verified
-- [ ] T055 | S2 | delegated | partial: the task's named adapter test file is absent; rollback/snapshot and composed catalog tests exist at the PostgreSQL/server paths recorded in quickstart; PG17 rerun and real 003 registration caller remain pending
+- [ ] T055 | S2 | delegated | partial: the task's original adapter test path is absent; rollback/snapshot and composed catalog tests passed in the complete tagged PostgreSQL 17 suite; the real 003 registration caller remains unavailable for verification
 - [X] T056 | S2 | delegated | verified: HTTP command tests cover first assignment, explicit closure, stale version/stay, orphan date, current/retired password rejection, overloaded work without commits and secret-free no-store responses; admin and application Go suites passed
 - [X] T057 | S2 | delegated | verified: Lima date boundaries, blank/cleared name, same-day close and successor; A→B→A is rejected per unit while 102 remains independent; invalid dates commit nothing; domain/application Go tests pass
-- [ ] T058 | S2 | delegated | in progress: integration coverage exists, but the latest tagged PostgreSQL suite is unavailable without PG17/test DB
+- [X] T058 | S2 | delegated | verified: rollback, handover/move-in races, sign-in-versus-closure, capacity and composition integration tests passed in the complete PostgreSQL 17 tagged suite
 - [ ] T059 | S2 | delegated | partial: 6 identity-handover fixtures cover lost reply, deferral/assignment, close/revoke, two-client/102 isolation, vacant denial, cancellation, invalid commands, blank replacement, date boundaries and unit-scoped retired passwords; the closure fixture now disconnects a phone and verifies the first reconnected session check is 401; T090 covers successor sign-in; T098 adds fixture-backed public listing status-change coverage; future delivery and real 003 publication consumer remain outside the current runnable feature
 - [X] T060 | S2 | delegated | verified: username formatting and invalid inputs, registry UUID preservation and identity-injection rejection; focused Go suites pass
 - [X] T061 | S2 | delegated | verified: arrival defaults, inclusive dates, prior-departure bound, clearing names and unit-scoped reuse; focused Go suites pass
 - [X] T062 | S2 | delegated | verified: explicit departure confirmation, inclusive bounds, stale stay and invalid date rejection; focused Go/admin suites pass
-- [X] T063 | S2 | delegated | verified: caller-owned transaction binding, supplied registry IDs and username; focused application/default PostgreSQL tests pass; tagged rollback proof pending
+- [X] T063 | S2 | delegated | verified: caller-owned transaction binding, supplied registry IDs and username; focused application/default PostgreSQL tests and tagged PostgreSQL rollback proof pass
 - [X] T064 | S2 | delegated | verified: credential application validates version/stay and current/retired reuse before commit; application/admin suites pass
-- [ ] T065 | S2 | delegated | partial: `CheckFutureDeliveryEligibility` reuses `Session.CheckUnitAccess`; 10 active/missing/revoked/stale/closed/foreign/unlinked/link-age probes and independent verification pass; tagged PostgreSQL persistence rerun unavailable; no delivery dispatcher exists in this feature
+- [X] T065 | S2 | delegated | verified: `CheckFutureDeliveryEligibility` reuses `Session.CheckUnitAccess`; 10 active/missing/revoked/stale/closed/foreign/unlinked/link-age probes and persistence/rollback coverage passed, including the complete tagged PostgreSQL 17 suite; no delivery dispatcher exists in this feature
 - [X] T066 | S2 | delegated | verified: occupancy uses caller snapshot and fails closed; composed catalog projection evidence recorded
 - [X] T067 | S2 | delegated | verified: access/password/closure routes, authorization and response mapping; admin suite passes
 - [X] T068 | S2 | delegated | verified: password step, deferral, trimmed arrival and panel mount; frontend typecheck and fixture tests pass
 - [X] T069 | S2 | delegated | verified: history double shows failed read recovery without replaying closure; handover E2E passes
-- [ ] T070 | S2 | delegated | in progress
+- [ ] T070 | S2 | delegated | partial: PostgreSQL handover/race tests and six fixture E2E tests pass; real 003 registration/history/publication and browser verification remain open
 - [ ] T071 | S2 | delegated | partial: private history scope passes; real 002 closure reconciliation remains open
-- [ ] T072 | S2 | delegated | partial: persisted ordering integration tests exist; current PostgreSQL 17 rerun unavailable
+- [X] T072 | S2 | delegated | verified: `TestUnitHistoryConfirmationOrderAndReferences` passed in the complete tagged PostgreSQL 17 suite
 - [X] T073 | S2 | delegated | verified: three isolation E2E fixtures cover equal-date/gap, owner history, prior-record denial, stable username/greeting, restoration and late responses; T090 admin handover fixture asserts blank successor name
 - [ ] T074 | S2 | delegated | partial: ordering by confirmation version is implemented; real reader not wired to US2 reconciliation fixture
 - [X] T075 | S2 | delegated | verified: current-stay projection and client history-ID rejection; HTTP/unit/application suites pass
 - [X] T076 | S2 | delegated | verified: stale occupant responses and in-flight restoration discarded; occupant/PWA E2E and typecheck pass
 - [ ] T077 | S2 | delegated | partial: fixture lost-reply and date-gap cases pass; real 002 reads and 003 history consumer pending
 - [X] T078 | S2 | delegated | verified: admin HTTP tests cover role denial before lookup, zero unauthorized calls, unit/stay/cursor forwarding, invalid foreign-cursor response, storage error redaction, filter errors and no-store
-- [ ] T079 | S2 | delegated | partial: tagged revocation/throttle tests exist; current PG17 rerun and missing-account/history cases remain
+- [ ] T079 | S2 | delegated | partial: tagged revocation/throttle tests passed against PostgreSQL 17; missing-account and original-stay-after-handover audit cases remain unverified
 - [X] T080 | S2 | delegated | verified: two device fixtures cover single/all revocation, offline session invalidation, unchanged-password reconnect and owner/102 preservation; all 35 Playwright checks pass
-- [ ] T081 | S2 | delegated | partial: focused application/admin tests verify selected and all-device command scope is forwarded unchanged; full Go suite passes; PostgreSQL persistence rerun and a future-delivery caller remain unavailable
-- [X] T082 | S2 | delegated | verified: locked scoped repository preserves unrelated session/link/account state; tagged database rerun pending
+- [ ] T081 | S2 | delegated | partial: focused application/admin tests verify selected and all-device command scope is forwarded unchanged; full Go and PostgreSQL 17 suites pass; a future-delivery caller remains unavailable
+- [X] T082 | S2 | delegated | verified: locked scoped repository preserves unrelated session/link/account state; tagged PostgreSQL 17 integration tests passed
 - [X] T083 | S2 | delegated | verified: owner event page service and PostgreSQL reader are connected to registered HTTP route
 - [X] T084 | S2 | delegated | verified: four device/event routes mounted in production mux; full default Go suite passed
 - [X] T085 | S2 | delegated | verified: successful device revocation reloads selected-unit access; focus returns to devices heading; focused E2E tests and typecheck pass
 - [X] T086 | S2 | delegated | verified: private event list shows time/outcome/IP/stay and no-stay state, cursor pagination and isolated retry behavior
-- [ ] T087 | S2 | delegated | partial: revocation/event fixtures pass; offline reconnect and unchanged-password re-sign-in with current PostgreSQL are pending
+- [X] T087 | S2 | delegated | verified: offline reconnect fixture rejects the first stale request and permits unchanged-password re-sign-in; PostgreSQL 17 revoke/reconnect and event-isolation tests passed
 - [X] T088 | S2 | delegated | verified: 101/102 and current-version binding, expired owner, wrong-key redaction, same-origin CSRF and no-store; admin suite passes
-- [ ] T089 | S2 | delegated | partial: app disclosure tests pass; tagged persistence test exists but current PG17 rerun unavailable
+- [X] T089 | S2 | delegated | verified: application disclosure tests and encrypted version binding/read-only PostgreSQL integration tests passed in the complete tagged suite
 - [X] T090 | S2 | delegated | verified: 3 help E2E fixtures cover manual reveal/copy, stale reply, resend/repeat sign-in, direct reveal 403, admin close, successor assignment/sign-in and former session/password rejection; typecheck passes; fixture-backed only
 - [X] T091 | S2 | delegated | verified: current encrypted credential reveal binds selected unit/version; app tests cover stale and read-only behavior
 - [X] T092 | S2 | delegated | verified: password reveal handler mounted in production mux; full default Go suite passed
@@ -57,9 +57,9 @@ S2 — The authoritative requirements, acceptance criteria and examples are the 
 - [X] T095 | S2 | delegated | verified: fixture simulates one manual resend and two sign-ins separated by sign-out; linked phone cookie, username, stay/date remain stable, replaced synthetic password gets 401; app credential reuse tests pass
 - [X] T096 | S2 | delegated | verified with fixture E2E/typecheck (risk item 3: shared identity route composition)
 - [ ] T097 | S2 | delegated | in progress
-- [ ] T098 | S2 | delegated | partial: public listing route and intercepted status-change/503 fixtures pass; API unit test, typecheck, 43 Vitest and 41 Playwright tests pass; real 003 host and PostgreSQL 17 catalog integration remain pending; published in 49ee6cbda4a81262b0c81b82e438ce0736bbea38
-- [ ] T099 | S2 | inline | partial: a fresh local probe passed with 2 workers/8 queue slots, 25.1/41.0 ms sign-in, 82.4/87.2 ms full history, 80,161,096-byte peak heap and 94,669,048-byte Go system memory; tagged PostgreSQL proof and target-host sizing remain pending; evidence published in 73656647bdd18a33dce5a7ded5ca5509dbd8a844 (risk item 2)
-- [ ] T100 | S2 | inline | current Go unit suite and vet pass; frontend typecheck, 43 Vitest and 41 Playwright checks pass; tagged PostgreSQL and real-client/003 checks remain unavailable
+- [ ] T098 | S2 | delegated | partial: public listing route and intercepted status-change/503 fixtures pass; API unit test, typecheck, 43 Vitest, 41 Playwright, PostgreSQL 17 catalog and production-composition tests pass; real 003 host/provider and installed-client checks remain open; published in 49ee6cbda4a81262b0c81b82e438ce0736bbea38
+- [ ] T099 | S2 | inline | partial: a fresh local probe passed with 2 workers/8 queue slots, 25.1/41.0 ms sign-in, 82.4/87.2 ms full history, 80,161,096-byte peak heap and 94,669,048-byte Go system memory; PostgreSQL 17 integration/saturation tests pass, but target-host sizing remains pending; evidence published in 73656647bdd18a33dce5a7ded5ca5509dbd8a844 (risk item 2)
+- [ ] T100 | S2 | inline | partial: Go unit and PostgreSQL 17 integration suites, vet, frontend typecheck, 43 Vitest and 41 Playwright checks pass; real browser/PWA, physical authenticator, target-host and real 003 checks remain open
 - [X] T101 | S2 | inline | reconciled all 46 scenarios, five cross-boundary checks, six constitutional principles and unchanged 001 baseline; not a phase pass
 
 ## Log
@@ -160,3 +160,6 @@ L46 — 2026-12-23: T059's closure browser fixture now takes the phone offline b
 L47 — 2026-12-23: T081's application test now verifies that single-device revocation forwards the exact unit/stay/device tuple and bulk revocation forwards the same unit/stay with an empty device and `all=true`. The focused application and admin HTTP tests and full `go test -count=1 ./...` passed. T081 remains partial for PostgreSQL persistence proof and the absent future-delivery caller. Risk: none (application test only).
 
 L48 — 2026-12-23: Corrected T055's stale test path: `backend/internal/adapters/identity/provisioning_test.go` is absent. The current username, registration rollback/snapshot, public preview and occupancy tests are in the `stay_test.go`, `registry_integration_test.go`, `provision_integration_test.go`, `identity_catalog_integration_test.go` and composed `TestProductionCatalogWithPostgres` paths recorded in quickstart. T055 remains partial until tagged PostgreSQL 17 and actual 003 registration checks run. Risk: none (task and evidence documentation only).
+
+L49 — 2026-12-23: Rechecked the previously reported PostgreSQL blocker and found a running local disposable PostgreSQL 17 container. The complete `go test -count=1 -tags=integration ./...` suite passed, along with the focused production catalog integration test; Go unit tests, vet, frontend typecheck, 43 Vitest and 41 Playwright tests also pass. Closed T058, T065, T072, T087 and T089 with the integration evidence. Updated T055/T098/T099/T100 and quickstart to remove the incorrect unavailable-PostgreSQL claim; remaining open tasks still require real 003 caller/host, missing audit cases, and real-client/target-host evidence. Risk: none (task and validation documentation only).
+
