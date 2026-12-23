@@ -178,6 +178,15 @@ func MatchRecoveryCode(code string, records []domain.RecoveryCode) (int, bool, e
 	return 0, false, nil
 }
 
+// MatchRecoveryForSignIn treats malformed submitted codes as rejected proof.
+func MatchRecoveryForSignIn(code string, records []domain.RecoveryCode) (int, bool, error) {
+	slot, matched, err := MatchRecoveryCode(code, records)
+	if errors.Is(err, ErrInvalidRecoveryCode) {
+		return 0, false, nil
+	}
+	return slot, matched, err
+}
+
 func parseRecoveryCode(code string) (domain.RecoverySetID, []byte, error) {
 	parts := strings.Split(code, ".")
 	if len(parts) != 2 {

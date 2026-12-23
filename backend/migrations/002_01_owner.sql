@@ -32,7 +32,10 @@ CREATE TABLE enrollments (
     pending_encrypted_seed bytea,
     proof_binding bytea NOT NULL CHECK (octet_length(proof_binding) > 0),
     created_at timestamptz NOT NULL DEFAULT now(),
+    -- Keep the nanoseconds below PostgreSQL's microsecond resolution.
+    created_at_subus_ns smallint NOT NULL DEFAULT 0 CHECK (created_at_subus_ns BETWEEN 0 AND 999),
     expires_at timestamptz NOT NULL,
+    expires_at_subus_ns smallint NOT NULL DEFAULT 0 CHECK (expires_at_subus_ns BETWEEN 0 AND 999),
     state text NOT NULL DEFAULT 'pending'
         CHECK (state IN ('pending', 'consumed', 'expired', 'cancelled')),
     pending_generation bigint GENERATED ALWAYS AS (
@@ -40,7 +43,8 @@ CREATE TABLE enrollments (
     ) STORED,
     CHECK ((purpose = 'initial' AND expected_generation = 0)
         OR (purpose = 'replacement' AND expected_generation > 0)),
-    CHECK (expires_at > created_at AND expires_at <= created_at + interval '5 minutes'),
+    CHECK ((expires_at, expires_at_subus_ns) > (created_at, created_at_subus_ns)
+        AND (expires_at, expires_at_subus_ns) <= (created_at + interval '5 minutes', created_at_subus_ns)),
     CHECK ((state = 'pending' AND pending_encrypted_seed IS NOT NULL AND octet_length(pending_encrypted_seed) > 0)
         OR (state <> 'pending' AND pending_encrypted_seed IS NULL)),
     FOREIGN KEY (subject, pending_generation) REFERENCES authenticators (admin_id, generation)
