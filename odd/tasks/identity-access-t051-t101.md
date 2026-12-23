@@ -59,7 +59,7 @@ S2 — The authoritative requirements, acceptance criteria and examples are the 
 - [ ] T097 | S2 | delegated | in progress
 - [ ] T098 | S2 | delegated | partial: public listing route and intercepted status-change/503 fixtures pass; API unit test, typecheck, 43 Vitest and 41 Playwright tests pass; real 003 host and PostgreSQL 17 catalog integration remain pending; published in 49ee6cbda4a81262b0c81b82e438ce0736bbea38
 - [ ] T099 | S2 | inline | partial: a fresh local probe passed with 2 workers/8 queue slots, 25.1/41.0 ms sign-in, 82.4/87.2 ms full history, 80,161,096-byte peak heap and 94,669,048-byte Go system memory; tagged PostgreSQL proof and target-host sizing remain pending; evidence published in 73656647bdd18a33dce5a7ded5ca5509dbd8a844 (risk item 2)
-- [ ] T100 | S2 | inline | latest frontend typecheck, 43 Vitest and 41 Playwright checks pass; tagged PostgreSQL and real-client/003 checks remain unavailable
+- [ ] T100 | S2 | inline | current Go unit suite and vet pass; frontend typecheck, 43 Vitest and 41 Playwright checks pass; tagged PostgreSQL and real-client/003 checks remain unavailable
 - [X] T101 | S2 | inline | reconciled all 46 scenarios, five cross-boundary checks, six constitutional principles and unchanged 001 baseline; not a phase pass
 
 ## Log
@@ -152,3 +152,5 @@ L42 — 2026-12-23: Published the T098 catalog UI, API client, tests and task ev
 L43 — 2026-12-23: Refreshed T099's local Argon2id capacity probe with `IDENTITY_CAPACITY_PROBE=1 go test -count=1 -run TestConcurrentPasswordCapacityProbe -v ./internal/adapters/security`; it passed with two workers/eight queue slots and reported 25.1/41.0 ms sign-in, 82.4/87.2 ms full-history latency, 80,161,096-byte peak heap and 94,669,048-byte Go system memory. T099 remains partial for tagged PostgreSQL and target-host capacity evidence. Risk: none (test and evidence documentation only).
 
 L44 — 2026-12-23: Published the refreshed T099 capacity measurements and quickstart evidence in `Franco-Benites/BH-Lisenhold` `main` at `73656647bdd18a33dce5a7ded5ca5509dbd8a844`; the GitHub connector ref readback confirmed the commit. T099 remains partial because tagged PostgreSQL and target-host sizing are still pending.
+
+L45 — 2026-12-23: Refreshed T100's backend non-integration checks: `go test -count=1 ./...` passed across all Go packages and `go vet ./...` passed. Together with the latest typecheck, 43 Vitest and 41 Playwright passes, local suites are green; PostgreSQL 17, live 003, real-browser and installed-app checks remain unavailable. T100 remains partial.
