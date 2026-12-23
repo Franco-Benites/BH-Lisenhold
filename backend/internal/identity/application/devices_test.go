@@ -6,14 +6,19 @@ import (
 	"testing"
 )
 
-type deviceStoreProbe struct{ calls int }
+type deviceStoreProbe struct {
+	calls              int
+	unit, stay, device string
+	all                bool
+}
 
 func (p *deviceStoreProbe) ListDevices(context.Context, string) ([]DeviceView, error) {
 	p.calls++
 	return []DeviceView{}, nil
 }
-func (p *deviceStoreProbe) SignOutDevices(context.Context, string, string, string, bool) error {
+func (p *deviceStoreProbe) SignOutDevices(_ context.Context, unit, stay, device string, all bool) error {
 	p.calls++
+	p.unit, p.stay, p.device, p.all = unit, stay, device, all
 	return nil
 }
 func (p *deviceStoreProbe) ListSignInEvents(context.Context, string, string, string) (EventPage, error) {
@@ -34,7 +39,10 @@ func TestDeviceCommandsRequireExplicitScope(t *testing.T) {
 	if p.calls != 0 {
 		t.Fatalf("invalid commands reached storage: %d", p.calls)
 	}
-	if err := s.SignOut(context.Background(), "u", "s", "", true); err != nil || p.calls != 1 {
-		t.Fatalf("all command: %v, calls %d", err, p.calls)
+	if err := s.SignOut(context.Background(), "u", "s", "d", false); err != nil || p.calls != 1 || p.unit != "u" || p.stay != "s" || p.device != "d" || p.all {
+		t.Fatalf("single command: %v, probe %#v", err, p)
+	}
+	if err := s.SignOut(context.Background(), "u", "s", "", true); err != nil || p.calls != 2 || p.unit != "u" || p.stay != "s" || p.device != "" || !p.all {
+		t.Fatalf("all command: %v, probe %#v", err, p)
 	}
 }

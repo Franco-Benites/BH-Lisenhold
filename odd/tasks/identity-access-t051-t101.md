@@ -40,7 +40,7 @@ S2 — The authoritative requirements, acceptance criteria and examples are the 
 - [X] T078 | S2 | delegated | verified: admin HTTP tests cover role denial before lookup, zero unauthorized calls, unit/stay/cursor forwarding, invalid foreign-cursor response, storage error redaction, filter errors and no-store
 - [ ] T079 | S2 | delegated | partial: tagged revocation/throttle tests exist; current PG17 rerun and missing-account/history cases remain
 - [X] T080 | S2 | delegated | verified: two device fixtures cover single/all revocation, offline session invalidation, unchanged-password reconnect and owner/102 preservation; all 35 Playwright checks pass
-- [ ] T081 | S2 | delegated | partial: scope/revocation service exists; no future-delivery caller uses T065 guard in this feature
+- [ ] T081 | S2 | delegated | partial: focused application/admin tests verify selected and all-device command scope is forwarded unchanged; full Go suite passes; PostgreSQL persistence rerun and a future-delivery caller remain unavailable
 - [X] T082 | S2 | delegated | verified: locked scoped repository preserves unrelated session/link/account state; tagged database rerun pending
 - [X] T083 | S2 | delegated | verified: owner event page service and PostgreSQL reader are connected to registered HTTP route
 - [X] T084 | S2 | delegated | verified: four device/event routes mounted in production mux; full default Go suite passed
@@ -156,3 +156,5 @@ L44 — 2026-12-23: Published the refreshed T099 capacity measurements and quick
 L45 — 2026-12-23: Refreshed T100's backend non-integration checks: `go test -count=1 ./...` passed across all Go packages and `go vet ./...` passed. Together with the latest typecheck, 43 Vitest and 41 Playwright passes, local suites are green; PostgreSQL 17, live 003, real-browser and installed-app checks remain unavailable. T100 remains partial.
 
 L46 — 2026-12-23: T059's closure browser fixture now takes the phone offline before closure and verifies the first session check after reconnect returns 401. The focused six-test handover suite passed, then typecheck and all 41 Playwright tests passed. Future notification delivery and live 003 behavior remain unverified. T059 stays partial. Risk: none (E2E fixture and evidence only).
+
+L47 — 2026-12-23: T081's application test now verifies that single-device revocation forwards the exact unit/stay/device tuple and bulk revocation forwards the same unit/stay with an empty device and `all=true`. The focused application and admin HTTP tests and full `go test -count=1 ./...` passed. T081 remains partial for PostgreSQL persistence proof and the absent future-delivery caller. Risk: none (application test only).
