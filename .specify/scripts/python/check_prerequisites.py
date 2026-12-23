@@ -42,7 +42,7 @@ OPTIONS:
   --require-tasks     Require tasks.md to exist (for implementation phase)
   --include-tasks     Include tasks.md in AVAILABLE_DOCS list
   --paths-only        Only output path variables (no prerequisite validation)
-  --template NAME     Include composed template content in JSON output
+  --template NAME     Include composed template content in JSON output (incompatible with --paths-only)
   --help, -h          Show this help message
 
 EXAMPLES:
@@ -108,6 +108,10 @@ def _parse_args(argv: list[str]) -> Args:
             )
             raise SystemExit(1)
         index += 1
+
+    if paths_only and template_name is not None:
+        print("ERROR: --paths-only cannot be combined with --template", file=sys.stderr)
+        raise SystemExit(1)
 
     return Args(
         json_mode=json_mode,
