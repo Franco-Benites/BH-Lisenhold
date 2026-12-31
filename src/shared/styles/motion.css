@@ -1,0 +1,46 @@
+@keyframes bh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bh-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.bh-veil[data-state='open'] {
+  animation: bh-fade var(--time-in) both;
+}
+.bh-overlay[data-state='open'] {
+  animation: bh-rise var(--time-in) var(--easing) both;
+}
+.bh-veil[data-state='closed'],
+.bh-overlay[data-state='closed'] {
+  animation: bh-fade var(--time-out) reverse both;
+}
+:is(.bh-icon-button, .bh-button):not(:disabled):active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,33 @@
+.demo-slots {
+  display: grid;
+  gap: 1rem;
+}
+.demo-slot-card {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--subtle);
+}
+.demo-slot-card p {
+  margin: 0.4rem 0 0;
+  color: var(--sub);
+}
+.demo-slot-overlay label {
+  display: block;
+  font-weight: 700;
+  margin-block: 1rem 0.5rem;
+}
+.demo-slot-overlay input:not([type='checkbox']),
+.demo-slot-overlay select {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--subtle);
+}
+.demo-slot-overlay .demo-slot-repeat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}

@@ -1,0 +1,170 @@
+import { expect, test } from '@playwright/test'
+
+for (const width of [390, 1440]) {
+  test(`abrir Casa Grau directamente desde el mapa a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/catalogo')
+    await page.getByRole('link', { name: 'Ver mapa de ejemplo' }).click()
+    const map = page.getByRole('region', { name: 'Esquema de distritos de ejemplo' })
+    await map.getByRole('button', { name: /Casa Grau/ }).click()
+    await page.getByRole('link', { name: 'Ver detalles de Casa Grau' }).click()
+    await expect(page.getByRole('heading', { name: 'Casa Grau', level: 1 })).toBeVisible()
+  })
+
+  test(`ubicación denegada y recuperación por zona a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/catalogo')
+    await page.getByRole('link', { name: 'Ver mapa de ejemplo' }).click()
+    await expect(page.getByRole('heading', { name: 'Mapa de Lima' })).toBeVisible()
+    await page.getByRole('button', { name: 'Simular zona sin espacios' }).click()
+    const empty = page.getByRole('dialog', { name: 'Buscar en esta zona' })
+    await expect(empty).toContainText('No hay espacios en esta zona de ejemplo')
+    await empty.getByRole('button', { name: 'Mostrar todo Lima de ejemplo' }).click()
+    await expect(empty).toHaveCount(0)
+    await page.getByRole('button', { name: 'Simular zona sin espacios' }).click()
+    await empty.getByRole('button', { name: 'Elegir distrito de ejemplo' }).click()
+    await page
+      .getByRole('dialog', { name: 'Elegir distrito' })
+      .getByRole('button', { name: /Barranco/ })
+      .click()
+    await expect(page.getByText('1 en Barranco')).toBeVisible()
+    await page.getByRole('button', { name: 'Ver todas las zonas' }).click()
+    await page.getByRole('button', { name: 'Simular permiso de ubicación' }).click()
+    const permission = page.getByRole('dialog', { name: 'Usar mi ubicación' })
+    await expect(permission).toContainText('no solicita ni utiliza tu ubicación real')
+    await permission.getByRole('button', { name: 'Ver zona cercana de ejemplo' }).click()
+    await expect(permission).toHaveCount(0)
+    await expect(page.getByRole('status')).toContainText('no se consultó tu ubicación real')
+    await page.getByRole('button', { name: 'Ver todas las zonas' }).click()
+    const trigger = page.getByRole('button', { name: 'Simular ubicación desactivada' })
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    const dialog = page.getByRole('dialog', { name: 'Ubicación desactivada' })
+    await expect(dialog).toContainText('no solicita ni utiliza tu ubicación')
+    await expect(dialog.getByRole('link', { name: 'Volver a la lista' })).toHaveAttribute(
+      'href',
+      '/catalogo',
+    )
+    await page.keyboard.press('Escape')
+    await expect(trigger).toBeFocused()
+    await trigger.click()
+    await dialog.getByRole('button', { name: /Barranco/ }).click()
+    await expect(page.getByText('1 en Barranco')).toBeVisible()
+    await page
+      .getByRole('region', { name: 'Esquema de distritos de ejemplo' })
+      .getByRole('button', { name: /Casa Grau/ })
+      .click()
+    await page.getByRole('link', { name: 'Ver detalles de Casa Grau' }).click()
+    await expect(page.getByRole('heading', { name: 'Casa Grau' })).toBeVisible()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    ).toBeTruthy()
+  })
+
+  test(`explorar las dos fichas de San Miguel desde el mapa a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/mapa')
+    const map = page.getByRole('region', { name: 'Esquema de distritos de ejemplo' })
+    for (const name of ['Minidepa de ejemplo', 'Habitación de ejemplo']) {
+      await map.getByRole('button', { name: new RegExp(name) }).click()
+      await page.getByRole('link', { name: `Ver detalles de ${name}` }).click()
+      await expect(page.getByRole('heading', { name, exact: true, level: 1 })).toBeVisible()
+      if (name === 'Minidepa de ejemplo') {
+        await page.getByRole('button', { name: 'Más detalles' }).click()
+        await page.getByRole('button', { name: 'Precio y gastos' }).click()
+        await expect(page.getByRole('dialog', { name: 'Precio y gastos' })).toContainText('1,250')
+        await page.getByRole('button', { name: 'Ver ubicación aproximada' }).click()
+        await expect(page.getByRole('dialog')).toHaveCount(0)
+        await expect(page.getByRole('button', { name: 'Ubicación', exact: true })).toBeFocused()
+      }
+      await page.getByRole('button', { name: 'Ubicación', exact: true }).click()
+      await expect(page.getByRole('heading', { name: 'Ubicación aproximada' })).toBeVisible()
+      await expect(page.getByText('San Miguel, Lima', { exact: true })).toBeVisible()
+      if (name === 'Minidepa de ejemplo') {
+        await page.getByRole('link', { name: 'Ver espacios de ejemplo en San Miguel' }).click()
+        await expect(page.getByRole('heading', { name: '2 espacios de ejemplo' })).toBeVisible()
+        await expect(page.getByLabel('Buscar por espacio o distrito')).toHaveValue('San Miguel')
+        await page.goBack()
+        await expect(page.getByRole('heading', { name, exact: true, level: 1 })).toBeVisible()
+      }
+      await page.goBack()
+      await expect(page.getByRole('heading', { name: 'Mapa de Lima' })).toBeVisible()
+    }
+  })
+
+  test(`elegir San Miguel tras denegar el permiso simulado a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/mapa')
+    await page.getByRole('button', { name: 'Simular permiso de ubicación' }).click()
+    await page.getByRole('button', { name: 'Simular permiso denegado' }).click()
+    const denied = page.getByRole('dialog', { name: 'Ubicación desactivada' })
+    await denied.getByRole('button', { name: /San Miguel/ }).click()
+    await expect(page.getByText('2 en San Miguel')).toBeVisible()
+    await page.getByRole('link', { name: 'Ver espacios de ejemplo en San Miguel' }).click()
+    await expect(page.getByLabel('Buscar por espacio o distrito')).toHaveValue('San Miguel')
+    await expect(page.getByRole('heading', { name: '2 espacios de ejemplo' })).toBeVisible()
+  })
+
+  test(`elegir distrito en catálogo tras denegar ubicación a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/mapa')
+    await page.getByRole('button', { name: 'Simular permiso de ubicación' }).click()
+    await page.getByRole('button', { name: 'Simular permiso denegado' }).click()
+    const denied = page.getByRole('dialog', { name: 'Ubicación desactivada' })
+    await denied.getByRole('link', { name: 'Elegir distrito en el catálogo' }).click()
+    const districts = page.getByRole('dialog', { name: 'Elegir distrito' })
+    await expect(districts).toBeVisible()
+    await districts.getByRole('button', { name: 'Cancelar' }).click()
+    const search = page.getByRole('dialog', { name: 'Buscar en Lima' })
+    await expect(search).toBeVisible()
+    await search.getByRole('button', { name: 'Elegir distrito' }).click()
+    await districts.getByRole('radio', { name: /San Miguel/ }).check()
+    await districts.getByRole('button', { name: 'Aplicar distrito' }).click()
+    await expect(districts).toHaveCount(0)
+    await expect(search).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: '2 espacios de ejemplo' })).toBeVisible()
+    await expect(page.getByLabel('Buscar por espacio o distrito')).toHaveValue('San Miguel')
+  })
+
+  test(`buscar una zona y volver a la ficha sin ubicación real a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/catalogo')
+    await page.getByRole('button', { name: 'Buscar en Lima' }).click()
+    const search = page.getByRole('dialog', { name: 'Buscar en Lima' })
+    await search.getByLabel('Buscar por espacio o distrito').fill('San')
+    await search.getByRole('link', { name: 'Explorar el mapa de ejemplo' }).click()
+    await page.getByRole('button', { name: 'Simular permiso de ubicación' }).click()
+    await page.getByRole('button', { name: 'Ver zona cercana de ejemplo' }).click()
+    await expect(page.getByRole('status')).toContainText('no se consultó tu ubicación real')
+    await page.goto('/espacios/casa-grau')
+    await page.waitForLoadState('networkidle')
+    await page.getByRole('button', { name: 'Ubicación', exact: true }).click()
+    await page.getByRole('button', { name: 'Alrededores de ejemplo' }).click()
+    await page.getByRole('link', { name: 'Ver esquema de zonas' }).click()
+    await expect(page.getByRole('heading', { name: 'Mapa de Lima' })).toBeVisible()
+    await expect(page.getByText('1 en Barranco')).toBeVisible()
+    const selected = page
+      .getByRole('region', { name: 'Esquema de distritos de ejemplo' })
+      .getByRole('button', { name: /Casa Grau/ })
+    await expect(selected).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('link', { name: 'Ver detalles de Casa Grau' })).toBeVisible()
+    await page.goBack()
+    await expect(page.getByRole('heading', { name: 'Casa Grau', level: 1 })).toBeVisible()
+  })
+
+  test(`zona inicial desconocida vuelve al mapa completo a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/mapa?espacio=desconocido')
+    await expect(page.getByText('3 en Lima')).toBeVisible()
+    await expect(page.getByRole('link', { name: /Ver detalles de/ })).toHaveCount(0)
+    await page.goto('/mapa?espacio=minidepa')
+    await expect(page.getByText('2 en San Miguel')).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: 'Ver detalles de Minidepa de ejemplo' }),
+    ).toBeVisible()
+    await expect(page.getByText('Sin foto de ejemplo', { exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Ver todas las zonas' }).click()
+    await expect(page.getByText('3 en Lima')).toBeVisible()
+  })
+}

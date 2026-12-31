@@ -1,0 +1,121 @@
+.occupied-detail-container {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.occupied-detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--ink);
+}
+.occupied-detail__cover {
+  min-height: 10rem;
+  border-radius: 1.25rem;
+  background-color: var(--subtle);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 1.1rem;
+  color: var(--ink);
+}
+.occupied-detail__cover[style] {
+  color: #fff;
+}
+.occupied-detail__cover strong {
+  font-size: 1.4rem;
+}
+.occupied-detail__demo {
+  color: var(--sub);
+  font-size: 0.875rem;
+  margin: 0;
+}
+.occupied-detail__tenant {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.occupied-detail__tenant div {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.occupied-detail__tenant strong {
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.occupied-detail__tenant div span {
+  color: var(--sub);
+}
+.occupied-detail__metrics,
+.occupied-detail__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 0;
+}
+.occupied-detail__metrics div {
+  background: var(--subtle);
+  padding: 1rem;
+  border-radius: 1rem;
+  min-width: 0;
+}
+.occupied-detail__metrics div:first-child {
+  background: var(--soft);
+  color: var(--link);
+}
+.occupied-detail__metrics dt {
+  color: var(--sub);
+}
+.occupied-detail__metrics div:first-child dt {
+  color: var(--link);
+}
+.occupied-detail__metrics dd {
+  margin: 0.45rem 0 0;
+  font-weight: 700;
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
+.occupied-detail__actions button {
+  border: 0;
+  border-radius: 1rem;
+  padding: 0.7rem;
+  background: var(--subtle);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 3.5rem;
+}
+.occupied-detail__actions button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.occupied-detail__actions button span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--link);
+}
+.occupied-detail__footer {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: auto;
+}
+@container (max-width: 18rem) {
+  .occupied-detail__actions {
+    grid-template-columns: 1fr;
+  }
+}

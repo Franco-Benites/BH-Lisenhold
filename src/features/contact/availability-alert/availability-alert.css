@@ -1,0 +1,9 @@
+.alert-demo form > select {
+  width: 100%;
+  padding: 0.85rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+}

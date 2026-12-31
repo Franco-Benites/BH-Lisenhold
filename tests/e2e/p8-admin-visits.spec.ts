@@ -1,0 +1,198 @@
+import { expect, test } from '@playwright/test'
+
+for (const width of [390, 1440]) {
+  test(`una notificación de ejemplo abre la solicitud a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/admin/avisos')
+    await page.getByRole('button', { name: 'Ingresar', exact: true }).click()
+    await page.getByRole('button', { name: 'Usar código de prueba · 123456' }).click()
+    await page.getByRole('button', { name: 'Verificar e ingresar' }).click()
+    await page.getByRole('button', { name: /Solicitud de visita de ejemplo/ }).click()
+    await expect(page.locator('.p-portal:visible [data-view]')).toHaveAttribute(
+      'data-view',
+      'A1102',
+    )
+    await expect(page.locator('.p-detail')).toContainText('Valeria Paz')
+  })
+
+  test(`gestión y actividad del anuncio conectan con la agenda a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/admin/inicio')
+    await page.getByRole('button', { name: 'Ingresar', exact: true }).click()
+    await page.getByRole('button', { name: 'Usar código de prueba · 123456' }).click()
+    await page.getByRole('button', { name: 'Verificar e ingresar' }).click()
+    await page.getByRole('button', { name: 'Crear inmueble', exact: true }).click()
+    await page.getByRole('textbox', { name: 'Nombre', exact: true }).fill('Casa de prueba')
+    await page.getByLabel('Tipo de inmueble').selectOption('Casa')
+    await page.getByLabel('Distrito').fill('Barranco')
+    await page.getByLabel('Dirección privada').fill('Dirección de ejemplo 100')
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click()
+    await page.getByRole('button', { name: 'Guardar sin foto' }).click()
+    await page.getByRole('button', { name: 'Ver inmuebles' }).click()
+    await page.getByRole('button', { name: 'Inicio', exact: true }).click()
+    await page.getByRole('button', { name: 'Mi gestión' }).click()
+    await page
+      .getByRole('dialog', { name: 'Mi gestión' })
+      .getByRole('button', { name: 'Anuncios' })
+      .click()
+    const detail = page.locator('.p-detail')
+    await detail.getByRole('button', { name: 'Ver agenda de visitas de ejemplo' }).click()
+    await expect(detail.getByRole('heading', { name: 'Agenda de ejemplo' })).toBeVisible()
+    await page.goBack()
+    await detail.getByRole('button', { name: /Casa Grau · Departamento/ }).click()
+    await detail.getByRole('button', { name: 'Actividad de ejemplo' }).click()
+    await detail.getByRole('button', { name: 'Ver visitas de ejemplo' }).click()
+    await detail.getByRole('button', { name: 'Ver horarios de ejemplo' }).click()
+    await expect(detail.getByRole('button', { name: 'Agregar horario de ejemplo' })).toBeVisible()
+  })
+
+  test(`rechazo e historial de visita son ejemplos a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/admin/visitas')
+    await page.getByRole('button', { name: 'Ingresar', exact: true }).click()
+    await page.getByRole('button', { name: 'Usar código de prueba · 123456' }).click()
+    await page.getByRole('button', { name: 'Verificar e ingresar' }).click()
+    const detail = page.locator('.p-detail')
+    await detail.getByRole('button', { name: 'Solicitudes', exact: true }).click()
+    await expect(detail.getByRole('button', { name: /Visita confirmada de ejemplo/ })).toHaveCount(
+      0,
+    )
+    await detail.getByRole('button', { name: /Valeria Paz · Casa Grau/ }).click()
+    await detail.getByRole('button', { name: 'Rechazar solicitud de ejemplo' }).click()
+    const rejection = page.getByRole('dialog', { name: 'Rechazar solicitud de ejemplo' })
+    await rejection.getByLabel('Mensaje opcional de ejemplo').fill('Mensaje que no se enviará')
+    await rejection.getByRole('button', { name: 'Confirmar simulación' }).click()
+    await expect(detail.getByRole('heading', { name: 'Solicitudes por revisar' })).toBeVisible()
+    await detail.getByRole('button', { name: 'Agenda', exact: true }).click()
+    await detail.getByRole('button', { name: /Visita confirmada de ejemplo/ }).click()
+    await detail.getByRole('button', { name: 'Registrar resultado de ejemplo' }).click()
+    await detail.getByRole('radio', { name: 'Quiere alquilar' }).check()
+    await detail.getByLabel('Nota opcional de ejemplo').fill('Nota que se descartará')
+    await detail.getByRole('button', { name: 'Guardar resultado temporal' }).click()
+    await expect(detail.getByText('Resultado de ejemplo: Quiere alquilar')).toBeVisible()
+    await detail.getByRole('button', { name: 'Explorar nuevo alquiler de ejemplo' }).click()
+    await expect(page.locator('.p-portal:visible [data-view]')).toHaveAttribute('data-view', 'A503')
+    await page.getByRole('button', { name: /Departamento de ejemplo/ }).click()
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click()
+    await detail.getByRole('button', { name: 'Registrar inquilino' }).click()
+    const resident = page.getByRole('dialog', { name: 'Registrar inquilino' })
+    await resident.getByRole('textbox', { name: 'Nombres y apellidos' }).fill('Persona de prueba')
+    await resident.getByRole('button', { name: 'Guardar inquilino' }).click()
+    await page.getByRole('button', { name: /Persona de prueba/ }).click()
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click()
+    await page.getByRole('textbox', { name: 'Inicio', exact: true }).fill('2028-01-01')
+    await page.getByRole('textbox', { name: 'Fin', exact: true }).fill('2028-12-31')
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click()
+    await expect(page.locator('.p-portal:visible [data-view]')).toHaveAttribute('data-view', 'A506')
+    await page.getByRole('button', { name: 'Revisar alquiler' }).click()
+    await expect(page.getByRole('dialog', { name: 'Revisar alquiler' })).toContainText(
+      'No se realizará una reserva real.',
+    )
+    await page.getByRole('button', { name: 'Confirmar demostración' }).click()
+    await expect(page.getByRole('status')).toContainText('No se creó una reserva')
+    await page.getByRole('button', { name: 'Ir a publicaciones' }).click()
+    await expect(page.locator('.p-portal:visible [data-view]')).toHaveAttribute(
+      'data-view',
+      'A1001',
+    )
+    await page.goBack()
+    await expect(page.locator('.p-portal:visible [data-view]')).toHaveAttribute('data-view', 'A508')
+    await page.getByRole('button', { name: /Explorar visitas de ejemplo/ }).click()
+    await expect(page.locator('.p-portal:visible [data-view]')).toHaveAttribute(
+      'data-view',
+      'A1101',
+    )
+  })
+
+  test(`agenda administrativa ilustrativa a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/admin/visitas')
+    await page.getByRole('button', { name: 'Ingresar', exact: true }).click()
+    await page.getByRole('button', { name: 'Usar código de prueba · 123456' }).click()
+    await page.getByRole('button', { name: 'Verificar e ingresar' }).click()
+    const detail = page.locator('.p-detail')
+    await detail.getByRole('button', { name: 'Vie 9' }).click()
+    await expect(
+      detail.getByText('No hay visitas en este día de ejemplo.', { exact: false }),
+    ).toBeVisible()
+    await detail.getByRole('button', { name: 'Volver al sábado de ejemplo' }).click()
+    await detail.getByRole('button', { name: 'Solicitudes', exact: true }).click()
+    await detail.getByRole('button', { name: /Valeria Paz · Casa Grau/ }).click()
+    await detail.getByRole('button', { name: 'Simular confirmación' }).click()
+    await expect(detail.getByText('Confirmada en el ejemplo')).toBeVisible()
+    await detail.getByRole('button', { name: 'Contactar al visitante de ejemplo' }).click()
+    const contact = page.getByRole('dialog', { name: 'Contactar al visitante de ejemplo' })
+    await contact.getByLabel('Mensaje de ejemplo').fill('Mensaje de prueba')
+    await contact.getByRole('button', { name: 'Volver' }).click()
+    await contact.getByRole('button', { name: 'Seguir editando' }).click()
+    await expect(contact.getByLabel('Mensaje de ejemplo')).toHaveValue('Mensaje de prueba')
+    await contact.getByRole('button', { name: 'Volver' }).click()
+    await contact.getByRole('button', { name: 'Descartar mensaje' }).click()
+    await detail.getByRole('button', { name: 'Registrar resultado de ejemplo' }).click()
+    await detail.getByRole('button', { name: 'Guardar resultado temporal' }).click()
+    await expect(detail.getByRole('group', { name: 'Resultado de ejemplo' })).toBeFocused()
+    await detail.getByRole('button', { name: 'Volver a la visita' }).click()
+    await detail.getByRole('button', { name: 'Proponer otro horario de ejemplo' }).click()
+    const dialog = page.getByRole('dialog', { name: 'Proponer otro horario de ejemplo' })
+    await expect(dialog.getByRole('heading')).toBeFocused()
+    await expect(dialog.getByText('Elige un resultado de ejemplo.')).toHaveCount(0)
+    await dialog.getByRole('button', { name: 'Simular propuesta' }).click()
+    await expect(detail.getByText('No se envió ninguna propuesta.', { exact: false })).toBeVisible()
+    await detail.getByRole('button', { name: 'Volver a la agenda' }).click()
+    await detail.getByRole('button', { name: 'Ver horarios de ejemplo' }).click()
+    await detail.getByRole('button', { name: 'Agregar horario de ejemplo' }).click()
+    const slot = page.getByRole('dialog', { name: 'Agregar horario de ejemplo' })
+    await slot.getByLabel('Hora de inicio').fill('10:00')
+    await slot.getByRole('button', { name: 'Agregar al ejemplo' }).click()
+    await expect(slot.getByRole('alert')).toContainText('Elige una hora distinta')
+    await slot.getByLabel('Hora de inicio').fill('17:00')
+    await slot.getByLabel('Duración de ejemplo').selectOption('60')
+    await slot.getByLabel('Repetir en el ejemplo').check()
+    await slot.getByLabel('Repetir hasta').fill('')
+    await slot.getByRole('button', { name: 'Agregar al ejemplo' }).click()
+    await expect(slot.getByLabel('Repetir hasta')).toBeFocused()
+    await slot.getByLabel('Repetir hasta').fill('2027-07-24')
+    await slot.getByRole('button', { name: 'Agregar al ejemplo' }).click()
+    await expect(detail.getByText('17:00 · Hora de Lima')).toBeVisible()
+    await expect(
+      detail.getByText('60 minutos · Repetición ilustrativa hasta 2027-07-24'),
+    ).toBeVisible()
+    await detail.getByRole('button', { name: 'Terminar edición temporal' }).click()
+    await detail.getByRole('button', { name: 'Nueva visita de ejemplo' }).click()
+    await detail.getByRole('button', { name: 'Simular registro' }).click()
+    await expect(detail.getByLabel('Persona interesada de ejemplo')).toBeFocused()
+    await detail.getByLabel('Persona interesada de ejemplo').fill('Valeria de prueba')
+    await detail.getByLabel('Celular peruano de ejemplo').fill('987654321')
+    await detail.getByRole('button', { name: 'Simular cruce de horario' }).click()
+    await page
+      .getByRole('dialog', { name: 'Turno ocupado de ejemplo' })
+      .getByRole('button', { name: 'Usar las 12:00 en el ejemplo' })
+      .click()
+    await expect(detail.getByLabel('Hora de ejemplo · Lima')).toHaveValue('12:00')
+    await expect(detail.getByLabel('Persona interesada de ejemplo')).toHaveValue(
+      'Valeria de prueba',
+    )
+    await detail.getByRole('button', { name: 'Simular registro' }).click()
+    await expect(detail.getByText('No se registró una visita', { exact: false })).toBeVisible()
+    await detail.getByRole('button', { name: 'Volver a la agenda de ejemplo' }).click()
+    await detail.getByRole('button', { name: /Visita confirmada de ejemplo/ }).click()
+    await detail.getByRole('button', { name: 'Cancelar visita de ejemplo' }).click()
+    const cancellation = page.getByRole('dialog', { name: 'Cancelar visita de ejemplo' })
+    await cancellation.getByLabel('Mensaje opcional de ejemplo').fill('Mensaje que no se envía')
+    await cancellation.getByRole('button', { name: 'Conservar' }).click()
+    await expect(
+      cancellation.getByRole('heading', { name: 'Descartar mensaje de ejemplo' }),
+    ).toBeFocused()
+    await cancellation.getByRole('button', { name: 'Seguir editando' }).click()
+    await expect(cancellation.getByLabel('Mensaje opcional de ejemplo')).toHaveValue(
+      'Mensaje que no se envía',
+    )
+    await cancellation.getByRole('button', { name: 'Confirmar simulación' }).click()
+    await expect(detail.getByRole('status')).toContainText('No se modificó una visita real')
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    ).toBeTruthy()
+  })
+}

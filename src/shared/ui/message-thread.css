@@ -1,0 +1,63 @@
+.p6-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.p6-contact > span:nth-child(2) {
+  flex: 1;
+}
+.p6-thread {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  gap: 0.75rem;
+  min-height: 16rem;
+}
+.p-detail > .p6-messages {
+  flex: 1;
+}
+.p-detail > .p6-layout {
+  flex: 1;
+}
+.p6-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+.p6-messages > .bh-button:last-child {
+  margin-top: auto;
+}
+.p6-thread > small {
+  align-self: center;
+}
+.p6-bubble {
+  align-self: flex-start;
+  max-width: min(85%, 30rem);
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: var(--subtle);
+  overflow-wrap: anywhere;
+}
+.p-app .p6-bubble.is-own {
+  align-self: flex-end;
+  background: var(--primary);
+  color: white;
+}
+.p6-outgoing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+.p6-attachment {
+  overflow-wrap: anywhere;
+}
+.p6-composer-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}

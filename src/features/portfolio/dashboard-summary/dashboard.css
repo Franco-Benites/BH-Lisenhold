@@ -1,0 +1,140 @@
+.p2-dashboard {
+  container-type: inline-size;
+}
+
+.p2-dashboard .p2-dashboard-hero {
+  min-height: 144px;
+  padding: 1.25rem;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.p2-dashboard .p2-dashboard-hero strong {
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem);
+}
+.p2-dashboard-account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.p2-dashboard .p2-dashboard-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.p2-dashboard-links button {
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+}
+
+.p2-dashboard > .p-actions {
+  position: static;
+  margin-top: 0;
+  background: transparent;
+}
+
+.p2-dashboard-count,
+.p2-dashboard-availability {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--subtle);
+  color: var(--ink);
+}
+
+.p2-dashboard-count span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--sub);
+  font-size: 0.875rem;
+}
+
+.p2-dashboard .p2-availability-summary > div:first-child {
+  background: var(--soft);
+  color: var(--link);
+}
+
+.p2-dashboard-properties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.p2-dashboard-property {
+  display: flex;
+  min-width: 0;
+  min-height: 150px;
+  padding: 1rem;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  gap: 0.2rem;
+  border: 0;
+  border-radius: 16px;
+  background-color: #103e74;
+  background-position: center;
+  background-size: cover;
+  color: white;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.p2-dashboard-property strong {
+  font-size: 1.05rem;
+}
+
+.p2-dashboard-property span {
+  font-size: 0.875rem;
+}
+
+.p2-dashboard-property:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@container (min-width: 42rem) {
+  .p2-dashboard .p2-dashboard-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .p2-dashboard-properties {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .p2-dashboard-property {
+    min-height: 190px;
+  }
+}
+
+.p2-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  color: var(--sub);
+}
+.p2-chart-heading strong {
+  color: var(--ink);
+}
+.p2-occupancy-example {
+  display: grid;
+  gap: var(--space-2);
+}
+.p2-chart-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+.p2-chart-row p {
+  color: var(--sub);
+}

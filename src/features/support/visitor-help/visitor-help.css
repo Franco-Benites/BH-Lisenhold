@@ -1,0 +1,29 @@
+.visitor-help {
+  max-width: 50rem;
+}
+.visitor-help > .bh-button {
+  margin-block: 0.5rem;
+}
+.visitor-help label {
+  display: block;
+  margin-block: 1.5rem 0.5rem;
+}
+.visitor-help input[type='search'] {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--raised);
+  color: var(--ink);
+}
+.visitor-help .visitor-help-topic {
+  justify-content: flex-start;
+  text-align: left;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+.visitor-help-topic svg {
+  color: var(--link);
+}

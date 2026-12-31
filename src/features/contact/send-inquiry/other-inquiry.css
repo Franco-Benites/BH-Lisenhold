@@ -1,0 +1,6 @@
+.other-inquiry-card {
+  padding: 1rem;
+  margin-block: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}

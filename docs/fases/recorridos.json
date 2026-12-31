@@ -1,0 +1,5762 @@
+{
+  "A01.01": {
+    "id": "A01.01",
+    "nombre": "Ingreso habitual",
+    "secuencia": "A101 Ingresar → A201 Resumen",
+    "vistas": [
+      "A101",
+      "A201"
+    ],
+    "operaciones": [
+      "F001",
+      "F005"
+    ],
+    "fase": "P2"
+  },
+  "A01.02": {
+    "id": "A01.02",
+    "nombre": "Nuevo dispositivo",
+    "secuencia": "A101 Ingresar → A102 Verificar código → A201 Resumen",
+    "vistas": [
+      "A101",
+      "A102",
+      "A201"
+    ],
+    "operaciones": [
+      "F001",
+      "F001",
+      "F005"
+    ],
+    "fase": "P2"
+  },
+  "A01.03": {
+    "id": "A01.03",
+    "nombre": "Primer inmueble",
+    "secuencia": "A101 Ingresar → A102 Verificar código → A211 Bienvenida → A305 Crear inmueble",
+    "vistas": [
+      "A101",
+      "A102",
+      "A211",
+      "A305"
+    ],
+    "operaciones": [
+      "F001",
+      "F001",
+      "F005",
+      "F010"
+    ],
+    "fase": "P2"
+  },
+  "A01.04": {
+    "id": "A01.04",
+    "nombre": "Datos incorrectos",
+    "secuencia": "A101 Ingresar → A103 Revisar datos → A101 Reintentar",
+    "vistas": [
+      "A101",
+      "A103",
+      "A101"
+    ],
+    "operaciones": [
+      "F001",
+      "F001",
+      "F001"
+    ],
+    "fase": "P1"
+  },
+  "A01.05": {
+    "id": "A01.05",
+    "nombre": "Recuperar acceso",
+    "secuencia": "A104 Dar correo → A105 Abrir enlace → A106 Crear clave → A101 Ingresar",
+    "vistas": [
+      "A104",
+      "A105",
+      "A106",
+      "A101"
+    ],
+    "operaciones": [
+      "F002",
+      "F002",
+      "F002",
+      "F001"
+    ],
+    "fase": "P1"
+  },
+  "A01.06": {
+    "id": "A01.06",
+    "nombre": "Sesión vencida",
+    "secuencia": "A107 Volver a entrar → A101 Ingresar → A201 Resumen",
+    "vistas": [
+      "A107",
+      "A101",
+      "A201"
+    ],
+    "operaciones": [
+      "F003",
+      "F001",
+      "F005"
+    ],
+    "fase": "P2"
+  },
+  "A01.07": {
+    "id": "A01.07",
+    "nombre": "Sin conexión",
+    "secuencia": "A305 Crear inmueble → A108 Reintentar → A305 Retomar datos → A306 Continuar",
+    "vistas": [
+      "A305",
+      "A108",
+      "A305",
+      "A306"
+    ],
+    "operaciones": [
+      "F010",
+      "F004",
+      "F010",
+      "F010"
+    ],
+    "fase": "P2"
+  },
+  "A02.01": {
+    "id": "A02.01",
+    "nombre": "Barra inferior",
+    "secuencia": "A201 Inicio → A301 Inmuebles → A701 Cobros → A901 Mensajes",
+    "vistas": [
+      "A201",
+      "A301",
+      "A701",
+      "A901"
+    ],
+    "operaciones": [
+      "F005",
+      "F011",
+      "F033",
+      "F048"
+    ],
+    "fase": "P6"
+  },
+  "A02.02": {
+    "id": "A02.02",
+    "nombre": "Gestión de alquileres",
+    "secuencia": "A201 Foto de perfil → A202 Mi gestión → A501 Alquileres → A601 Inquilinos",
+    "vistas": [
+      "A201",
+      "A202",
+      "A501",
+      "A601"
+    ],
+    "operaciones": [
+      "F005",
+      "F006",
+      "F019",
+      "F027"
+    ],
+    "fase": "P3"
+  },
+  "A02.03": {
+    "id": "A02.03",
+    "nombre": "Gestión de servicios",
+    "secuencia": "A201 Foto de perfil → A202 Mi gestión → A801 Servicios",
+    "vistas": [
+      "A201",
+      "A202",
+      "A801"
+    ],
+    "operaciones": [
+      "F005",
+      "F006",
+      "F039"
+    ],
+    "fase": "P5"
+  },
+  "A02.04": {
+    "id": "A02.04",
+    "nombre": "Atender solicitudes",
+    "secuencia": "A201 Foto de perfil → A202 Mi gestión → A910 Solicitudes",
+    "vistas": [
+      "A201",
+      "A202",
+      "A910"
+    ],
+    "operaciones": [
+      "F005",
+      "F006",
+      "F052"
+    ],
+    "fase": "P6"
+  },
+  "A02.05": {
+    "id": "A02.05",
+    "nombre": "Oferta y visitas",
+    "secuencia": "A202 Mi gestión → A1001 Anuncios → A1101 Visitas",
+    "vistas": [
+      "A202",
+      "A1001",
+      "A1101"
+    ],
+    "operaciones": [
+      "F006",
+      "F055",
+      "F061"
+    ],
+    "fase": "P8"
+  },
+  "A02.06": {
+    "id": "A02.06",
+    "nombre": "Reportes del negocio",
+    "secuencia": "A202 Mi gestión → A1201 Reportes",
+    "vistas": [
+      "A202",
+      "A1201"
+    ],
+    "operaciones": [
+      "F006",
+      "F068"
+    ],
+    "fase": "P9"
+  },
+  "A02.07": {
+    "id": "A02.07",
+    "nombre": "Cuenta y seguridad",
+    "secuencia": "A202 Mi gestión → A1301 Ajustes → A1306 Seguridad",
+    "vistas": [
+      "A202",
+      "A1301",
+      "A1306"
+    ],
+    "operaciones": [
+      "F006",
+      "F071",
+      "F074"
+    ],
+    "fase": "P2"
+  },
+  "A02.08": {
+    "id": "A02.08",
+    "nombre": "Registro rápido",
+    "secuencia": "A201 Botón + → A203 Elegir registro → A305 Crear inmueble",
+    "vistas": [
+      "A201",
+      "A203",
+      "A305"
+    ],
+    "operaciones": [
+      "F005",
+      "F006",
+      "F010"
+    ],
+    "fase": "P2"
+  },
+  "A02.09": {
+    "id": "A02.09",
+    "nombre": "Buscar por número",
+    "secuencia": "A201 Lupa → A204 Buscar 302 → A403 Espacio → A502 Alquiler",
+    "vistas": [
+      "A201",
+      "A204",
+      "A403",
+      "A502"
+    ],
+    "operaciones": [
+      "F005",
+      "F007",
+      "F014",
+      "F019"
+    ],
+    "fase": "P3"
+  },
+  "A02.10": {
+    "id": "A02.10",
+    "nombre": "Sin coincidencias",
+    "secuencia": "A204 Búsqueda → A205 Sin resultados → A204 Probar de nuevo",
+    "vistas": [
+      "A204",
+      "A205",
+      "A204"
+    ],
+    "operaciones": [
+      "F007",
+      "F007",
+      "F007"
+    ],
+    "fase": "P2"
+  },
+  "A02.11": {
+    "id": "A02.11",
+    "nombre": "Revisar avisos",
+    "secuencia": "A201 Campana → A206 Avisos → A207 Marcar leídos",
+    "vistas": [
+      "A201",
+      "A206",
+      "A207"
+    ],
+    "operaciones": [
+      "F005",
+      "F008",
+      "F008"
+    ],
+    "fase": "P2"
+  },
+  "A02.12": {
+    "id": "A02.12",
+    "nombre": "Abrir una alerta",
+    "secuencia": "A206 Avisos → A707 Comprobante → A709 Confirmar → A710 Pagado",
+    "vistas": [
+      "A206",
+      "A707",
+      "A709",
+      "A710"
+    ],
+    "operaciones": [
+      "F008",
+      "F035",
+      "F035",
+      "F035"
+    ],
+    "fase": "P4"
+  },
+  "A02.13": {
+    "id": "A02.13",
+    "nombre": "Cambiar periodo",
+    "secuencia": "A201 Mes → A208 Elegir periodo → A209 Cobros → A701 Detalle",
+    "vistas": [
+      "A201",
+      "A208",
+      "A209",
+      "A701"
+    ],
+    "operaciones": [
+      "F005",
+      "F009",
+      "F005",
+      "F033"
+    ],
+    "fase": "P4"
+  },
+  "A02.14": {
+    "id": "A02.14",
+    "nombre": "Ocupación",
+    "secuencia": "A201 Resumen → A210 Ocupación → A401 Mapa",
+    "vistas": [
+      "A201",
+      "A210",
+      "A401"
+    ],
+    "operaciones": [
+      "F005",
+      "F005",
+      "F014"
+    ],
+    "fase": "P2"
+  },
+  "A02.15": {
+    "id": "A02.15",
+    "nombre": "Ocultar importes",
+    "secuencia": "A201 Ícono del ojo → A212 Montos ocultos → A201 Mostrar",
+    "vistas": [
+      "A201",
+      "A212",
+      "A201"
+    ],
+    "operaciones": [
+      "F005",
+      "F005",
+      "F005"
+    ],
+    "fase": "P2"
+  },
+  "A02.16": {
+    "id": "A02.16",
+    "nombre": "Primer uso",
+    "secuencia": "A211 Bienvenida → A305 Datos → A306 Portada → A307 Inmueble listo",
+    "vistas": [
+      "A211",
+      "A305",
+      "A306",
+      "A307"
+    ],
+    "operaciones": [
+      "F005",
+      "F010",
+      "F010",
+      "F010"
+    ],
+    "fase": "P2"
+  },
+  "A03.01": {
+    "id": "A03.01",
+    "nombre": "Con vacantes",
+    "secuencia": "A301 Inmuebles → A302 Con vacantes → A402 Espacios libres",
+    "vistas": [
+      "A301",
+      "A302",
+      "A402"
+    ],
+    "operaciones": [
+      "F011",
+      "F011",
+      "F014"
+    ],
+    "fase": "P2"
+  },
+  "A03.02": {
+    "id": "A03.02",
+    "nombre": "Filtrar por distrito",
+    "secuencia": "A301 Inmuebles → A303 Filtrar → A302 Resultados",
+    "vistas": [
+      "A301",
+      "A303",
+      "A302"
+    ],
+    "operaciones": [
+      "F011",
+      "F011",
+      "F011"
+    ],
+    "fase": "P2"
+  },
+  "A03.03": {
+    "id": "A03.03",
+    "nombre": "Abrir un inmueble",
+    "secuencia": "A301 Inmuebles → A304 Los Olivos → A403 Dpto. 302 → A502 Alquiler",
+    "vistas": [
+      "A301",
+      "A304",
+      "A403",
+      "A502"
+    ],
+    "operaciones": [
+      "F011",
+      "F011",
+      "F014",
+      "F019"
+    ],
+    "fase": "P3"
+  },
+  "A03.04": {
+    "id": "A03.04",
+    "nombre": "Registrar inmueble",
+    "secuencia": "A203 Registrar → A305 Datos → A306 Portada → A307 Guardar → A405 Crear espacio",
+    "vistas": [
+      "A203",
+      "A305",
+      "A306",
+      "A307",
+      "A405"
+    ],
+    "operaciones": [
+      "F006",
+      "F010",
+      "F010",
+      "F010",
+      "F015"
+    ],
+    "fase": "P2"
+  },
+  "A03.05": {
+    "id": "A03.05",
+    "nombre": "Editar inmueble",
+    "secuencia": "A304 Ficha → A308 Administrar → A309 Editar → A304 Guardar",
+    "vistas": [
+      "A304",
+      "A308",
+      "A309",
+      "A304"
+    ],
+    "operaciones": [
+      "F011",
+      "F012",
+      "F012",
+      "F011"
+    ],
+    "fase": "P2"
+  },
+  "A03.06": {
+    "id": "A03.06",
+    "nombre": "Cambiar la foto",
+    "secuencia": "A304 Ficha → A308 Administrar → A310 Portada → A304 Guardar",
+    "vistas": [
+      "A304",
+      "A308",
+      "A310",
+      "A304"
+    ],
+    "operaciones": [
+      "F011",
+      "F012",
+      "F012",
+      "F011"
+    ],
+    "fase": "P2"
+  },
+  "A03.07": {
+    "id": "A03.07",
+    "nombre": "Historial y ocupación",
+    "secuencia": "A304 Ficha → A308 Administrar → A412 Historial → A413 Estancia previa",
+    "vistas": [
+      "A304",
+      "A308",
+      "A412",
+      "A413"
+    ],
+    "operaciones": [
+      "F011",
+      "F012",
+      "F017",
+      "F017"
+    ],
+    "fase": "P2"
+  },
+  "A03.08": {
+    "id": "A03.08",
+    "nombre": "Alquileres vigentes",
+    "secuencia": "A308 Administrar → A311 Archivo bloqueado → A501 Ver alquileres",
+    "vistas": [
+      "A308",
+      "A311",
+      "A501"
+    ],
+    "operaciones": [
+      "F012",
+      "F013",
+      "F019"
+    ],
+    "fase": "P3"
+  },
+  "A03.09": {
+    "id": "A03.09",
+    "nombre": "Archivar sin contratos",
+    "secuencia": "A308 Administrar → A312 Archivar → A313 Archivados",
+    "vistas": [
+      "A308",
+      "A312",
+      "A313"
+    ],
+    "operaciones": [
+      "F012",
+      "F013",
+      "F013"
+    ],
+    "fase": "P2"
+  },
+  "A03.10": {
+    "id": "A03.10",
+    "nombre": "Recuperar inmueble",
+    "secuencia": "A303 Ver archivados → A313 Restaurar → A314 Confirmación → A301 Inmuebles",
+    "vistas": [
+      "A303",
+      "A313",
+      "A314",
+      "A301"
+    ],
+    "operaciones": [
+      "F011",
+      "F013",
+      "F013",
+      "F011"
+    ],
+    "fase": "P2"
+  },
+  "A03.11": {
+    "id": "A03.11",
+    "nombre": "Servicios y gastos",
+    "secuencia": "A304 Ficha → A801 Servicios → A814 Gasto común",
+    "vistas": [
+      "A304",
+      "A801",
+      "A814"
+    ],
+    "operaciones": [
+      "F011",
+      "F039",
+      "F042"
+    ],
+    "fase": "P5"
+  },
+  "A03.12": {
+    "id": "A03.12",
+    "nombre": "Gastos del propietario",
+    "secuencia": "A304 Ficha → A1203 Gastos → A1204 Registrar",
+    "vistas": [
+      "A304",
+      "A1203",
+      "A1204"
+    ],
+    "operaciones": [
+      "F011",
+      "F068",
+      "F069"
+    ],
+    "fase": "P9"
+  },
+  "A04.01": {
+    "id": "A04.01",
+    "nombre": "Explorar vacantes",
+    "secuencia": "A301 Inmuebles → A401 Mapa → A402 Libres → A416 Filtrar",
+    "vistas": [
+      "A301",
+      "A401",
+      "A402",
+      "A416"
+    ],
+    "operaciones": [
+      "F011",
+      "F014",
+      "F014",
+      "F014"
+    ],
+    "fase": "P2"
+  },
+  "A04.02": {
+    "id": "A04.02",
+    "nombre": "Departamento ocupado",
+    "secuencia": "A401 Mapa → A419 Ocupados → A403 Dpto. 302 → A420 Editar",
+    "vistas": [
+      "A401",
+      "A419",
+      "A403",
+      "A420"
+    ],
+    "operaciones": [
+      "F014",
+      "F014",
+      "F014",
+      "F016"
+    ],
+    "fase": "P2"
+  },
+  "A04.03": {
+    "id": "A04.03",
+    "nombre": "Gestión del 302",
+    "secuencia": "A403 Dpto. 302 → A502 Alquiler → A607 Accesos",
+    "vistas": [
+      "A403",
+      "A502",
+      "A607"
+    ],
+    "operaciones": [
+      "F014",
+      "F019",
+      "F029"
+    ],
+    "fase": "P3"
+  },
+  "A04.04": {
+    "id": "A04.04",
+    "nombre": "Departamento libre",
+    "secuencia": "A402 Libres → A404 Dpto. 301 → A411 Editar → A404 Guardar",
+    "vistas": [
+      "A402",
+      "A404",
+      "A411",
+      "A404"
+    ],
+    "operaciones": [
+      "F014",
+      "F014",
+      "F016",
+      "F014"
+    ],
+    "fase": "P2"
+  },
+  "A04.05": {
+    "id": "A04.05",
+    "nombre": "Habitación",
+    "secuencia": "A402 Libres → A417 Habitación 303 → A421 Editar → A417 Guardar",
+    "vistas": [
+      "A402",
+      "A417",
+      "A421",
+      "A417"
+    ],
+    "operaciones": [
+      "F014",
+      "F014",
+      "F016",
+      "F014"
+    ],
+    "fase": "P2"
+  },
+  "A04.06": {
+    "id": "A04.06",
+    "nombre": "Minidepartamento",
+    "secuencia": "A402 Libres → A418 Minidepa 102 → A422 Editar → A418 Guardar",
+    "vistas": [
+      "A402",
+      "A418",
+      "A422",
+      "A418"
+    ],
+    "operaciones": [
+      "F014",
+      "F014",
+      "F016",
+      "F014"
+    ],
+    "fase": "P2"
+  },
+  "A04.07": {
+    "id": "A04.07",
+    "nombre": "Crear espacio",
+    "secuencia": "A203 Registrar → A405 Ubicación → A406 Tipo → A408 Características → A409 Precio y fotos",
+    "vistas": [
+      "A203",
+      "A405",
+      "A406",
+      "A408",
+      "A409"
+    ],
+    "operaciones": [
+      "F006",
+      "F015",
+      "F015",
+      "F015",
+      "F015"
+    ],
+    "fase": "P2"
+  },
+  "A04.08": {
+    "id": "A04.08",
+    "nombre": "Número repetido",
+    "secuencia": "A405 Número → A407 Corregir → A405 Reintentar",
+    "vistas": [
+      "A405",
+      "A407",
+      "A405"
+    ],
+    "operaciones": [
+      "F015",
+      "F015",
+      "F015"
+    ],
+    "fase": "P2"
+  },
+  "A04.09": {
+    "id": "A04.09",
+    "nombre": "Preparar anuncio",
+    "secuencia": "A409 Precio y fotos → A410 Espacio listo → A1017 Borrador → A1015 Guardados",
+    "vistas": [
+      "A409",
+      "A410",
+      "A1017",
+      "A1015"
+    ],
+    "operaciones": [
+      "F015",
+      "F015",
+      "F055",
+      "F055"
+    ],
+    "fase": "P7"
+  },
+  "A04.10": {
+    "id": "A04.10",
+    "nombre": "Consultar historial",
+    "secuencia": "A403 Ocupado → A412 Historial → A413 Estancia anterior",
+    "vistas": [
+      "A403",
+      "A412",
+      "A413"
+    ],
+    "operaciones": [
+      "F014",
+      "F017",
+      "F017"
+    ],
+    "fase": "P2"
+  },
+  "A04.11": {
+    "id": "A04.11",
+    "nombre": "Mantenimiento",
+    "secuencia": "A404 Disponible → A414 Bloquear → A415 Liberar → A404 Disponible",
+    "vistas": [
+      "A404",
+      "A414",
+      "A415",
+      "A404"
+    ],
+    "operaciones": [
+      "F014",
+      "F018",
+      "F018",
+      "F014"
+    ],
+    "fase": "P2"
+  },
+  "A04.12": {
+    "id": "A04.12",
+    "nombre": "Retomar publicación",
+    "secuencia": "A415 Liberar → A1014 En pausa → A1008 Revisar → A1009 Publicar",
+    "vistas": [
+      "A415",
+      "A1014",
+      "A1008",
+      "A1009"
+    ],
+    "operaciones": [
+      "F018",
+      "F059",
+      "F056",
+      "F056"
+    ],
+    "fase": "P7"
+  },
+  "A04.13": {
+    "id": "A04.13",
+    "nombre": "Nuevo alquiler",
+    "secuencia": "A404 Dpto. 301 → A503 Elegir espacio → A504 Inquilino",
+    "vistas": [
+      "A404",
+      "A503",
+      "A504"
+    ],
+    "operaciones": [
+      "F014",
+      "F020",
+      "F020"
+    ],
+    "fase": "P3"
+  },
+  "A05.01": {
+    "id": "A05.01",
+    "nombre": "Consultar contrato",
+    "secuencia": "A501 Alquileres → A502 Vigente → A510 Contrato → A511 Adenda",
+    "vistas": [
+      "A501",
+      "A502",
+      "A510",
+      "A511"
+    ],
+    "operaciones": [
+      "F019",
+      "F019",
+      "F021",
+      "F022"
+    ],
+    "fase": "P3"
+  },
+  "A05.02": {
+    "id": "A05.02",
+    "nombre": "Editar condiciones",
+    "secuencia": "A502 Vigente → A519 Condiciones → A502 Guardar",
+    "vistas": [
+      "A502",
+      "A519",
+      "A502"
+    ],
+    "operaciones": [
+      "F019",
+      "F025",
+      "F019"
+    ],
+    "fase": "P3"
+  },
+  "A05.03": {
+    "id": "A05.03",
+    "nombre": "Nuevo alquiler",
+    "secuencia": "A501 Alquileres → A503 Espacio → A504 Inquilino → A505 Condiciones → A506 Contrato",
+    "vistas": [
+      "A501",
+      "A503",
+      "A504",
+      "A505",
+      "A506"
+    ],
+    "operaciones": [
+      "F019",
+      "F020",
+      "F020",
+      "F020",
+      "F020"
+    ],
+    "fase": "P3"
+  },
+  "A05.04": {
+    "id": "A05.04",
+    "nombre": "Registrar a la persona",
+    "secuencia": "A504 Inquilino → A603 Crear ficha → A604 Sin asignar → A503 Espacio → A504 Asignar",
+    "vistas": [
+      "A504",
+      "A603",
+      "A604",
+      "A503",
+      "A504"
+    ],
+    "operaciones": [
+      "F020",
+      "F028",
+      "F027",
+      "F020",
+      "F020"
+    ],
+    "fase": "P3"
+  },
+  "A05.05": {
+    "id": "A05.05",
+    "nombre": "Confirmar reserva",
+    "secuencia": "A506 Contrato → A507 Revisar → A508 Reservado → A613 Invitación",
+    "vistas": [
+      "A506",
+      "A507",
+      "A508",
+      "A613"
+    ],
+    "operaciones": [
+      "F020",
+      "F020",
+      "F020",
+      "F029"
+    ],
+    "fase": "P3"
+  },
+  "A05.06": {
+    "id": "A05.06",
+    "nombre": "Fechas superpuestas",
+    "secuencia": "A505 Condiciones → A509 Corregir fecha → A505 Reintentar",
+    "vistas": [
+      "A505",
+      "A509",
+      "A505"
+    ],
+    "operaciones": [
+      "F020",
+      "F020",
+      "F020"
+    ],
+    "fase": "P3"
+  },
+  "A05.07": {
+    "id": "A05.07",
+    "nombre": "Renovar el 302",
+    "secuencia": "A502 Vigente → A513 Nuevas fechas → A514 Renovado",
+    "vistas": [
+      "A502",
+      "A513",
+      "A514"
+    ],
+    "operaciones": [
+      "F019",
+      "F023",
+      "F023"
+    ],
+    "fase": "P3"
+  },
+  "A05.08": {
+    "id": "A05.08",
+    "nombre": "Vence este mes",
+    "secuencia": "A501 Alquileres → A512 Por vencer → A521 Renovar 101 → A522 Renovado",
+    "vistas": [
+      "A501",
+      "A512",
+      "A521",
+      "A522"
+    ],
+    "operaciones": [
+      "F019",
+      "F019",
+      "F023",
+      "F023"
+    ],
+    "fase": "P3"
+  },
+  "A05.09": {
+    "id": "A05.09",
+    "nombre": "Cerrar estancia",
+    "secuencia": "A502 Vigente → A515 Entrega → A516 Garantía → A517 Revisar cierre → A518 Acceso revocado",
+    "vistas": [
+      "A502",
+      "A515",
+      "A516",
+      "A517",
+      "A518"
+    ],
+    "operaciones": [
+      "F019",
+      "F024",
+      "F024",
+      "F024",
+      "F024"
+    ],
+    "fase": "P3"
+  },
+  "A05.10": {
+    "id": "A05.10",
+    "nombre": "Cambiar de inquilino",
+    "secuencia": "A518 Cierre → A523 Nuevo inquilino → A524 Revisar acceso → A525 Invitación → A618 Nueva cuenta",
+    "vistas": [
+      "A518",
+      "A523",
+      "A524",
+      "A525",
+      "A618"
+    ],
+    "operaciones": [
+      "F024",
+      "F026",
+      "F026",
+      "F026",
+      "F029"
+    ],
+    "fase": "P3"
+  },
+  "A05.11": {
+    "id": "A05.11",
+    "nombre": "Consultar archivo",
+    "secuencia": "A501 Alquileres → A520 Cerrados → A412 Historial → A413 Ver estancia",
+    "vistas": [
+      "A501",
+      "A520",
+      "A412",
+      "A413"
+    ],
+    "operaciones": [
+      "F019",
+      "F019",
+      "F017",
+      "F017"
+    ],
+    "fase": "P3"
+  },
+  "A06.01": {
+    "id": "A06.01",
+    "nombre": "Datos personales",
+    "secuencia": "A601 Inquilinos → A602 Ficha → A605 Editar → A602 Guardar",
+    "vistas": [
+      "A601",
+      "A602",
+      "A605",
+      "A602"
+    ],
+    "operaciones": [
+      "F027",
+      "F027",
+      "F028",
+      "F027"
+    ],
+    "fase": "P3"
+  },
+  "A06.02": {
+    "id": "A06.02",
+    "nombre": "Registrar persona",
+    "secuencia": "A203 Registrar → A603 Datos → A604 Sin asignar → A503 Elegir espacio",
+    "vistas": [
+      "A203",
+      "A603",
+      "A604",
+      "A503"
+    ],
+    "operaciones": [
+      "F006",
+      "F028",
+      "F027",
+      "F020"
+    ],
+    "fase": "P3"
+  },
+  "A06.03": {
+    "id": "A06.03",
+    "nombre": "Ver contrato",
+    "secuencia": "A602 Ficha → A502 Alquiler → A510 Contrato",
+    "vistas": [
+      "A602",
+      "A502",
+      "A510"
+    ],
+    "operaciones": [
+      "F027",
+      "F019",
+      "F021"
+    ],
+    "fase": "P3"
+  },
+  "A06.04": {
+    "id": "A06.04",
+    "nombre": "Conversar",
+    "secuencia": "A602 Ficha → A902 Chat → A903 Adjuntar",
+    "vistas": [
+      "A602",
+      "A902",
+      "A903"
+    ],
+    "operaciones": [
+      "F027",
+      "F049",
+      "F050"
+    ],
+    "fase": "P6"
+  },
+  "A06.05": {
+    "id": "A06.05",
+    "nombre": "Revisar la cuenta",
+    "secuencia": "A601 Inquilinos → A606 Accesos → A607 Dpto. 302",
+    "vistas": [
+      "A601",
+      "A606",
+      "A607"
+    ],
+    "operaciones": [
+      "F027",
+      "F029",
+      "F029"
+    ],
+    "fase": "P3"
+  },
+  "A06.06": {
+    "id": "A06.06",
+    "nombre": "Renovar por correo",
+    "secuencia": "A607 Cuenta → A608 Renovar → A609 Enlace enviado → A613 Pendientes",
+    "vistas": [
+      "A607",
+      "A608",
+      "A609",
+      "A613"
+    ],
+    "operaciones": [
+      "F029",
+      "F030",
+      "F030",
+      "F029"
+    ],
+    "fase": "P3"
+  },
+  "A06.07": {
+    "id": "A06.07",
+    "nombre": "Entrega presencial",
+    "secuencia": "A607 Cuenta → A608 Renovar → A610 Clave temporal",
+    "vistas": [
+      "A607",
+      "A608",
+      "A610"
+    ],
+    "operaciones": [
+      "F029",
+      "F030",
+      "F030"
+    ],
+    "fase": "P3"
+  },
+  "A06.08": {
+    "id": "A06.08",
+    "nombre": "Suspender y reactivar",
+    "secuencia": "A607 Cuenta → A611 Suspender → A612 Reactivar → A609 Invitación",
+    "vistas": [
+      "A607",
+      "A611",
+      "A612",
+      "A609"
+    ],
+    "operaciones": [
+      "F029",
+      "F031",
+      "F031",
+      "F030"
+    ],
+    "fase": "P3"
+  },
+  "A06.09": {
+    "id": "A06.09",
+    "nombre": "Cerrar sesiones",
+    "secuencia": "A607 Cuenta → A614 Actividad → A615 Cierre remoto",
+    "vistas": [
+      "A607",
+      "A614",
+      "A615"
+    ],
+    "operaciones": [
+      "F029",
+      "F032",
+      "F032"
+    ],
+    "fase": "P3"
+  },
+  "A06.10": {
+    "id": "A06.10",
+    "nombre": "Cuentas sin ocupante",
+    "secuencia": "A606 Accesos → A616 Inactivas → A503 Nuevo alquiler",
+    "vistas": [
+      "A606",
+      "A616",
+      "A503"
+    ],
+    "operaciones": [
+      "F029",
+      "F029",
+      "F020"
+    ],
+    "fase": "P3"
+  },
+  "A06.11": {
+    "id": "A06.11",
+    "nombre": "Estancias anteriores",
+    "secuencia": "A601 Inquilinos → A617 Anteriores → A412 Historial → A413 Contrato previo",
+    "vistas": [
+      "A601",
+      "A617",
+      "A412",
+      "A413"
+    ],
+    "operaciones": [
+      "F027",
+      "F027",
+      "F017",
+      "F017"
+    ],
+    "fase": "P3"
+  },
+  "A06.12": {
+    "id": "A06.12",
+    "nombre": "Reasignación del 302",
+    "secuencia": "A518 Revocar acceso → A523 Nueva estancia → A524 Revisar → A525 Renovar → A618 Acceso vigente",
+    "vistas": [
+      "A518",
+      "A523",
+      "A524",
+      "A525",
+      "A618"
+    ],
+    "operaciones": [
+      "F024",
+      "F026",
+      "F026",
+      "F026",
+      "F029"
+    ],
+    "fase": "P3"
+  },
+  "A07.01": {
+    "id": "A07.01",
+    "nombre": "Revisar un archivo",
+    "secuencia": "A701 Cobros → A706 Por revisar → A707 Lucía → A708 Ver PDF",
+    "vistas": [
+      "A701",
+      "A706",
+      "A707",
+      "A708"
+    ],
+    "operaciones": [
+      "F033",
+      "F033",
+      "F035",
+      "F035"
+    ],
+    "fase": "P4"
+  },
+  "A07.02": {
+    "id": "A07.02",
+    "nombre": "Confirmar pago",
+    "secuencia": "A707 Comprobante → A709 Verificar → A710 Confirmado → A711 Constancia",
+    "vistas": [
+      "A707",
+      "A709",
+      "A710",
+      "A711"
+    ],
+    "operaciones": [
+      "F035",
+      "F035",
+      "F035",
+      "F036"
+    ],
+    "fase": "P4"
+  },
+  "A07.03": {
+    "id": "A07.03",
+    "nombre": "Corregir un cobro",
+    "secuencia": "A717 Pagados → A711 Constancia → A728 Corregir → A711 Actualizada",
+    "vistas": [
+      "A717",
+      "A711",
+      "A728",
+      "A711"
+    ],
+    "operaciones": [
+      "F033",
+      "F036",
+      "F038",
+      "F036"
+    ],
+    "fase": "P4"
+  },
+  "A07.04": {
+    "id": "A07.04",
+    "nombre": "Archivo ilegible",
+    "secuencia": "A707 Comprobante → A712 Pedir corrección → A713 En espera → A706 Volver a revisar",
+    "vistas": [
+      "A707",
+      "A712",
+      "A713",
+      "A706"
+    ],
+    "operaciones": [
+      "F035",
+      "F035",
+      "F035",
+      "F033"
+    ],
+    "fase": "P4"
+  },
+  "A07.05": {
+    "id": "A07.05",
+    "nombre": "Validar Yape",
+    "secuencia": "A706 Por revisar → A723 Andrés → A724 Verificar → A717 Pagados",
+    "vistas": [
+      "A706",
+      "A723",
+      "A724",
+      "A717"
+    ],
+    "operaciones": [
+      "F033",
+      "F035",
+      "F035",
+      "F033"
+    ],
+    "fase": "P4"
+  },
+  "A07.06": {
+    "id": "A07.06",
+    "nombre": "Observar Yape",
+    "secuencia": "A723 Andrés → A725 Pedir corrección → A706 Por revisar",
+    "vistas": [
+      "A723",
+      "A725",
+      "A706"
+    ],
+    "operaciones": [
+      "F035",
+      "F035",
+      "F033"
+    ],
+    "fase": "P4"
+  },
+  "A07.07": {
+    "id": "A07.07",
+    "nombre": "Deuda individual",
+    "secuencia": "A701 Cobros → A702 Vencidos → A703 Elena → A720 Recordar → A721 Aviso enviado",
+    "vistas": [
+      "A701",
+      "A702",
+      "A703",
+      "A720",
+      "A721"
+    ],
+    "operaciones": [
+      "F033",
+      "F033",
+      "F033",
+      "F034",
+      "F034"
+    ],
+    "fase": "P4"
+  },
+  "A07.08": {
+    "id": "A07.08",
+    "nombre": "Avisar a varios",
+    "secuencia": "A702 Vencidos → A704 Seleccionar → A705 Avisos enviados → A901 Mensajes",
+    "vistas": [
+      "A702",
+      "A704",
+      "A705",
+      "A901"
+    ],
+    "operaciones": [
+      "F033",
+      "F034",
+      "F034",
+      "F048"
+    ],
+    "fase": "P6"
+  },
+  "A07.09": {
+    "id": "A07.09",
+    "nombre": "Abono parcial",
+    "secuencia": "A703 Deuda → A714 Recibido → A715 Revisar saldo → A716 S/ 500 pendientes",
+    "vistas": [
+      "A703",
+      "A714",
+      "A715",
+      "A716"
+    ],
+    "operaciones": [
+      "F033",
+      "F037",
+      "F037",
+      "F037"
+    ],
+    "fase": "P4"
+  },
+  "A07.10": {
+    "id": "A07.10",
+    "nombre": "Pago completo",
+    "secuencia": "A701 Cobros → A714 Registrar → A726 Pago íntegro → A727 Saldo al día",
+    "vistas": [
+      "A701",
+      "A714",
+      "A726",
+      "A727"
+    ],
+    "operaciones": [
+      "F033",
+      "F037",
+      "F037",
+      "F033"
+    ],
+    "fase": "P4"
+  },
+  "A07.11": {
+    "id": "A07.11",
+    "nombre": "Posible duplicado",
+    "secuencia": "A714 Registrar → A719 Detener → A710 Pago existente",
+    "vistas": [
+      "A714",
+      "A719",
+      "A710"
+    ],
+    "operaciones": [
+      "F037",
+      "F037",
+      "F035"
+    ],
+    "fase": "P4"
+  },
+  "A07.12": {
+    "id": "A07.12",
+    "nombre": "Buscar por persona",
+    "secuencia": "A701 Cobros → A722 Buscar → A707 Comprobante",
+    "vistas": [
+      "A701",
+      "A722",
+      "A707"
+    ],
+    "operaciones": [
+      "F033",
+      "F033",
+      "F035"
+    ],
+    "fase": "P4"
+  },
+  "A07.13": {
+    "id": "A07.13",
+    "nombre": "Filtrar y exportar",
+    "secuencia": "A701 Cobros → A717 Pagados → A718 Filtrar → A717 Resultados → A1207 Exportar",
+    "vistas": [
+      "A701",
+      "A717",
+      "A718",
+      "A717",
+      "A1207"
+    ],
+    "operaciones": [
+      "F033",
+      "F033",
+      "F033",
+      "F033",
+      "F070"
+    ],
+    "fase": "P9"
+  },
+  "A08.01": {
+    "id": "A08.01",
+    "nombre": "Registrar agua",
+    "secuencia": "A801 Servicios → A802 Recibo → A803 Repartir → A804 Participantes → A803 Volver",
+    "vistas": [
+      "A801",
+      "A802",
+      "A803",
+      "A804",
+      "A803"
+    ],
+    "operaciones": [
+      "F039",
+      "F040",
+      "F040",
+      "F040",
+      "F040"
+    ],
+    "fase": "P5"
+  },
+  "A08.02": {
+    "id": "A08.02",
+    "nombre": "Partes iguales",
+    "secuencia": "A803 Por igual → A808 Ver detalle → A809 Confirmar → A816 Historial",
+    "vistas": [
+      "A803",
+      "A808",
+      "A809",
+      "A816"
+    ],
+    "operaciones": [
+      "F040",
+      "F040",
+      "F040",
+      "F039"
+    ],
+    "fase": "P5"
+  },
+  "A08.03": {
+    "id": "A08.03",
+    "nombre": "Por residentes",
+    "secuencia": "A803 Personas → A805 Cálculo → A821 Residentes → A827 Revisar → A829 Confirmar",
+    "vistas": [
+      "A803",
+      "A805",
+      "A821",
+      "A827",
+      "A829"
+    ],
+    "operaciones": [
+      "F040",
+      "F040",
+      "F040",
+      "F040",
+      "F040"
+    ],
+    "fase": "P5"
+  },
+  "A08.04": {
+    "id": "A08.04",
+    "nombre": "Por consumo",
+    "secuencia": "A803 Consumo → A806 Lecturas → A828 Revisar → A829 Confirmar",
+    "vistas": [
+      "A803",
+      "A806",
+      "A828",
+      "A829"
+    ],
+    "operaciones": [
+      "F040",
+      "F040",
+      "F040",
+      "F040"
+    ],
+    "fase": "P5"
+  },
+  "A08.05": {
+    "id": "A08.05",
+    "nombre": "Lectura incompleta",
+    "secuencia": "A806 Lecturas → A807 Diferencia → A806 Recalcular → A828 Revisar",
+    "vistas": [
+      "A806",
+      "A807",
+      "A806",
+      "A828"
+    ],
+    "operaciones": [
+      "F040",
+      "F040",
+      "F040",
+      "F040"
+    ],
+    "fase": "P5"
+  },
+  "A08.06": {
+    "id": "A08.06",
+    "nombre": "Registrar luz",
+    "secuencia": "A801 Servicios → A810 Lectura → A812 Cálculo → A813 Agregar → A701 Cobros",
+    "vistas": [
+      "A801",
+      "A810",
+      "A812",
+      "A813",
+      "A701"
+    ],
+    "operaciones": [
+      "F039",
+      "F041",
+      "F041",
+      "F041",
+      "F033"
+    ],
+    "fase": "P5"
+  },
+  "A08.07": {
+    "id": "A08.07",
+    "nombre": "Lectura menor",
+    "secuencia": "A810 Lectura → A811 Advertencia → A822 Medidor nuevo → A810 Actualizar",
+    "vistas": [
+      "A810",
+      "A811",
+      "A822",
+      "A810"
+    ],
+    "operaciones": [
+      "F041",
+      "F041",
+      "F040",
+      "F041"
+    ],
+    "fase": "P5"
+  },
+  "A08.08": {
+    "id": "A08.08",
+    "nombre": "Gasto común",
+    "secuencia": "A801 Servicios → A814 Importe → A815 Distribuir → A816 Historial",
+    "vistas": [
+      "A801",
+      "A814",
+      "A815",
+      "A816"
+    ],
+    "operaciones": [
+      "F039",
+      "F042",
+      "F042",
+      "F039"
+    ],
+    "fase": "P5"
+  },
+  "A08.09": {
+    "id": "A08.09",
+    "nombre": "Ajuste tras el pago",
+    "secuencia": "A816 Historial → A824 Recibo de agua → A817 Corregir → A818 Ajuste",
+    "vistas": [
+      "A816",
+      "A824",
+      "A817",
+      "A818"
+    ],
+    "operaciones": [
+      "F039",
+      "F046",
+      "F043",
+      "F043"
+    ],
+    "fase": "P5"
+  },
+  "A08.10": {
+    "id": "A08.10",
+    "nombre": "Archivos de luz",
+    "secuencia": "A801 Servicios → A823 Recibos → A825 Ver archivo → A826 Consumos",
+    "vistas": [
+      "A801",
+      "A823",
+      "A825",
+      "A826"
+    ],
+    "operaciones": [
+      "F039",
+      "F039",
+      "F046",
+      "F044"
+    ],
+    "fase": "P5"
+  },
+  "A08.11": {
+    "id": "A08.11",
+    "nombre": "Comparar y exportar",
+    "secuencia": "A801 Servicios → A819 Agua → A826 Luz → A830 Exportar",
+    "vistas": [
+      "A801",
+      "A819",
+      "A826",
+      "A830"
+    ],
+    "operaciones": [
+      "F039",
+      "F044",
+      "F044",
+      "F047"
+    ],
+    "fase": "P5"
+  },
+  "A08.12": {
+    "id": "A08.12",
+    "nombre": "Configurar servicios",
+    "secuencia": "A801 Servicios → A820 Preferencias → A801 Guardar",
+    "vistas": [
+      "A801",
+      "A820",
+      "A801"
+    ],
+    "operaciones": [
+      "F039",
+      "F045",
+      "F039"
+    ],
+    "fase": "P5"
+  },
+  "A09.01": {
+    "id": "A09.01",
+    "nombre": "Iniciar un chat",
+    "secuencia": "A901 Mensajes → A906 Buscar → A902 Conversación",
+    "vistas": [
+      "A901",
+      "A906",
+      "A902"
+    ],
+    "operaciones": [
+      "F048",
+      "F048",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "A09.02": {
+    "id": "A09.02",
+    "nombre": "Resolver una duda",
+    "secuencia": "A902 Chat → A903 Adjuntar → A904 Revisar envío → A905 Enviado",
+    "vistas": [
+      "A902",
+      "A903",
+      "A904",
+      "A905"
+    ],
+    "operaciones": [
+      "F049",
+      "F050",
+      "F050",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "A09.03": {
+    "id": "A09.03",
+    "nombre": "Error al enviar",
+    "secuencia": "A904 Enviar → A917 Reintentar → A905 Enviado",
+    "vistas": [
+      "A904",
+      "A917",
+      "A905"
+    ],
+    "operaciones": [
+      "F050",
+      "F049",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "A09.04": {
+    "id": "A09.04",
+    "nombre": "Buscar un mensaje",
+    "secuencia": "A902 Chat → A919 Buscar → A905 Ir al mensaje",
+    "vistas": [
+      "A902",
+      "A919",
+      "A905"
+    ],
+    "operaciones": [
+      "F049",
+      "F048",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "A09.05": {
+    "id": "A09.05",
+    "nombre": "Ver compartidos",
+    "secuencia": "A905 Chat → A918 Archivos → A824 Recibo de agua",
+    "vistas": [
+      "A905",
+      "A918",
+      "A824"
+    ],
+    "operaciones": [
+      "F049",
+      "F054",
+      "F046"
+    ],
+    "fase": "P6"
+  },
+  "A09.06": {
+    "id": "A09.06",
+    "nombre": "Acordar renovación",
+    "secuencia": "A901 Mensajes → A921 Andrés → A521 Renovar → A522 Confirmación",
+    "vistas": [
+      "A901",
+      "A921",
+      "A521",
+      "A522"
+    ],
+    "operaciones": [
+      "F048",
+      "F049",
+      "F023",
+      "F023"
+    ],
+    "fase": "P6"
+  },
+  "A09.07": {
+    "id": "A09.07",
+    "nombre": "Aviso al edificio",
+    "secuencia": "A901 Mensajes → A907 Redactar → A908 Confirmar → A909 Aviso enviado",
+    "vistas": [
+      "A901",
+      "A907",
+      "A908",
+      "A909"
+    ],
+    "operaciones": [
+      "F048",
+      "F051",
+      "F051",
+      "F051"
+    ],
+    "fase": "P6"
+  },
+  "A09.08": {
+    "id": "A09.08",
+    "nombre": "Atender un reporte",
+    "secuencia": "A901 Mensajes → A910 Solicitudes → A911 Reporte → A912 Programar → A913 Seguimiento",
+    "vistas": [
+      "A901",
+      "A910",
+      "A911",
+      "A912",
+      "A913"
+    ],
+    "operaciones": [
+      "F048",
+      "F052",
+      "F052",
+      "F053",
+      "F052"
+    ],
+    "fase": "P6"
+  },
+  "A09.09": {
+    "id": "A09.09",
+    "nombre": "Gasto de reparación",
+    "secuencia": "A913 Seguimiento → A1204 Registrar → A1205 Detalle",
+    "vistas": [
+      "A913",
+      "A1204",
+      "A1205"
+    ],
+    "operaciones": [
+      "F052",
+      "F069",
+      "F069"
+    ],
+    "fase": "P9"
+  },
+  "A09.10": {
+    "id": "A09.10",
+    "nombre": "Cerrar el reporte",
+    "secuencia": "A913 Seguimiento → A914 Resolver → A915 Resuelta",
+    "vistas": [
+      "A913",
+      "A914",
+      "A915"
+    ],
+    "operaciones": [
+      "F052",
+      "F053",
+      "F053"
+    ],
+    "fase": "P6"
+  },
+  "A09.11": {
+    "id": "A09.11",
+    "nombre": "Registrar incidencia",
+    "secuencia": "A203 Registrar → A916 Incidencia → A920 Todas → A910 Abiertas",
+    "vistas": [
+      "A203",
+      "A916",
+      "A920",
+      "A910"
+    ],
+    "operaciones": [
+      "F006",
+      "F087",
+      "F052",
+      "F052"
+    ],
+    "fase": "P6"
+  },
+  "A10.01": {
+    "id": "A10.01",
+    "nombre": "Crear anuncio",
+    "secuencia": "A203 Registrar → A1003 Espacio → A1004 Descripción → A1005 Galería → A1008 Revisar",
+    "vistas": [
+      "A203",
+      "A1003",
+      "A1004",
+      "A1005",
+      "A1008"
+    ],
+    "operaciones": [
+      "F006",
+      "F056",
+      "F056",
+      "F056",
+      "F056"
+    ],
+    "fase": "P7"
+  },
+  "A10.02": {
+    "id": "A10.02",
+    "nombre": "Subir y ordenar",
+    "secuencia": "A1005 Galería → A1022 Subir fotos → A1005 Fotos → A1018 Portada → A1005 Guardar",
+    "vistas": [
+      "A1005",
+      "A1022",
+      "A1005",
+      "A1018",
+      "A1005"
+    ],
+    "operaciones": [
+      "F056",
+      "F056",
+      "F056",
+      "F056",
+      "F056"
+    ],
+    "fase": "P7"
+  },
+  "A10.03": {
+    "id": "A10.03",
+    "nombre": "Recorrido virtual",
+    "secuencia": "A1005 Galería → A1006 Enlazar 360° → A1005 Guardar",
+    "vistas": [
+      "A1005",
+      "A1006",
+      "A1005"
+    ],
+    "operaciones": [
+      "F056",
+      "F056",
+      "F056"
+    ],
+    "fase": "P7"
+  },
+  "A10.04": {
+    "id": "A10.04",
+    "nombre": "Revisar y publicar",
+    "secuencia": "A1008 Revisión → A1007 Vista pública → A1008 Volver → A1009 Publicar → A1002 Gestionar",
+    "vistas": [
+      "A1008",
+      "A1007",
+      "A1008",
+      "A1009",
+      "A1002"
+    ],
+    "operaciones": [
+      "F056",
+      "F057",
+      "F056",
+      "F056",
+      "F055"
+    ],
+    "fase": "P7"
+  },
+  "A10.05": {
+    "id": "A10.05",
+    "nombre": "Editar datos",
+    "secuencia": "A1001 Publicados → A1002 Anuncio → A1012 Editar → A1023 Ubicación → A1012 Guardar",
+    "vistas": [
+      "A1001",
+      "A1002",
+      "A1012",
+      "A1023",
+      "A1012"
+    ],
+    "operaciones": [
+      "F055",
+      "F055",
+      "F056",
+      "F056",
+      "F056"
+    ],
+    "fase": "P7"
+  },
+  "A10.06": {
+    "id": "A10.06",
+    "nombre": "Compartir un anuncio",
+    "secuencia": "A1002 Anuncio → A1010 QR individual → A1021 Compartir",
+    "vistas": [
+      "A1002",
+      "A1010",
+      "A1021"
+    ],
+    "operaciones": [
+      "F055",
+      "F058",
+      "F058"
+    ],
+    "fase": "P7"
+  },
+  "A10.07": {
+    "id": "A10.07",
+    "nombre": "Compartir catálogo",
+    "secuencia": "A1001 Publicados → A1011 QR general → A1019 Catálogo → A1007 Casa Grau",
+    "vistas": [
+      "A1001",
+      "A1011",
+      "A1019",
+      "A1007"
+    ],
+    "operaciones": [
+      "F055",
+      "F058",
+      "F060",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "A10.08": {
+    "id": "A10.08",
+    "nombre": "Pausar y reactivar",
+    "secuencia": "A1002 Anuncio → A1013 Pausar → A1014 En pausa → A1008 Revisar → A1009 Reactivar",
+    "vistas": [
+      "A1002",
+      "A1013",
+      "A1014",
+      "A1008",
+      "A1009"
+    ],
+    "operaciones": [
+      "F055",
+      "F059",
+      "F059",
+      "F056",
+      "F056"
+    ],
+    "fase": "P7"
+  },
+  "A10.09": {
+    "id": "A10.09",
+    "nombre": "Guardar borrador",
+    "secuencia": "A410 Espacio nuevo → A1017 Borrador → A1015 Guardados",
+    "vistas": [
+      "A410",
+      "A1017",
+      "A1015"
+    ],
+    "operaciones": [
+      "F015",
+      "F055",
+      "F055"
+    ],
+    "fase": "P7"
+  },
+  "A10.10": {
+    "id": "A10.10",
+    "nombre": "Eliminar borrador",
+    "secuencia": "A1015 Borradores → A1017 Casa Prado → A1020 Eliminar → A1015 Volver",
+    "vistas": [
+      "A1015",
+      "A1017",
+      "A1020",
+      "A1015"
+    ],
+    "operaciones": [
+      "F055",
+      "F055",
+      "F059",
+      "F055"
+    ],
+    "fase": "P7"
+  },
+  "A10.11": {
+    "id": "A10.11",
+    "nombre": "Retomar Casa Grau",
+    "secuencia": "A1015 Borradores → A1004 Descripción → A1005 Fotos → A1008 Revisar",
+    "vistas": [
+      "A1015",
+      "A1004",
+      "A1005",
+      "A1008"
+    ],
+    "operaciones": [
+      "F055",
+      "F056",
+      "F056",
+      "F056"
+    ],
+    "fase": "P7"
+  },
+  "A10.12": {
+    "id": "A10.12",
+    "nombre": "Visitas y actividad",
+    "secuencia": "A1002 Anuncio → A1016 Actividad → A1101 Visitas → A1105 Horarios",
+    "vistas": [
+      "A1002",
+      "A1016",
+      "A1101",
+      "A1105"
+    ],
+    "operaciones": [
+      "F055",
+      "F055",
+      "F061",
+      "F063"
+    ],
+    "fase": "P8"
+  },
+  "A11.01": {
+    "id": "A11.01",
+    "nombre": "Atender una solicitud",
+    "secuencia": "A1101 Agenda → A1112 Solicitudes → A1102 Valeria → A1103 Confirmar",
+    "vistas": [
+      "A1101",
+      "A1112",
+      "A1102",
+      "A1103"
+    ],
+    "operaciones": [
+      "F061",
+      "F061",
+      "F061",
+      "F061"
+    ],
+    "fase": "P8"
+  },
+  "A11.02": {
+    "id": "A11.02",
+    "nombre": "Rechazar y avisar",
+    "secuencia": "A1102 Solicitud → A1113 Rechazar → A1112 Pendientes",
+    "vistas": [
+      "A1102",
+      "A1113",
+      "A1112"
+    ],
+    "operaciones": [
+      "F061",
+      "F061",
+      "F061"
+    ],
+    "fase": "P8"
+  },
+  "A11.03": {
+    "id": "A11.03",
+    "nombre": "Cambiar de hora",
+    "secuencia": "A1103 Confirmada → A1104 Proponer hora → A1110 En espera",
+    "vistas": [
+      "A1103",
+      "A1104",
+      "A1110"
+    ],
+    "operaciones": [
+      "F061",
+      "F062",
+      "F062"
+    ],
+    "fase": "P8"
+  },
+  "A11.04": {
+    "id": "A11.04",
+    "nombre": "Contactar al visitante",
+    "secuencia": "A1103 Visita → A1115 Contactar",
+    "vistas": [
+      "A1103",
+      "A1115"
+    ],
+    "operaciones": [
+      "F061",
+      "F067"
+    ],
+    "fase": "P8"
+  },
+  "A11.05": {
+    "id": "A11.05",
+    "nombre": "Cancelar reserva",
+    "secuencia": "A1103 Visita → A1107 Cancelar → A1111 Aviso enviado → A1101 Agenda",
+    "vistas": [
+      "A1103",
+      "A1107",
+      "A1111",
+      "A1101"
+    ],
+    "operaciones": [
+      "F061",
+      "F065",
+      "F065",
+      "F061"
+    ],
+    "fase": "P8"
+  },
+  "A11.06": {
+    "id": "A11.06",
+    "nombre": "Definir horarios",
+    "secuencia": "A1002 Anuncio → A1105 Horarios → A1114 Añadir turno → A1105 Guardar",
+    "vistas": [
+      "A1002",
+      "A1105",
+      "A1114",
+      "A1105"
+    ],
+    "operaciones": [
+      "F055",
+      "F063",
+      "F063",
+      "F063"
+    ],
+    "fase": "P8"
+  },
+  "A11.07": {
+    "id": "A11.07",
+    "nombre": "Agendar manualmente",
+    "secuencia": "A203 Registrar → A1106 Persona y hora → A1103 Confirmación",
+    "vistas": [
+      "A203",
+      "A1106",
+      "A1103"
+    ],
+    "operaciones": [
+      "F006",
+      "F064",
+      "F061"
+    ],
+    "fase": "P8"
+  },
+  "A11.08": {
+    "id": "A11.08",
+    "nombre": "Resolver cruce",
+    "secuencia": "A1106 Nueva visita → A1116 Turno ocupado → A1106 Corregir",
+    "vistas": [
+      "A1106",
+      "A1116",
+      "A1106"
+    ],
+    "operaciones": [
+      "F064",
+      "F062",
+      "F064"
+    ],
+    "fase": "P8"
+  },
+  "A11.09": {
+    "id": "A11.09",
+    "nombre": "Registrar resultado",
+    "secuencia": "A1101 Agenda → A1103 Visita → A1108 Resultado → A1109 Historial",
+    "vistas": [
+      "A1101",
+      "A1103",
+      "A1108",
+      "A1109"
+    ],
+    "operaciones": [
+      "F061",
+      "F061",
+      "F066",
+      "F061"
+    ],
+    "fase": "P8"
+  },
+  "A11.10": {
+    "id": "A11.10",
+    "nombre": "Pasar a contrato",
+    "secuencia": "A1109 Historial → A503 Espacio → A504 Persona → A505 Condiciones → A506 Contrato",
+    "vistas": [
+      "A1109",
+      "A503",
+      "A504",
+      "A505",
+      "A506"
+    ],
+    "operaciones": [
+      "F061",
+      "F020",
+      "F020",
+      "F020",
+      "F020"
+    ],
+    "fase": "P8"
+  },
+  "A12.01": {
+    "id": "A12.01",
+    "nombre": "Consultar balance",
+    "secuencia": "A202 Mi gestión → A1201 Balance → A1209 Filtros → A1201 Resultado",
+    "vistas": [
+      "A202",
+      "A1201",
+      "A1209",
+      "A1201"
+    ],
+    "operaciones": [
+      "F006",
+      "F068",
+      "F068",
+      "F068"
+    ],
+    "fase": "P9"
+  },
+  "A12.02": {
+    "id": "A12.02",
+    "nombre": "Comparar ingresos",
+    "secuencia": "A1201 Balance → A1202 Ingresos → A701 Cobros",
+    "vistas": [
+      "A1201",
+      "A1202",
+      "A701"
+    ],
+    "operaciones": [
+      "F068",
+      "F068",
+      "F033"
+    ],
+    "fase": "P9"
+  },
+  "A12.03": {
+    "id": "A12.03",
+    "nombre": "Revisar vencidos",
+    "secuencia": "A1201 Balance → A702 Vencidos → A703 Deuda",
+    "vistas": [
+      "A1201",
+      "A702",
+      "A703"
+    ],
+    "operaciones": [
+      "F068",
+      "F033",
+      "F033"
+    ],
+    "fase": "P9"
+  },
+  "A12.04": {
+    "id": "A12.04",
+    "nombre": "Gasto propio",
+    "secuencia": "A203 Registrar → A1204 Gasto → A1205 Detalle → A1203 Gastos",
+    "vistas": [
+      "A203",
+      "A1204",
+      "A1205",
+      "A1203"
+    ],
+    "operaciones": [
+      "F006",
+      "F069",
+      "F069",
+      "F068"
+    ],
+    "fase": "P9"
+  },
+  "A12.05": {
+    "id": "A12.05",
+    "nombre": "Editar movimiento",
+    "secuencia": "A1203 Gastos → A1211 Movimientos → A1205 Detalle → A1204 Editar",
+    "vistas": [
+      "A1203",
+      "A1211",
+      "A1205",
+      "A1204"
+    ],
+    "operaciones": [
+      "F068",
+      "F068",
+      "F069",
+      "F069"
+    ],
+    "fase": "P9"
+  },
+  "A12.06": {
+    "id": "A12.06",
+    "nombre": "Eliminar un gasto",
+    "secuencia": "A1205 Detalle → A1210 Confirmar → A1203 Volver",
+    "vistas": [
+      "A1205",
+      "A1210",
+      "A1203"
+    ],
+    "operaciones": [
+      "F069",
+      "F069",
+      "F068"
+    ],
+    "fase": "P9"
+  },
+  "A12.07": {
+    "id": "A12.07",
+    "nombre": "Consultar ocupación",
+    "secuencia": "A1201 Balance → A1206 Ocupación → A401 Mapa → A402 Vacantes",
+    "vistas": [
+      "A1201",
+      "A1206",
+      "A401",
+      "A402"
+    ],
+    "operaciones": [
+      "F068",
+      "F068",
+      "F014",
+      "F014"
+    ],
+    "fase": "P9"
+  },
+  "A12.08": {
+    "id": "A12.08",
+    "nombre": "Exportar a PDF",
+    "secuencia": "A1201 Balance → A1207 Contenido → A1208 Archivo listo → A1212 Vista previa",
+    "vistas": [
+      "A1201",
+      "A1207",
+      "A1208",
+      "A1212"
+    ],
+    "operaciones": [
+      "F068",
+      "F070",
+      "F070",
+      "F070"
+    ],
+    "fase": "P9"
+  },
+  "A12.09": {
+    "id": "A12.09",
+    "nombre": "Cambiar formato",
+    "secuencia": "A1212 Vista previa → A1207 Hoja de cálculo",
+    "vistas": [
+      "A1212",
+      "A1207"
+    ],
+    "operaciones": [
+      "F070",
+      "F070"
+    ],
+    "fase": "P9"
+  },
+  "A13.01": {
+    "id": "A13.01",
+    "nombre": "Editar perfil",
+    "secuencia": "A202 Mi gestión → A1301 Ajustes → A1302 Perfil → A1321 Foto → A1302 Guardar",
+    "vistas": [
+      "A202",
+      "A1301",
+      "A1302",
+      "A1321",
+      "A1302"
+    ],
+    "operaciones": [
+      "F006",
+      "F071",
+      "F071",
+      "F071",
+      "F071"
+    ],
+    "fase": "P2"
+  },
+  "A13.02": {
+    "id": "A13.02",
+    "nombre": "Agregar cuenta",
+    "secuencia": "A1301 Ajustes → A1303 Medios → A1315 Agregar → A1314 Banco → A1303 Guardar",
+    "vistas": [
+      "A1301",
+      "A1303",
+      "A1315",
+      "A1314",
+      "A1303"
+    ],
+    "operaciones": [
+      "F071",
+      "F072",
+      "F072",
+      "F072",
+      "F072"
+    ],
+    "fase": "P1"
+  },
+  "A13.03": {
+    "id": "A13.03",
+    "nombre": "Configurar Yape",
+    "secuencia": "A1303 Medios → A1304 Yape → A1303 Guardar",
+    "vistas": [
+      "A1303",
+      "A1304",
+      "A1303"
+    ],
+    "operaciones": [
+      "F072",
+      "F072",
+      "F072"
+    ],
+    "fase": "P1"
+  },
+  "A13.04": {
+    "id": "A13.04",
+    "nombre": "Quitar Yape",
+    "secuencia": "A1303 Medios → A1304 Yape → A1316 Confirmar → A1303 Medios",
+    "vistas": [
+      "A1303",
+      "A1304",
+      "A1316",
+      "A1303"
+    ],
+    "operaciones": [
+      "F072",
+      "F072",
+      "F072",
+      "F072"
+    ],
+    "fase": "P1"
+  },
+  "A13.05": {
+    "id": "A13.05",
+    "nombre": "Configurar avisos",
+    "secuencia": "A206 Notificaciones → A1305 Preferencias → A1301 Ajustes",
+    "vistas": [
+      "A206",
+      "A1305",
+      "A1301"
+    ],
+    "operaciones": [
+      "F008",
+      "F073",
+      "F071"
+    ],
+    "fase": "P2"
+  },
+  "A13.06": {
+    "id": "A13.06",
+    "nombre": "Cambiar contraseña",
+    "secuencia": "A1301 Ajustes → A1306 Seguridad → A1307 Nueva clave → A1306 Guardar",
+    "vistas": [
+      "A1301",
+      "A1306",
+      "A1307",
+      "A1306"
+    ],
+    "operaciones": [
+      "F071",
+      "F074",
+      "F074",
+      "F074"
+    ],
+    "fase": "P1"
+  },
+  "A13.07": {
+    "id": "A13.07",
+    "nombre": "Verificación en dos pasos",
+    "secuencia": "A1306 Seguridad → A1317 Revisar correo → A102 Verificar código",
+    "vistas": [
+      "A1306",
+      "A1317",
+      "A102"
+    ],
+    "operaciones": [
+      "F074",
+      "F074",
+      "F001"
+    ],
+    "fase": "P1"
+  },
+  "A13.08": {
+    "id": "A13.08",
+    "nombre": "Cerrar otra sesión",
+    "secuencia": "A1306 Seguridad → A1308 Dispositivos → A1320 Confirmar",
+    "vistas": [
+      "A1306",
+      "A1308",
+      "A1320"
+    ],
+    "operaciones": [
+      "F074",
+      "F075",
+      "F075"
+    ],
+    "fase": "P1"
+  },
+  "A13.09": {
+    "id": "A13.09",
+    "nombre": "Ocultar saldos",
+    "secuencia": "A1306 Seguridad → A212 Montos ocultos → A201 Mostrar",
+    "vistas": [
+      "A1306",
+      "A212",
+      "A201"
+    ],
+    "operaciones": [
+      "F074",
+      "F005",
+      "F005"
+    ],
+    "fase": "P2"
+  },
+  "A13.10": {
+    "id": "A13.10",
+    "nombre": "Mejorar legibilidad",
+    "secuencia": "A1301 Ajustes → A1309 Accesibilidad → A1301 Aplicar",
+    "vistas": [
+      "A1301",
+      "A1309",
+      "A1301"
+    ],
+    "operaciones": [
+      "F071",
+      "F076",
+      "F071"
+    ],
+    "fase": "P1"
+  },
+  "A13.11": {
+    "id": "A13.11",
+    "nombre": "Consultar ayuda",
+    "secuencia": "A1310 Ayuda → A1311 Renovar clave → A606 Accesos",
+    "vistas": [
+      "A1310",
+      "A1311",
+      "A606"
+    ],
+    "operaciones": [
+      "F077",
+      "F077",
+      "F029"
+    ],
+    "fase": "P3"
+  },
+  "A13.12": {
+    "id": "A13.12",
+    "nombre": "Ayuda sobre cobros",
+    "secuencia": "A1310 Ayuda → A728 Corregir cobro",
+    "vistas": [
+      "A1310",
+      "A728"
+    ],
+    "operaciones": [
+      "F077",
+      "F038"
+    ],
+    "fase": "P4"
+  },
+  "A13.13": {
+    "id": "A13.13",
+    "nombre": "Ayuda sobre servicios",
+    "secuencia": "A1310 Ayuda → A803 Repartir agua",
+    "vistas": [
+      "A1310",
+      "A803"
+    ],
+    "operaciones": [
+      "F077",
+      "F040"
+    ],
+    "fase": "P5"
+  },
+  "A13.14": {
+    "id": "A13.14",
+    "nombre": "Ayuda sobre catálogo",
+    "secuencia": "A1310 Ayuda → A1011 Compartir QR",
+    "vistas": [
+      "A1310",
+      "A1011"
+    ],
+    "operaciones": [
+      "F077",
+      "F058"
+    ],
+    "fase": "P7"
+  },
+  "A13.15": {
+    "id": "A13.15",
+    "nombre": "Pedir ayuda",
+    "secuencia": "A1301 Ajustes → A1310 Ayuda → A1312 Consulta → A1319 Enviada",
+    "vistas": [
+      "A1301",
+      "A1310",
+      "A1312",
+      "A1319"
+    ],
+    "operaciones": [
+      "F071",
+      "F077",
+      "F078",
+      "F078"
+    ],
+    "fase": "P1"
+  },
+  "A13.16": {
+    "id": "A13.16",
+    "nombre": "Instalar acceso directo",
+    "secuencia": "A1301 Ajustes → A1318 Instalar",
+    "vistas": [
+      "A1301",
+      "A1318"
+    ],
+    "operaciones": [
+      "F071",
+      "F080"
+    ],
+    "fase": "P1"
+  },
+  "A13.17": {
+    "id": "A13.17",
+    "nombre": "Salir de la cuenta",
+    "secuencia": "A202 Mi gestión → A1313 Cerrar sesión → A101 Ingresar",
+    "vistas": [
+      "A202",
+      "A1313",
+      "A101"
+    ],
+    "operaciones": [
+      "F006",
+      "F079",
+      "F001"
+    ],
+    "fase": "P2"
+  },
+  "I01.01": {
+    "id": "I01.01",
+    "nombre": "Primera vez",
+    "secuencia": "I101 Ingresar → I102 Crear clave → I201 Inicio",
+    "vistas": [
+      "I101",
+      "I102",
+      "I201"
+    ],
+    "operaciones": [
+      "F001",
+      "F001",
+      "F081"
+    ],
+    "fase": "P4"
+  },
+  "I01.02": {
+    "id": "I01.02",
+    "nombre": "Acceso habitual",
+    "secuencia": "I101 Ingresar → I201 Inicio",
+    "vistas": [
+      "I101",
+      "I201"
+    ],
+    "operaciones": [
+      "F001",
+      "F081"
+    ],
+    "fase": "P4"
+  },
+  "I01.03": {
+    "id": "I01.03",
+    "nombre": "Datos incorrectos",
+    "secuencia": "I101 Ingresar → I103 Revisar datos → I101 Reintentar",
+    "vistas": [
+      "I101",
+      "I103",
+      "I101"
+    ],
+    "operaciones": [
+      "F001",
+      "F001",
+      "F001"
+    ],
+    "fase": "P1"
+  },
+  "I01.04": {
+    "id": "I01.04",
+    "nombre": "Olvidé mi contraseña",
+    "secuencia": "I104 Recuperar → I105 Verificar código → I106 Nueva clave → I107 Guardar → I101 Ingresar",
+    "vistas": [
+      "I104",
+      "I105",
+      "I106",
+      "I107",
+      "I101"
+    ],
+    "operaciones": [
+      "F002",
+      "F002",
+      "F002",
+      "F002",
+      "F001"
+    ],
+    "fase": "P1"
+  },
+  "I01.05": {
+    "id": "I01.05",
+    "nombre": "Sin acceso al correo",
+    "secuencia": "I104 Recuperar → I108 Pedir ayuda",
+    "vistas": [
+      "I104",
+      "I108"
+    ],
+    "operaciones": [
+      "F002",
+      "F002"
+    ],
+    "fase": "P1"
+  },
+  "I01.06": {
+    "id": "I01.06",
+    "nombre": "Sin conexión",
+    "secuencia": "I205 Reintentar → I101 Ingresar → I201 Inicio",
+    "vistas": [
+      "I205",
+      "I101",
+      "I201"
+    ],
+    "operaciones": [
+      "F004",
+      "F001",
+      "F081"
+    ],
+    "fase": "P4"
+  },
+  "I02.01": {
+    "id": "I02.01",
+    "nombre": "Activar los avisos",
+    "secuencia": "I201 Inicio → I202 Campana → I804 Configurar → I808 Guardar",
+    "vistas": [
+      "I201",
+      "I202",
+      "I804",
+      "I808"
+    ],
+    "operaciones": [
+      "F081",
+      "F008",
+      "F073",
+      "F076"
+    ],
+    "fase": "P4"
+  },
+  "I02.02": {
+    "id": "I02.02",
+    "nombre": "Leer todo",
+    "secuencia": "I202 Avisos → I203 Sin leer → I202 Ver todas",
+    "vistas": [
+      "I202",
+      "I203",
+      "I202"
+    ],
+    "operaciones": [
+      "F008",
+      "F008",
+      "F008"
+    ],
+    "fase": "P4"
+  },
+  "I02.03": {
+    "id": "I02.03",
+    "nombre": "Abrir un mensaje",
+    "secuencia": "I202 Mensaje → I601 Chat con Diego",
+    "vistas": [
+      "I202",
+      "I601"
+    ],
+    "operaciones": [
+      "F008",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I02.04": {
+    "id": "I02.04",
+    "nombre": "Desglose del mes",
+    "secuencia": "I201 Alquiler → I305 Renta de julio → I401 Total de julio",
+    "vistas": [
+      "I201",
+      "I305",
+      "I401"
+    ],
+    "operaciones": [
+      "F081",
+      "F081",
+      "F081"
+    ],
+    "fase": "P4"
+  },
+  "I02.05": {
+    "id": "I02.05",
+    "nombre": "Revisar los servicios",
+    "secuencia": "I201 Agua → I502 Reparto → I503 Ver recibo",
+    "vistas": [
+      "I201",
+      "I502",
+      "I503"
+    ],
+    "operaciones": [
+      "F081",
+      "F086",
+      "F046"
+    ],
+    "fase": "P5"
+  },
+  "I02.06": {
+    "id": "I02.06",
+    "nombre": "Consultar la luz",
+    "secuencia": "I201 Luz → I504 Lecturas → I505 Ver recibo",
+    "vistas": [
+      "I201",
+      "I504",
+      "I505"
+    ],
+    "operaciones": [
+      "F081",
+      "F086",
+      "F046"
+    ],
+    "fase": "P5"
+  },
+  "I02.07": {
+    "id": "I02.07",
+    "nombre": "Ver movimientos",
+    "secuencia": "I201 Historial → I204 Mi estancia → I414 Pagos anteriores",
+    "vistas": [
+      "I201",
+      "I204",
+      "I414"
+    ],
+    "operaciones": [
+      "F081",
+      "F081",
+      "F081"
+    ],
+    "fase": "P4"
+  },
+  "I02.08": {
+    "id": "I02.08",
+    "nombre": "Enviar un pago",
+    "secuencia": "I201 Inicio → I404 Comprobante → I406 Adjuntar → I408 Revisar → I409 En revisión",
+    "vistas": [
+      "I201",
+      "I404",
+      "I406",
+      "I408",
+      "I409"
+    ],
+    "operaciones": [
+      "F081",
+      "F084",
+      "F084",
+      "F084",
+      "F084"
+    ],
+    "fase": "P4"
+  },
+  "I02.09": {
+    "id": "I02.09",
+    "nombre": "Conexión perdida",
+    "secuencia": "I205 Reintentar → I201 Inicio",
+    "vistas": [
+      "I205",
+      "I201"
+    ],
+    "operaciones": [
+      "F004",
+      "F081"
+    ],
+    "fase": "P4"
+  },
+  "I03.01": {
+    "id": "I03.01",
+    "nombre": "Consultar la estancia",
+    "secuencia": "I801 Perfil → I301 Mi alquiler → I401 Ver pagos",
+    "vistas": [
+      "I801",
+      "I301",
+      "I401"
+    ],
+    "operaciones": [
+      "F071",
+      "F082",
+      "F081"
+    ],
+    "fase": "P4"
+  },
+  "I03.02": {
+    "id": "I03.02",
+    "nombre": "Abrir el contrato",
+    "secuencia": "I201 Contrato → I302 Vista previa → I303 Descargar",
+    "vistas": [
+      "I201",
+      "I302",
+      "I303"
+    ],
+    "operaciones": [
+      "F081",
+      "F021",
+      "F021"
+    ],
+    "fase": "P4"
+  },
+  "I03.03": {
+    "id": "I03.03",
+    "nombre": "Entrar desde alquiler",
+    "secuencia": "I301 Mi alquiler → I302 Ver contrato → I601 Preguntar",
+    "vistas": [
+      "I301",
+      "I302",
+      "I601"
+    ],
+    "operaciones": [
+      "F082",
+      "F021",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I03.04": {
+    "id": "I03.04",
+    "nombre": "Hablar con Diego",
+    "secuencia": "I301 Administrador → I304 Contacto → I601 Chat",
+    "vistas": [
+      "I301",
+      "I304",
+      "I601"
+    ],
+    "operaciones": [
+      "F082",
+      "F082",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I03.05": {
+    "id": "I03.05",
+    "nombre": "Revisar la renta",
+    "secuencia": "I201 Alquiler → I305 Renta mensual → I302 Contrato",
+    "vistas": [
+      "I201",
+      "I305",
+      "I302"
+    ],
+    "operaciones": [
+      "F081",
+      "F081",
+      "F021"
+    ],
+    "fase": "P4"
+  },
+  "I03.06": {
+    "id": "I03.06",
+    "nombre": "Pedir mantenimiento",
+    "secuencia": "I304 Contacto → I704 Reportar → I705 Revisar → I706 Enviar",
+    "vistas": [
+      "I304",
+      "I704",
+      "I705",
+      "I706"
+    ],
+    "operaciones": [
+      "F082",
+      "F087",
+      "F087",
+      "F087"
+    ],
+    "fase": "P6"
+  },
+  "I03.07": {
+    "id": "I03.07",
+    "nombre": "Preparar la entrega",
+    "secuencia": "I907 Fin de alquiler → I302 Contrato → I303 Descargar",
+    "vistas": [
+      "I907",
+      "I302",
+      "I303"
+    ],
+    "operaciones": [
+      "F082",
+      "F021",
+      "F021"
+    ],
+    "fase": "P3"
+  },
+  "I04.01": {
+    "id": "I04.01",
+    "nombre": "Elegir cómo pagar",
+    "secuencia": "I401 Por pagar → I402 Transferencia → I403 Yape o Plin",
+    "vistas": [
+      "I401",
+      "I402",
+      "I403"
+    ],
+    "operaciones": [
+      "F081",
+      "F083",
+      "F083"
+    ],
+    "fase": "P4"
+  },
+  "I04.02": {
+    "id": "I04.02",
+    "nombre": "Registrar el pago",
+    "secuencia": "I401 Por pagar → I404 Monto → I405 Método → I406 Adjuntar → I408 Revisar",
+    "vistas": [
+      "I401",
+      "I404",
+      "I405",
+      "I406",
+      "I408"
+    ],
+    "operaciones": [
+      "F081",
+      "F084",
+      "F084",
+      "F084",
+      "F084"
+    ],
+    "fase": "P4"
+  },
+  "I04.03": {
+    "id": "I04.03",
+    "nombre": "Corregir el formato",
+    "secuencia": "I406 Elegir archivo → I407 No admitido → I406 Reemplazar → I408 Revisar",
+    "vistas": [
+      "I406",
+      "I407",
+      "I406",
+      "I408"
+    ],
+    "operaciones": [
+      "F084",
+      "F084",
+      "F084",
+      "F084"
+    ],
+    "fase": "P4"
+  },
+  "I04.04": {
+    "id": "I04.04",
+    "nombre": "Esperar la respuesta",
+    "secuencia": "I408 Enviar → I409 En revisión → I412 Confirmado → I413 Constancia",
+    "vistas": [
+      "I408",
+      "I409",
+      "I412",
+      "I413"
+    ],
+    "operaciones": [
+      "F084",
+      "F084",
+      "F085",
+      "F036"
+    ],
+    "fase": "P4"
+  },
+  "I04.05": {
+    "id": "I04.05",
+    "nombre": "Si Diego lo observa",
+    "secuencia": "I409 En revisión → I410 Ver motivo → I411 Corregir → I409 En revisión",
+    "vistas": [
+      "I409",
+      "I410",
+      "I411",
+      "I409"
+    ],
+    "operaciones": [
+      "F084",
+      "F084",
+      "F084",
+      "F084"
+    ],
+    "fase": "P4"
+  },
+  "I04.06": {
+    "id": "I04.06",
+    "nombre": "Si falla el envío",
+    "secuencia": "I408 Enviar → I418 Reintentar → I409 En revisión",
+    "vistas": [
+      "I408",
+      "I418",
+      "I409"
+    ],
+    "operaciones": [
+      "F084",
+      "F084",
+      "F084"
+    ],
+    "fase": "P4"
+  },
+  "I04.07": {
+    "id": "I04.07",
+    "nombre": "Pago vencido",
+    "secuencia": "I417 Vencido → I402 Cómo pagar → I404 Comprobante",
+    "vistas": [
+      "I417",
+      "I402",
+      "I404"
+    ],
+    "operaciones": [
+      "F081",
+      "F083",
+      "F084"
+    ],
+    "fase": "P4"
+  },
+  "I04.08": {
+    "id": "I04.08",
+    "nombre": "Ver lo pagado",
+    "secuencia": "I415 Sin deuda → I414 Historial → I412 Detalle → I416 Ver archivo",
+    "vistas": [
+      "I415",
+      "I414",
+      "I412",
+      "I416"
+    ],
+    "operaciones": [
+      "F081",
+      "F081",
+      "F085",
+      "F084"
+    ],
+    "fase": "P4"
+  },
+  "I04.09": {
+    "id": "I04.09",
+    "nombre": "Descargar constancia",
+    "secuencia": "I414 Historial → I412 Confirmado → I413 Descargar",
+    "vistas": [
+      "I414",
+      "I412",
+      "I413"
+    ],
+    "operaciones": [
+      "F081",
+      "F085",
+      "F036"
+    ],
+    "fase": "P4"
+  },
+  "I04.10": {
+    "id": "I04.10",
+    "nombre": "Preguntar por el pago",
+    "secuencia": "I410 Ver motivo → I601 Chat con Diego",
+    "vistas": [
+      "I410",
+      "I601"
+    ],
+    "operaciones": [
+      "F084",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I05.01": {
+    "id": "I05.01",
+    "nombre": "Abrir Servicios",
+    "secuencia": "I801 Perfil → I501 Servicios → I401 Total del mes",
+    "vistas": [
+      "I801",
+      "I501",
+      "I401"
+    ],
+    "operaciones": [
+      "F071",
+      "F039",
+      "F081"
+    ],
+    "fase": "P5"
+  },
+  "I05.02": {
+    "id": "I05.02",
+    "nombre": "Revisar agua",
+    "secuencia": "I501 Agua → I502 Cálculo → I503 Recibo de agua",
+    "vistas": [
+      "I501",
+      "I502",
+      "I503"
+    ],
+    "operaciones": [
+      "F039",
+      "F086",
+      "F046"
+    ],
+    "fase": "P5"
+  },
+  "I05.03": {
+    "id": "I05.03",
+    "nombre": "Preguntar por el agua",
+    "secuencia": "I502 Consultar → I607 Escribir → I601 Ver respuesta",
+    "vistas": [
+      "I502",
+      "I607",
+      "I601"
+    ],
+    "operaciones": [
+      "F086",
+      "F049",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I05.04": {
+    "id": "I05.04",
+    "nombre": "Revisar luz",
+    "secuencia": "I501 Luz → I504 Lecturas → I505 Recibo de luz",
+    "vistas": [
+      "I501",
+      "I504",
+      "I505"
+    ],
+    "operaciones": [
+      "F039",
+      "F086",
+      "F046"
+    ],
+    "fase": "P5"
+  },
+  "I05.05": {
+    "id": "I05.05",
+    "nombre": "Comparar seis meses",
+    "secuencia": "I501 Consumos → I506 Agua del edificio → I507 Luz del 302",
+    "vistas": [
+      "I501",
+      "I506",
+      "I507"
+    ],
+    "operaciones": [
+      "F039",
+      "F044",
+      "F044"
+    ],
+    "fase": "P5"
+  },
+  "I05.06": {
+    "id": "I05.06",
+    "nombre": "Sin recibo publicado",
+    "secuencia": "I508 Pendientes → I204 Historial → I501 Servicios",
+    "vistas": [
+      "I508",
+      "I204",
+      "I501"
+    ],
+    "operaciones": [
+      "F046",
+      "F081",
+      "F039"
+    ],
+    "fase": "P5"
+  },
+  "I05.07": {
+    "id": "I05.07",
+    "nombre": "Ver un documento",
+    "secuencia": "I601 Chat → I606 Compartidos → I503 Descargar",
+    "vistas": [
+      "I601",
+      "I606",
+      "I503"
+    ],
+    "operaciones": [
+      "F049",
+      "F054",
+      "F046"
+    ],
+    "fase": "P6"
+  },
+  "I06.01": {
+    "id": "I06.01",
+    "nombre": "Consultar un cargo",
+    "secuencia": "I502 Agua → I607 Consulta → I601 Ver respuesta",
+    "vistas": [
+      "I502",
+      "I607",
+      "I601"
+    ],
+    "operaciones": [
+      "F086",
+      "F049",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I06.02": {
+    "id": "I06.02",
+    "nombre": "Compartir un archivo",
+    "secuencia": "I601 Chat → I602 Añadir → I603 Revisar → I604 Enviar",
+    "vistas": [
+      "I601",
+      "I602",
+      "I603",
+      "I604"
+    ],
+    "operaciones": [
+      "F049",
+      "F050",
+      "F050",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I06.03": {
+    "id": "I06.03",
+    "nombre": "Si no se envía",
+    "secuencia": "I603 Enviar → I608 Reintentar → I604 Enviado",
+    "vistas": [
+      "I603",
+      "I608",
+      "I604"
+    ],
+    "operaciones": [
+      "F050",
+      "F049",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I06.04": {
+    "id": "I06.04",
+    "nombre": "Encontrar un mensaje",
+    "secuencia": "I601 Lupa → I605 Buscar → I601 Ir al mensaje",
+    "vistas": [
+      "I601",
+      "I605",
+      "I601"
+    ],
+    "operaciones": [
+      "F049",
+      "F048",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I06.05": {
+    "id": "I06.05",
+    "nombre": "Abrir un recibo",
+    "secuencia": "I601 Chat → I606 Archivos → I503 Recibo de agua",
+    "vistas": [
+      "I601",
+      "I606",
+      "I503"
+    ],
+    "operaciones": [
+      "F049",
+      "F054",
+      "F046"
+    ],
+    "fase": "P6"
+  },
+  "I06.06": {
+    "id": "I06.06",
+    "nombre": "Ver las fotos",
+    "secuencia": "I601 Chat → I606 Compartidos → I609 Sin fotos",
+    "vistas": [
+      "I601",
+      "I606",
+      "I609"
+    ],
+    "operaciones": [
+      "F049",
+      "F054",
+      "F050"
+    ],
+    "fase": "P6"
+  },
+  "I06.07": {
+    "id": "I06.07",
+    "nombre": "Adjuntar un pago",
+    "secuencia": "I401 Pagos → I404 Comprobante → I406 Adjuntar → I408 Revisar",
+    "vistas": [
+      "I401",
+      "I404",
+      "I406",
+      "I408"
+    ],
+    "operaciones": [
+      "F081",
+      "F084",
+      "F084",
+      "F084"
+    ],
+    "fase": "P4"
+  },
+  "I07.01": {
+    "id": "I07.01",
+    "nombre": "Registrar un pago",
+    "secuencia": "I701 Ayuda → I702 Buscar pago → I703 Ver guía → I401 Pagos",
+    "vistas": [
+      "I701",
+      "I702",
+      "I703",
+      "I401"
+    ],
+    "operaciones": [
+      "F077",
+      "F077",
+      "F077",
+      "F081"
+    ],
+    "fase": "P6"
+  },
+  "I07.02": {
+    "id": "I07.02",
+    "nombre": "Corregir un pago",
+    "secuencia": "I702 Buscar pago → I712 Ver guía → I410 Ver motivo → I411 Corregir",
+    "vistas": [
+      "I702",
+      "I712",
+      "I410",
+      "I411"
+    ],
+    "operaciones": [
+      "F077",
+      "F077",
+      "F084",
+      "F084"
+    ],
+    "fase": "P6"
+  },
+  "I07.03": {
+    "id": "I07.03",
+    "nombre": "Entender el agua",
+    "secuencia": "I701 Ayuda → I710 Ver guía → I502 Reparto",
+    "vistas": [
+      "I701",
+      "I710",
+      "I502"
+    ],
+    "operaciones": [
+      "F077",
+      "F077",
+      "F086"
+    ],
+    "fase": "P6"
+  },
+  "I07.04": {
+    "id": "I07.04",
+    "nombre": "Encontrar el contrato",
+    "secuencia": "I701 Ayuda → I711 Ver guía → I302 Ver contrato",
+    "vistas": [
+      "I701",
+      "I711",
+      "I302"
+    ],
+    "operaciones": [
+      "F077",
+      "F077",
+      "F021"
+    ],
+    "fase": "P6"
+  },
+  "I07.05": {
+    "id": "I07.05",
+    "nombre": "Pedir mantenimiento",
+    "secuencia": "I701 Ayuda → I704 Nuevo reporte → I705 Revisar → I706 Enviado",
+    "vistas": [
+      "I701",
+      "I704",
+      "I705",
+      "I706"
+    ],
+    "operaciones": [
+      "F077",
+      "F087",
+      "F087",
+      "F087"
+    ],
+    "fase": "P6"
+  },
+  "I07.06": {
+    "id": "I07.06",
+    "nombre": "Seguir la solicitud",
+    "secuencia": "I706 Ver solicitud → I708 Seguimiento → I601 Coordinar",
+    "vistas": [
+      "I706",
+      "I708",
+      "I601"
+    ],
+    "operaciones": [
+      "F087",
+      "F052",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I07.07": {
+    "id": "I07.07",
+    "nombre": "Consultar el cierre",
+    "secuencia": "I701 Mis solicitudes → I707 Abiertas → I708 Ver avance → I709 Resueltas",
+    "vistas": [
+      "I701",
+      "I707",
+      "I708",
+      "I709"
+    ],
+    "operaciones": [
+      "F077",
+      "F052",
+      "F052",
+      "F052"
+    ],
+    "fase": "P6"
+  },
+  "I07.08": {
+    "id": "I07.08",
+    "nombre": "Hablar con Diego",
+    "secuencia": "I701 Ayuda → I601 Mensajes",
+    "vistas": [
+      "I701",
+      "I601"
+    ],
+    "operaciones": [
+      "F077",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I08.01": {
+    "id": "I08.01",
+    "nombre": "Editar datos",
+    "secuencia": "I801 Lápiz → I802 Editar datos → I803 Guardar",
+    "vistas": [
+      "I801",
+      "I802",
+      "I803"
+    ],
+    "operaciones": [
+      "F071",
+      "F071",
+      "F071"
+    ],
+    "fase": "P1"
+  },
+  "I08.02": {
+    "id": "I08.02",
+    "nombre": "Cambiar la foto",
+    "secuencia": "I802 Cámara → I809 Elegir foto → I803 Guardar",
+    "vistas": [
+      "I802",
+      "I809",
+      "I803"
+    ],
+    "operaciones": [
+      "F071",
+      "F071",
+      "F071"
+    ],
+    "fase": "P1"
+  },
+  "I08.03": {
+    "id": "I08.03",
+    "nombre": "Elegir avisos",
+    "secuencia": "I801 Notificaciones → I804 Preferencias → I808 Guardar",
+    "vistas": [
+      "I801",
+      "I804",
+      "I808"
+    ],
+    "operaciones": [
+      "F071",
+      "F073",
+      "F076"
+    ],
+    "fase": "P1"
+  },
+  "I08.04": {
+    "id": "I08.04",
+    "nombre": "Cambiar contraseña",
+    "secuencia": "I801 Seguridad → I805 Cuenta → I806 Nueva clave → I810 Confirmación",
+    "vistas": [
+      "I801",
+      "I805",
+      "I806",
+      "I810"
+    ],
+    "operaciones": [
+      "F071",
+      "F074",
+      "F074",
+      "F074"
+    ],
+    "fase": "P1"
+  },
+  "I08.05": {
+    "id": "I08.05",
+    "nombre": "Recuperar una clave",
+    "secuencia": "I806 Olvidé mi clave → I104 Recuperar → I105 Código → I106 Nueva clave → I107 Guardar",
+    "vistas": [
+      "I806",
+      "I104",
+      "I105",
+      "I106",
+      "I107"
+    ],
+    "operaciones": [
+      "F074",
+      "F002",
+      "F002",
+      "F002",
+      "F002"
+    ],
+    "fase": "P1"
+  },
+  "I08.06": {
+    "id": "I08.06",
+    "nombre": "Ajustar la lectura",
+    "secuencia": "I801 Accesibilidad → I807 Personalizar → I808 Aplicar",
+    "vistas": [
+      "I801",
+      "I807",
+      "I808"
+    ],
+    "operaciones": [
+      "F071",
+      "F076",
+      "F076"
+    ],
+    "fase": "P1"
+  },
+  "I08.07": {
+    "id": "I08.07",
+    "nombre": "Revisar dispositivos",
+    "secuencia": "I805 Seguridad → I901 Sesiones → I902 Confirmar → I903 Sesión cerrada",
+    "vistas": [
+      "I805",
+      "I901",
+      "I902",
+      "I903"
+    ],
+    "operaciones": [
+      "F074",
+      "F075",
+      "F075",
+      "F075"
+    ],
+    "fase": "P1"
+  },
+  "I08.08": {
+    "id": "I08.08",
+    "nombre": "Volver al alquiler",
+    "secuencia": "I801 Perfil → I301 Mi alquiler → I302 Ver contrato",
+    "vistas": [
+      "I801",
+      "I301",
+      "I302"
+    ],
+    "operaciones": [
+      "F071",
+      "F082",
+      "F021"
+    ],
+    "fase": "P3"
+  },
+  "I09.01": {
+    "id": "I09.01",
+    "nombre": "Cerrar otra sesión",
+    "secuencia": "I805 Seguridad → I901 Dispositivos → I902 Confirmar → I903 Listo",
+    "vistas": [
+      "I805",
+      "I901",
+      "I902",
+      "I903"
+    ],
+    "operaciones": [
+      "F074",
+      "F075",
+      "F075",
+      "F075"
+    ],
+    "fase": "P1"
+  },
+  "I09.02": {
+    "id": "I09.02",
+    "nombre": "Salir del dispositivo",
+    "secuencia": "I801 Perfil → I904 Cerrar sesión → I101 Ingresar",
+    "vistas": [
+      "I801",
+      "I904",
+      "I101"
+    ],
+    "operaciones": [
+      "F071",
+      "F079",
+      "F001"
+    ],
+    "fase": "P1"
+  },
+  "I09.03": {
+    "id": "I09.03",
+    "nombre": "Inactividad",
+    "secuencia": "I906 Sesión vencida → I101 Ingresar → I201 Inicio",
+    "vistas": [
+      "I906",
+      "I101",
+      "I201"
+    ],
+    "operaciones": [
+      "F003",
+      "F001",
+      "F081"
+    ],
+    "fase": "P4"
+  },
+  "I09.04": {
+    "id": "I09.04",
+    "nombre": "Guardar documentos",
+    "secuencia": "I907 Fin de alquiler → I302 Contrato → I303 Descargar",
+    "vistas": [
+      "I907",
+      "I302",
+      "I303"
+    ],
+    "operaciones": [
+      "F082",
+      "F021",
+      "F021"
+    ],
+    "fase": "P3"
+  },
+  "I09.05": {
+    "id": "I09.05",
+    "nombre": "Guardar constancias",
+    "secuencia": "I907 Fin de alquiler → I414 Historial → I412 Pago → I413 Constancia",
+    "vistas": [
+      "I907",
+      "I414",
+      "I412",
+      "I413"
+    ],
+    "operaciones": [
+      "F082",
+      "F081",
+      "F085",
+      "F036"
+    ],
+    "fase": "P4"
+  },
+  "I09.06": {
+    "id": "I09.06",
+    "nombre": "Coordinar la entrega",
+    "secuencia": "I907 Fin de alquiler → I601 Escribir a Diego",
+    "vistas": [
+      "I907",
+      "I601"
+    ],
+    "operaciones": [
+      "F082",
+      "F049"
+    ],
+    "fase": "P6"
+  },
+  "I09.07": {
+    "id": "I09.07",
+    "nombre": "Fin de la estancia",
+    "secuencia": "I907 Preparación → I905 Acceso cerrado → I101 Otra cuenta",
+    "vistas": [
+      "I907",
+      "I905",
+      "I101"
+    ],
+    "operaciones": [
+      "F082",
+      "F088",
+      "F001"
+    ],
+    "fase": "P1"
+  },
+  "V01.01": {
+    "id": "V01.01",
+    "nombre": "QR del catálogo",
+    "secuencia": "V109 Escanear → V101 Ver espacios → V401 Casa Grau → V801 Agendar",
+    "vistas": [
+      "V109",
+      "V101",
+      "V401",
+      "V801"
+    ],
+    "operaciones": [
+      "F090",
+      "F060",
+      "F057",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V01.02": {
+    "id": "V01.02",
+    "nombre": "QR de Casa Grau",
+    "secuencia": "V111 Escanear → V401 Ficha directa → V404 Más detalles → V405 Costos",
+    "vistas": [
+      "V111",
+      "V401",
+      "V404",
+      "V405"
+    ],
+    "operaciones": [
+      "F090",
+      "F057",
+      "F095",
+      "F095"
+    ],
+    "fase": "P7"
+  },
+  "V01.03": {
+    "id": "V01.03",
+    "nombre": "Escanear desde la app",
+    "secuencia": "V102 Menú → V109 Escanear → V101 Catálogo → V301 Mapa",
+    "vistas": [
+      "V102",
+      "V109",
+      "V101",
+      "V301"
+    ],
+    "operaciones": [
+      "F089",
+      "F090",
+      "F060",
+      "F092"
+    ],
+    "fase": "P7"
+  },
+  "V01.04": {
+    "id": "V01.04",
+    "nombre": "Seguir explorando",
+    "secuencia": "V401 Corazón → V601 Guardar → V103 Explorar → V102 Menú",
+    "vistas": [
+      "V401",
+      "V601",
+      "V103",
+      "V102"
+    ],
+    "operaciones": [
+      "F057",
+      "F098",
+      "F060",
+      "F089"
+    ],
+    "fase": "P7"
+  },
+  "V01.05": {
+    "id": "V01.05",
+    "nombre": "Vistos recientemente",
+    "secuencia": "V102 Menú → V110 Historial → V401 Casa Grau",
+    "vistas": [
+      "V102",
+      "V110",
+      "V401"
+    ],
+    "operaciones": [
+      "F089",
+      "F060",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V01.06": {
+    "id": "V01.06",
+    "nombre": "Enlace incorrecto",
+    "secuencia": "V104 Enlace inválido → V101 Catálogo → V201 Buscar",
+    "vistas": [
+      "V104",
+      "V101",
+      "V201"
+    ],
+    "operaciones": [
+      "F060",
+      "F060",
+      "F091"
+    ],
+    "fase": "P7"
+  },
+  "V01.07": {
+    "id": "V01.07",
+    "nombre": "Espacio reservado",
+    "secuencia": "V105 Sin visitas → V709 Crear alerta → V710 Verificar correo",
+    "vistas": [
+      "V105",
+      "V709",
+      "V710"
+    ],
+    "operaciones": [
+      "F060",
+      "F103",
+      "F103"
+    ],
+    "fase": "P8"
+  },
+  "V01.08": {
+    "id": "V01.08",
+    "nombre": "Publicación pausada",
+    "secuencia": "V106 En pausa → V901 Mis visitas → V903 Confirmación",
+    "vistas": [
+      "V106",
+      "V901",
+      "V903"
+    ],
+    "operaciones": [
+      "F060",
+      "F105",
+      "F105"
+    ],
+    "fase": "P8"
+  },
+  "V01.09": {
+    "id": "V01.09",
+    "nombre": "Conexión interrumpida",
+    "secuencia": "V107 Sin conexión → V108 Reintentar → V101 Catálogo",
+    "vistas": [
+      "V107",
+      "V108",
+      "V101"
+    ],
+    "operaciones": [
+      "F004",
+      "F060",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V01.10": {
+    "id": "V01.10",
+    "nombre": "Explorar sin conexión",
+    "secuencia": "V107 Sin conexión → V602 Guardados",
+    "vistas": [
+      "V107",
+      "V602"
+    ],
+    "operaciones": [
+      "F004",
+      "F098"
+    ],
+    "fase": "P7"
+  },
+  "V01.11": {
+    "id": "V01.11",
+    "nombre": "Ayuda con el código",
+    "secuencia": "V104 Enlace inválido → V1001 Ayuda → V1010 Cómo abrirlo",
+    "vistas": [
+      "V104",
+      "V1001",
+      "V1010"
+    ],
+    "operaciones": [
+      "F060",
+      "F077",
+      "F077"
+    ],
+    "fase": "P7"
+  },
+  "V02.01": {
+    "id": "V02.01",
+    "nombre": "Buscar un distrito",
+    "secuencia": "V101 Catálogo → V201 Buscar → V202 Sugerencias → V203 Barranco",
+    "vistas": [
+      "V101",
+      "V201",
+      "V202",
+      "V203"
+    ],
+    "operaciones": [
+      "F060",
+      "F091",
+      "F091",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V02.02": {
+    "id": "V02.02",
+    "nombre": "Elegir San Miguel",
+    "secuencia": "V201 Buscar → V214 Distrito → V204 San Miguel",
+    "vistas": [
+      "V201",
+      "V214",
+      "V204"
+    ],
+    "operaciones": [
+      "F091",
+      "F091",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V02.03": {
+    "id": "V02.03",
+    "nombre": "Ver cerca de mí",
+    "secuencia": "V201 Buscar → V305 Permiso → V307 Ubicación",
+    "vistas": [
+      "V201",
+      "V305",
+      "V307"
+    ],
+    "operaciones": [
+      "F091",
+      "F093",
+      "F092"
+    ],
+    "fase": "P7"
+  },
+  "V02.04": {
+    "id": "V02.04",
+    "nombre": "Fijar presupuesto",
+    "secuencia": "V101 Filtros → V205 Precio → V204 Resultados",
+    "vistas": [
+      "V101",
+      "V205",
+      "V204"
+    ],
+    "operaciones": [
+      "F060",
+      "F091",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V02.05": {
+    "id": "V02.05",
+    "nombre": "Corregir importes",
+    "secuencia": "V205 Precio → V215 Revisar rango → V205 Corregir",
+    "vistas": [
+      "V205",
+      "V215",
+      "V205"
+    ],
+    "operaciones": [
+      "F091",
+      "F091",
+      "F091"
+    ],
+    "fase": "P7"
+  },
+  "V02.06": {
+    "id": "V02.06",
+    "nombre": "Ambientes y baños",
+    "secuencia": "V205 Filtros → V206 Ambientes → V205 Aplicar → V204 Resultados",
+    "vistas": [
+      "V205",
+      "V206",
+      "V205",
+      "V204"
+    ],
+    "operaciones": [
+      "F091",
+      "F091",
+      "F091",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V02.07": {
+    "id": "V02.07",
+    "nombre": "Servicios y acceso",
+    "secuencia": "V205 Filtros → V207 Comodidades → V205 Aplicar",
+    "vistas": [
+      "V205",
+      "V207",
+      "V205"
+    ],
+    "operaciones": [
+      "F091",
+      "F091",
+      "F091"
+    ],
+    "fase": "P7"
+  },
+  "V02.08": {
+    "id": "V02.08",
+    "nombre": "Ver departamentos",
+    "secuencia": "V101 Depa → V210 Resultado → V401 Casa Grau",
+    "vistas": [
+      "V101",
+      "V210",
+      "V401"
+    ],
+    "operaciones": [
+      "F060",
+      "F060",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V02.09": {
+    "id": "V02.09",
+    "nombre": "Ver minidepas",
+    "secuencia": "V101 Minidepa → V211 Resultado → V402 Minidepa",
+    "vistas": [
+      "V101",
+      "V211",
+      "V402"
+    ],
+    "operaciones": [
+      "F060",
+      "F060",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V02.10": {
+    "id": "V02.10",
+    "nombre": "Ver habitaciones",
+    "secuencia": "V101 Habitación → V212 Resultado → V403 Habitación",
+    "vistas": [
+      "V101",
+      "V212",
+      "V403"
+    ],
+    "operaciones": [
+      "F060",
+      "F060",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V02.11": {
+    "id": "V02.11",
+    "nombre": "Ordenar por precio",
+    "secuencia": "V101 Ordenar → V208 Menor precio → V209 Lista ordenada",
+    "vistas": [
+      "V101",
+      "V208",
+      "V209"
+    ],
+    "operaciones": [
+      "F060",
+      "F091",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V02.12": {
+    "id": "V02.12",
+    "nombre": "Sin coincidencias",
+    "secuencia": "V205 Aplicar filtros → V213 Sin resultados → V205 Editar precio",
+    "vistas": [
+      "V205",
+      "V213",
+      "V205"
+    ],
+    "operaciones": [
+      "F091",
+      "F060",
+      "F091"
+    ],
+    "fase": "P7"
+  },
+  "V02.13": {
+    "id": "V02.13",
+    "nombre": "Recibir avisos",
+    "secuencia": "V213 Sin resultados → V709 Crear alerta → V710 Revisar correo",
+    "vistas": [
+      "V213",
+      "V709",
+      "V710"
+    ],
+    "operaciones": [
+      "F060",
+      "F103",
+      "F103"
+    ],
+    "fase": "P8"
+  },
+  "V02.14": {
+    "id": "V02.14",
+    "nombre": "Borrar búsquedas",
+    "secuencia": "V201 Buscar → V216 Limpiar → V101 Catálogo",
+    "vistas": [
+      "V201",
+      "V216",
+      "V101"
+    ],
+    "operaciones": [
+      "F091",
+      "F091",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V03.01": {
+    "id": "V03.01",
+    "nombre": "Explorar el mapa",
+    "secuencia": "V101 Ver mapa → V301 Mapa → V302 S/ 1,800 → V401 Casa Grau",
+    "vistas": [
+      "V101",
+      "V301",
+      "V302",
+      "V401"
+    ],
+    "operaciones": [
+      "F060",
+      "F092",
+      "F092",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V03.02": {
+    "id": "V03.02",
+    "nombre": "Ver el minidepa",
+    "secuencia": "V301 Mapa → V303 S/ 1,250 → V402 Minidepa → V311 Ubicación",
+    "vistas": [
+      "V301",
+      "V303",
+      "V402",
+      "V311"
+    ],
+    "operaciones": [
+      "F092",
+      "F092",
+      "F057",
+      "F094"
+    ],
+    "fase": "P7"
+  },
+  "V03.03": {
+    "id": "V03.03",
+    "nombre": "Ver la habitación",
+    "secuencia": "V301 Mapa → V304 S/ 750 → V403 Habitación → V311 Ubicación",
+    "vistas": [
+      "V301",
+      "V304",
+      "V403",
+      "V311"
+    ],
+    "operaciones": [
+      "F092",
+      "F092",
+      "F057",
+      "F094"
+    ],
+    "fase": "P7"
+  },
+  "V03.04": {
+    "id": "V03.04",
+    "nombre": "Cerca de mí",
+    "secuencia": "V301 Ubicarme → V305 Permitir → V307 Centrar mapa",
+    "vistas": [
+      "V301",
+      "V305",
+      "V307"
+    ],
+    "operaciones": [
+      "F092",
+      "F093",
+      "F092"
+    ],
+    "fase": "P7"
+  },
+  "V03.05": {
+    "id": "V03.05",
+    "nombre": "Sin permiso",
+    "secuencia": "V305 Ubicación → V306 Elegir zona → V214 Distrito → V204 San Miguel",
+    "vistas": [
+      "V305",
+      "V306",
+      "V214",
+      "V204"
+    ],
+    "operaciones": [
+      "F093",
+      "F093",
+      "F091",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V03.06": {
+    "id": "V03.06",
+    "nombre": "Explorar la zona",
+    "secuencia": "V401 Ubicación → V308 Zona → V309 Ampliar → V401 Volver a ficha",
+    "vistas": [
+      "V401",
+      "V308",
+      "V309",
+      "V401"
+    ],
+    "operaciones": [
+      "F057",
+      "F094",
+      "F092",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V03.07": {
+    "id": "V03.07",
+    "nombre": "Antes de ir",
+    "secuencia": "V308 Ubicación → V310 Alrededores → V701 Consultar",
+    "vistas": [
+      "V308",
+      "V310",
+      "V701"
+    ],
+    "operaciones": [
+      "F094",
+      "F094",
+      "F101"
+    ],
+    "fase": "P8"
+  },
+  "V03.08": {
+    "id": "V03.08",
+    "nombre": "Área sin resultados",
+    "secuencia": "V301 Buscar aquí → V312 Sin espacios → V301 Ampliar",
+    "vistas": [
+      "V301",
+      "V312",
+      "V301"
+    ],
+    "operaciones": [
+      "F092",
+      "F092",
+      "F092"
+    ],
+    "fase": "P7"
+  },
+  "V03.09": {
+    "id": "V03.09",
+    "nombre": "Llegar a la cita",
+    "secuencia": "V903 Confirmada → V904 Cómo llegar",
+    "vistas": [
+      "V903",
+      "V904"
+    ],
+    "operaciones": [
+      "F105",
+      "F106"
+    ],
+    "fase": "P8"
+  },
+  "V04.01": {
+    "id": "V04.01",
+    "nombre": "Explorar la ficha",
+    "secuencia": "V401 Resumen → V404 Deslizar → V409 Disponibilidad → V801 Agendar",
+    "vistas": [
+      "V401",
+      "V404",
+      "V409",
+      "V801"
+    ],
+    "operaciones": [
+      "F057",
+      "F095",
+      "F095",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V04.02": {
+    "id": "V04.02",
+    "nombre": "Calcular el ingreso",
+    "secuencia": "V404 Más detalles → V405 Costos → V406 Condiciones → V407 Requisitos",
+    "vistas": [
+      "V404",
+      "V405",
+      "V406",
+      "V407"
+    ],
+    "operaciones": [
+      "F095",
+      "F095",
+      "F095",
+      "F095"
+    ],
+    "fase": "P7"
+  },
+  "V04.03": {
+    "id": "V04.03",
+    "nombre": "Consultar condiciones",
+    "secuencia": "V406 Condiciones → V701 Contacto → V702 WhatsApp",
+    "vistas": [
+      "V406",
+      "V701",
+      "V702"
+    ],
+    "operaciones": [
+      "F095",
+      "F101",
+      "F101"
+    ],
+    "fase": "P8"
+  },
+  "V04.04": {
+    "id": "V04.04",
+    "nombre": "Acceso al edificio",
+    "secuencia": "V404 Más detalles → V408 Ingreso → V308 Zona",
+    "vistas": [
+      "V404",
+      "V408",
+      "V308"
+    ],
+    "operaciones": [
+      "F095",
+      "F095",
+      "F094"
+    ],
+    "fase": "P7"
+  },
+  "V04.05": {
+    "id": "V04.05",
+    "nombre": "Ver fotografías",
+    "secuencia": "V401 Fotos → V501 Galería → V503 Ampliar",
+    "vistas": [
+      "V401",
+      "V501",
+      "V503"
+    ],
+    "operaciones": [
+      "F057",
+      "F096",
+      "F096"
+    ],
+    "fase": "P7"
+  },
+  "V04.06": {
+    "id": "V04.06",
+    "nombre": "Visita virtual",
+    "secuencia": "V401 Recorrido 360° → V512 Sala → V515 Balcón",
+    "vistas": [
+      "V401",
+      "V512",
+      "V515"
+    ],
+    "operaciones": [
+      "F057",
+      "F097",
+      "F097"
+    ],
+    "fase": "P7"
+  },
+  "V04.07": {
+    "id": "V04.07",
+    "nombre": "Guardar o compartir",
+    "secuencia": "V404 Más opciones → V410 Menú → V609 Compartir",
+    "vistas": [
+      "V404",
+      "V410",
+      "V609"
+    ],
+    "operaciones": [
+      "F095",
+      "F095",
+      "F058"
+    ],
+    "fase": "P7"
+  },
+  "V04.08": {
+    "id": "V04.08",
+    "nombre": "Comparar opciones",
+    "secuencia": "V410 Menú → V605 Selección → V606 Comparar",
+    "vistas": [
+      "V410",
+      "V605",
+      "V606"
+    ],
+    "operaciones": [
+      "F095",
+      "F099",
+      "F099"
+    ],
+    "fase": "P7"
+  },
+  "V04.09": {
+    "id": "V04.09",
+    "nombre": "Denunciar un problema",
+    "secuencia": "V410 Menú → V1007 Reportar → V1008 Revisar → V1009 Enviar",
+    "vistas": [
+      "V410",
+      "V1007",
+      "V1008",
+      "V1009"
+    ],
+    "operaciones": [
+      "F095",
+      "F112",
+      "F112",
+      "F112"
+    ],
+    "fase": "P7"
+  },
+  "V04.10": {
+    "id": "V04.10",
+    "nombre": "Minidepa",
+    "secuencia": "V402 Resumen → V411 Costos → V814 Horarios",
+    "vistas": [
+      "V402",
+      "V411",
+      "V814"
+    ],
+    "operaciones": [
+      "F057",
+      "F095",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V04.11": {
+    "id": "V04.11",
+    "nombre": "Habitación",
+    "secuencia": "V403 Resumen → V412 Costos → V815 Horarios",
+    "vistas": [
+      "V403",
+      "V412",
+      "V815"
+    ],
+    "operaciones": [
+      "F057",
+      "F095",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V04.12": {
+    "id": "V04.12",
+    "nombre": "Ver Las Palmeras",
+    "secuencia": "V411 Costos → V311 Ubicación → V204 San Miguel",
+    "vistas": [
+      "V411",
+      "V311",
+      "V204"
+    ],
+    "operaciones": [
+      "F095",
+      "F094",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V05.01": {
+    "id": "V05.01",
+    "nombre": "Abrir fotos",
+    "secuencia": "V401 Ficha → V501 Fotos → V524 Galería completa",
+    "vistas": [
+      "V401",
+      "V501",
+      "V524"
+    ],
+    "operaciones": [
+      "F057",
+      "F096",
+      "F096"
+    ],
+    "fase": "P7"
+  },
+  "V05.02": {
+    "id": "V05.02",
+    "nombre": "Recorrer las fotos",
+    "secuencia": "V503 Sala → V504 Cocina → V505 Dormitorio → V506 Balcón → V507 Dos camas",
+    "vistas": [
+      "V503",
+      "V504",
+      "V505",
+      "V506",
+      "V507"
+    ],
+    "operaciones": [
+      "F096",
+      "F096",
+      "F096",
+      "F096",
+      "F096"
+    ],
+    "fase": "P7"
+  },
+  "V05.03": {
+    "id": "V05.03",
+    "nombre": "Ver las últimas fotos",
+    "secuencia": "V507 Dos camas → V508 Baño → V509 Vista al mar → V510 Fachada",
+    "vistas": [
+      "V507",
+      "V508",
+      "V509",
+      "V510"
+    ],
+    "operaciones": [
+      "F096",
+      "F096",
+      "F096",
+      "F096"
+    ],
+    "fase": "P7"
+  },
+  "V05.04": {
+    "id": "V05.04",
+    "nombre": "Filtrar dormitorios",
+    "secuencia": "V501 Galería → V502 Dormitorios → V505 Principal → V507 Segundo",
+    "vistas": [
+      "V501",
+      "V502",
+      "V505",
+      "V507"
+    ],
+    "operaciones": [
+      "F096",
+      "F096",
+      "F096",
+      "F096"
+    ],
+    "fase": "P7"
+  },
+  "V05.05": {
+    "id": "V05.05",
+    "nombre": "Ampliar la vista",
+    "secuencia": "V501 Galería → V506 Balcón → V511 Ampliar",
+    "vistas": [
+      "V501",
+      "V506",
+      "V511"
+    ],
+    "operaciones": [
+      "F096",
+      "F096",
+      "F096"
+    ],
+    "fase": "P7"
+  },
+  "V05.06": {
+    "id": "V05.06",
+    "nombre": "Iniciar recorrido",
+    "secuencia": "V401 Ficha → V516 Instrucciones → V517 Cargando → V512 Sala",
+    "vistas": [
+      "V401",
+      "V516",
+      "V517",
+      "V512"
+    ],
+    "operaciones": [
+      "F057",
+      "F097",
+      "F097",
+      "F097"
+    ],
+    "fase": "P7"
+  },
+  "V05.07": {
+    "id": "V05.07",
+    "nombre": "Cambiar de ambiente",
+    "secuencia": "V512 Sala → V513 Cocina → V514 Dormitorio → V512 Volver → V515 Balcón",
+    "vistas": [
+      "V512",
+      "V513",
+      "V514",
+      "V512",
+      "V515"
+    ],
+    "operaciones": [
+      "F097",
+      "F097",
+      "F097",
+      "F097",
+      "F097"
+    ],
+    "fase": "P7"
+  },
+  "V05.08": {
+    "id": "V05.08",
+    "nombre": "Activar narración",
+    "secuencia": "V513 Cocina → V519 Escuchar → V513 Silenciar",
+    "vistas": [
+      "V513",
+      "V519",
+      "V513"
+    ],
+    "operaciones": [
+      "F097",
+      "F097",
+      "F097"
+    ],
+    "fase": "P7"
+  },
+  "V05.09": {
+    "id": "V05.09",
+    "nombre": "Conexión lenta",
+    "secuencia": "V517 Cargando → V518 Reintentar → V501 Usar fotos",
+    "vistas": [
+      "V517",
+      "V518",
+      "V501"
+    ],
+    "operaciones": [
+      "F097",
+      "F097",
+      "F096"
+    ],
+    "fase": "P7"
+  },
+  "V05.10": {
+    "id": "V05.10",
+    "nombre": "Leer una descripción",
+    "secuencia": "V1002 Accesibilidad → V1003 Vista previa → V525 Descripción → V503 Ver sala",
+    "vistas": [
+      "V1002",
+      "V1003",
+      "V525",
+      "V503"
+    ],
+    "operaciones": [
+      "F076",
+      "F076",
+      "F097",
+      "F096"
+    ],
+    "fase": "P7"
+  },
+  "V05.11": {
+    "id": "V05.11",
+    "nombre": "Fotos del minidepa",
+    "secuencia": "V402 Ficha → V520 Galería → V522 Cocina",
+    "vistas": [
+      "V402",
+      "V520",
+      "V522"
+    ],
+    "operaciones": [
+      "F057",
+      "F096",
+      "F096"
+    ],
+    "fase": "P7"
+  },
+  "V05.12": {
+    "id": "V05.12",
+    "nombre": "Fotos de la habitación",
+    "secuencia": "V403 Ficha → V521 Galería → V523 Escritorio",
+    "vistas": [
+      "V403",
+      "V521",
+      "V523"
+    ],
+    "operaciones": [
+      "F057",
+      "F096",
+      "F096"
+    ],
+    "fase": "P7"
+  },
+  "V06.01": {
+    "id": "V06.01",
+    "nombre": "Guardar anuncio",
+    "secuencia": "V401 Corazón → V601 Guardado → V602 Ver guardados",
+    "vistas": [
+      "V401",
+      "V601",
+      "V602"
+    ],
+    "operaciones": [
+      "F057",
+      "F098",
+      "F098"
+    ],
+    "fase": "P7"
+  },
+  "V06.02": {
+    "id": "V06.02",
+    "nombre": "Quitar y deshacer",
+    "secuencia": "V602 Guardados → V603 Quitar → V614 Deshacer → V602 Guardados",
+    "vistas": [
+      "V602",
+      "V603",
+      "V614",
+      "V602"
+    ],
+    "operaciones": [
+      "F098",
+      "F098",
+      "F098",
+      "F098"
+    ],
+    "fase": "P7"
+  },
+  "V06.03": {
+    "id": "V06.03",
+    "nombre": "Sin guardados",
+    "secuencia": "V604 Lista vacía → V101 Catálogo → V401 Elegir → V601 Guardar",
+    "vistas": [
+      "V604",
+      "V101",
+      "V401",
+      "V601"
+    ],
+    "operaciones": [
+      "F098",
+      "F060",
+      "F057",
+      "F098"
+    ],
+    "fase": "P7"
+  },
+  "V06.04": {
+    "id": "V06.04",
+    "nombre": "Comparar rentas",
+    "secuencia": "V602 Guardados → V605 Elegir dos → V606 Comparación → V607 Ingreso → V402 Minidepa",
+    "vistas": [
+      "V602",
+      "V605",
+      "V606",
+      "V607",
+      "V402"
+    ],
+    "operaciones": [
+      "F098",
+      "F099",
+      "F099",
+      "F099",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V06.05": {
+    "id": "V06.05",
+    "nombre": "Comparar en San Miguel",
+    "secuencia": "V605 Elegir dos → V608 Comparación → V403 Habitación",
+    "vistas": [
+      "V605",
+      "V608",
+      "V403"
+    ],
+    "operaciones": [
+      "F099",
+      "F099",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V06.06": {
+    "id": "V06.06",
+    "nombre": "Depa y habitación",
+    "secuencia": "V605 Elegir dos → V616 Comparación → V401 Casa Grau",
+    "vistas": [
+      "V605",
+      "V616",
+      "V401"
+    ],
+    "operaciones": [
+      "F099",
+      "F099",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V06.07": {
+    "id": "V06.07",
+    "nombre": "Compartir por QR",
+    "secuencia": "V401 Compartir → V609 Opciones → V610 Código QR → V111 Escanear → V401 Abrir ficha",
+    "vistas": [
+      "V401",
+      "V609",
+      "V610",
+      "V111",
+      "V401"
+    ],
+    "operaciones": [
+      "F057",
+      "F058",
+      "F058",
+      "F090",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V06.08": {
+    "id": "V06.08",
+    "nombre": "Copiar enlace",
+    "secuencia": "V609 Opciones → V611 Copiado → V401 Volver",
+    "vistas": [
+      "V609",
+      "V611",
+      "V401"
+    ],
+    "operaciones": [
+      "F058",
+      "F058",
+      "F057"
+    ],
+    "fase": "P7"
+  },
+  "V06.09": {
+    "id": "V06.09",
+    "nombre": "Enviar por mensaje",
+    "secuencia": "V609 Opciones → V615 Revisar mensaje",
+    "vistas": [
+      "V609",
+      "V615"
+    ],
+    "operaciones": [
+      "F058",
+      "F058"
+    ],
+    "fase": "P7"
+  },
+  "V06.10": {
+    "id": "V06.10",
+    "nombre": "Compartir selección",
+    "secuencia": "V602 Guardados → V612 Seleccionar → V613 Enlace recibido → V606 Comparar",
+    "vistas": [
+      "V602",
+      "V612",
+      "V613",
+      "V606"
+    ],
+    "operaciones": [
+      "F098",
+      "F100",
+      "F100",
+      "F099"
+    ],
+    "fase": "P7"
+  },
+  "V07.01": {
+    "id": "V07.01",
+    "nombre": "Escribir por WhatsApp",
+    "secuencia": "V401 Ficha → V404 Consultar → V701 Contacto → V702 Abrir WhatsApp",
+    "vistas": [
+      "V401",
+      "V404",
+      "V701",
+      "V702"
+    ],
+    "operaciones": [
+      "F057",
+      "F095",
+      "F101",
+      "F101"
+    ],
+    "fase": "P8"
+  },
+  "V07.02": {
+    "id": "V07.02",
+    "nombre": "Sin WhatsApp",
+    "secuencia": "V702 Continuar → V708 Alternativas → V704 Correo",
+    "vistas": [
+      "V702",
+      "V708",
+      "V704"
+    ],
+    "operaciones": [
+      "F101",
+      "F101",
+      "F102"
+    ],
+    "fase": "P8"
+  },
+  "V07.03": {
+    "id": "V07.03",
+    "nombre": "Llamar al propietario",
+    "secuencia": "V701 Contacto → V703 Llamar",
+    "vistas": [
+      "V701",
+      "V703"
+    ],
+    "operaciones": [
+      "F101",
+      "F101"
+    ],
+    "fase": "P8"
+  },
+  "V07.04": {
+    "id": "V07.04",
+    "nombre": "Enviar una consulta",
+    "secuencia": "V701 Contacto → V704 Pregunta → V706 Enviada",
+    "vistas": [
+      "V701",
+      "V704",
+      "V706"
+    ],
+    "operaciones": [
+      "F101",
+      "F102",
+      "F102"
+    ],
+    "fase": "P8"
+  },
+  "V07.05": {
+    "id": "V07.05",
+    "nombre": "Corregir el correo",
+    "secuencia": "V704 Datos → V705 Revisar → V704 Corregir → V706 Enviar",
+    "vistas": [
+      "V704",
+      "V705",
+      "V704",
+      "V706"
+    ],
+    "operaciones": [
+      "F102",
+      "F102",
+      "F102",
+      "F102"
+    ],
+    "fase": "P8"
+  },
+  "V07.06": {
+    "id": "V07.06",
+    "nombre": "Continuar por enlace",
+    "secuencia": "V706 Correo → V707 Respuesta → V715 Responder → V706 Enviar",
+    "vistas": [
+      "V706",
+      "V707",
+      "V715",
+      "V706"
+    ],
+    "operaciones": [
+      "F102",
+      "F102",
+      "F102",
+      "F102"
+    ],
+    "fase": "P8"
+  },
+  "V07.07": {
+    "id": "V07.07",
+    "nombre": "Crear una alerta",
+    "secuencia": "V709 Preferencias → V710 Verificar → V711 Alerta activa",
+    "vistas": [
+      "V709",
+      "V710",
+      "V711"
+    ],
+    "operaciones": [
+      "F103",
+      "F103",
+      "F103"
+    ],
+    "fase": "P8"
+  },
+  "V07.08": {
+    "id": "V07.08",
+    "nombre": "Editar y ver anuncios",
+    "secuencia": "V711 Alertas → V709 Editar → V710 Verificar → V711 Activar → V203 Barranco",
+    "vistas": [
+      "V711",
+      "V709",
+      "V710",
+      "V711",
+      "V203"
+    ],
+    "operaciones": [
+      "F103",
+      "F103",
+      "F103",
+      "F103",
+      "F060"
+    ],
+    "fase": "P8"
+  },
+  "V07.09": {
+    "id": "V07.09",
+    "nombre": "Volvió a estar libre",
+    "secuencia": "V711 Alerta activa → V714 Aviso → V401 Casa Grau",
+    "vistas": [
+      "V711",
+      "V714",
+      "V401"
+    ],
+    "operaciones": [
+      "F103",
+      "F103",
+      "F057"
+    ],
+    "fase": "P8"
+  },
+  "V07.10": {
+    "id": "V07.10",
+    "nombre": "Dejar de recibir avisos",
+    "secuencia": "V711 Alerta → V712 Eliminar → V713 Sin alertas",
+    "vistas": [
+      "V711",
+      "V712",
+      "V713"
+    ],
+    "operaciones": [
+      "F103",
+      "F103",
+      "F103"
+    ],
+    "fase": "P8"
+  },
+  "V07.11": {
+    "id": "V07.11",
+    "nombre": "Preguntar por el mini",
+    "secuencia": "V204 San Miguel → V716 Las Palmeras → V717 Minidepa",
+    "vistas": [
+      "V204",
+      "V716",
+      "V717"
+    ],
+    "operaciones": [
+      "F060",
+      "F102",
+      "F102"
+    ],
+    "fase": "P8"
+  },
+  "V07.12": {
+    "id": "V07.12",
+    "nombre": "Consultar un cuarto",
+    "secuencia": "V204 San Miguel → V716 Las Palmeras → V718 Habitación",
+    "vistas": [
+      "V204",
+      "V716",
+      "V718"
+    ],
+    "operaciones": [
+      "F060",
+      "F102",
+      "F102"
+    ],
+    "fase": "P8"
+  },
+  "V08.01": {
+    "id": "V08.01",
+    "nombre": "Visita presencial",
+    "secuencia": "V401 Casa Grau → V801 Fecha y hora → V805 Tus datos → V808 Revisar → V809 Enviar",
+    "vistas": [
+      "V401",
+      "V801",
+      "V805",
+      "V808",
+      "V809"
+    ],
+    "operaciones": [
+      "F057",
+      "F104",
+      "F104",
+      "F104",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V08.02": {
+    "id": "V08.02",
+    "nombre": "Explorar otras fechas",
+    "secuencia": "V801 Julio → V803 Calendario → V801 Elegir hora",
+    "vistas": [
+      "V801",
+      "V803",
+      "V801"
+    ],
+    "operaciones": [
+      "F104",
+      "F104",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V08.03": {
+    "id": "V08.03",
+    "nombre": "Sin turnos",
+    "secuencia": "V801 Cambiar día → V804 Sin horarios → V801 Sábado",
+    "vistas": [
+      "V801",
+      "V804",
+      "V801"
+    ],
+    "operaciones": [
+      "F104",
+      "F104",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V08.04": {
+    "id": "V08.04",
+    "nombre": "Añadir una pregunta",
+    "secuencia": "V805 Datos → V806 Nota → V805 Guardar → V808 Revisar",
+    "vistas": [
+      "V805",
+      "V806",
+      "V805",
+      "V808"
+    ],
+    "operaciones": [
+      "F104",
+      "F104",
+      "F104",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V08.05": {
+    "id": "V08.05",
+    "nombre": "Número incompleto",
+    "secuencia": "V805 Datos → V807 Corregir → V805 Continuar",
+    "vistas": [
+      "V805",
+      "V807",
+      "V805"
+    ],
+    "operaciones": [
+      "F104",
+      "F104",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V08.06": {
+    "id": "V08.06",
+    "nombre": "Turno recién ocupado",
+    "secuencia": "V808 Confirmar → V810 Otro turno → V820 Revisar → V821 Enviar",
+    "vistas": [
+      "V808",
+      "V810",
+      "V820",
+      "V821"
+    ],
+    "operaciones": [
+      "F104",
+      "F104",
+      "F104",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V08.07": {
+    "id": "V08.07",
+    "nombre": "Solicitud repetida",
+    "secuencia": "V808 Confirmar → V811 Ya solicitada → V902 Ver estado",
+    "vistas": [
+      "V808",
+      "V811",
+      "V902"
+    ],
+    "operaciones": [
+      "F104",
+      "F104",
+      "F105"
+    ],
+    "fase": "P8"
+  },
+  "V08.08": {
+    "id": "V08.08",
+    "nombre": "Videollamada",
+    "secuencia": "V802 Fecha y hora → V805 Datos → V812 Revisar → V813 Enviar → V914 Confirmada",
+    "vistas": [
+      "V802",
+      "V805",
+      "V812",
+      "V813",
+      "V914"
+    ],
+    "operaciones": [
+      "F104",
+      "F104",
+      "F104",
+      "F104",
+      "F108"
+    ],
+    "fase": "P8"
+  },
+  "V08.09": {
+    "id": "V08.09",
+    "nombre": "Visitar el minidepa",
+    "secuencia": "V402 Minidepa → V814 Agendar → V805 Datos → V816 Revisar → V818 Enviar",
+    "vistas": [
+      "V402",
+      "V814",
+      "V805",
+      "V816",
+      "V818"
+    ],
+    "operaciones": [
+      "F057",
+      "F104",
+      "F104",
+      "F104",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V08.10": {
+    "id": "V08.10",
+    "nombre": "Visitar la habitación",
+    "secuencia": "V403 Habitación → V815 Agendar → V805 Datos → V817 Revisar → V819 Enviar",
+    "vistas": [
+      "V403",
+      "V815",
+      "V805",
+      "V817",
+      "V819"
+    ],
+    "operaciones": [
+      "F057",
+      "F104",
+      "F104",
+      "F104",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V08.11": {
+    "id": "V08.11",
+    "nombre": "Revisar el estado",
+    "secuencia": "V809 Enviada → V902 Pendiente → V903 Confirmada",
+    "vistas": [
+      "V809",
+      "V902",
+      "V903"
+    ],
+    "operaciones": [
+      "F104",
+      "F105",
+      "F105"
+    ],
+    "fase": "P8"
+  },
+  "V09.01": {
+    "id": "V09.01",
+    "nombre": "Desde el catálogo",
+    "secuencia": "V102 Opciones → V901 Mis visitas → V903 Confirmada",
+    "vistas": [
+      "V102",
+      "V901",
+      "V903"
+    ],
+    "operaciones": [
+      "F089",
+      "F105",
+      "F105"
+    ],
+    "fase": "P8"
+  },
+  "V09.02": {
+    "id": "V09.02",
+    "nombre": "Qué llevar y cómo ir",
+    "secuencia": "V903 Visita → V921 Antes de ir → V904 Cómo llegar",
+    "vistas": [
+      "V903",
+      "V921",
+      "V904"
+    ],
+    "operaciones": [
+      "F105",
+      "F105",
+      "F106"
+    ],
+    "fase": "P8"
+  },
+  "V09.03": {
+    "id": "V09.03",
+    "nombre": "Agenda y avisos",
+    "secuencia": "V903 Visita → V905 Calendario → V903 Volver → V906 Recordatorio",
+    "vistas": [
+      "V903",
+      "V905",
+      "V903",
+      "V906"
+    ],
+    "operaciones": [
+      "F105",
+      "F106",
+      "F105",
+      "F106"
+    ],
+    "fase": "P8"
+  },
+  "V09.04": {
+    "id": "V09.04",
+    "nombre": "Proponer otro turno",
+    "secuencia": "V903 Visita → V907 Cambiar → V908 En espera → V910 Aceptada → V924 Calendario",
+    "vistas": [
+      "V903",
+      "V907",
+      "V908",
+      "V910",
+      "V924"
+    ],
+    "operaciones": [
+      "F105",
+      "F107",
+      "F107",
+      "F107",
+      "F106"
+    ],
+    "fase": "P8"
+  },
+  "V09.05": {
+    "id": "V09.05",
+    "nombre": "Aceptar otra fecha",
+    "secuencia": "V909 Propuesta → V910 Aceptar → V924 Actualizar",
+    "vistas": [
+      "V909",
+      "V910",
+      "V924"
+    ],
+    "operaciones": [
+      "F107",
+      "F107",
+      "F106"
+    ],
+    "fase": "P8"
+  },
+  "V09.06": {
+    "id": "V09.06",
+    "nombre": "Conservar el turno",
+    "secuencia": "V909 Propuesta → V922 Rechazar → V903 Original",
+    "vistas": [
+      "V909",
+      "V922",
+      "V903"
+    ],
+    "operaciones": [
+      "F107",
+      "F107",
+      "F105"
+    ],
+    "fase": "P8"
+  },
+  "V09.07": {
+    "id": "V09.07",
+    "nombre": "Cancelar una visita",
+    "secuencia": "V903 Confirmada → V911 Cancelar → V912 Cancelada → V801 Otra fecha",
+    "vistas": [
+      "V903",
+      "V911",
+      "V912",
+      "V801"
+    ],
+    "operaciones": [
+      "F105",
+      "F065",
+      "F065",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V09.08": {
+    "id": "V09.08",
+    "nombre": "Retirar solicitud",
+    "secuencia": "V902 Pendiente → V923 Retirar → V925 Sin visitas",
+    "vistas": [
+      "V902",
+      "V923",
+      "V925"
+    ],
+    "operaciones": [
+      "F105",
+      "F065",
+      "F105"
+    ],
+    "fase": "P8"
+  },
+  "V09.09": {
+    "id": "V09.09",
+    "nombre": "Espacio reservado",
+    "secuencia": "V913 Diego cancela → V105 Reservado → V709 Alerta",
+    "vistas": [
+      "V913",
+      "V105",
+      "V709"
+    ],
+    "operaciones": [
+      "F105",
+      "F060",
+      "F103"
+    ],
+    "fase": "P8"
+  },
+  "V09.10": {
+    "id": "V09.10",
+    "nombre": "Turno rechazado",
+    "secuencia": "V902 Pendiente → V926 No aceptada → V801 Ver horarios",
+    "vistas": [
+      "V902",
+      "V926",
+      "V801"
+    ],
+    "operaciones": [
+      "F105",
+      "F105",
+      "F104"
+    ],
+    "fase": "P8"
+  },
+  "V09.11": {
+    "id": "V09.11",
+    "nombre": "Preparar videollamada",
+    "secuencia": "V813 Solicitada → V914 Confirmación → V915 Probar equipo",
+    "vistas": [
+      "V813",
+      "V914",
+      "V915"
+    ],
+    "operaciones": [
+      "F104",
+      "F108",
+      "F108"
+    ],
+    "fase": "P8"
+  },
+  "V09.12": {
+    "id": "V09.12",
+    "nombre": "Después de la visita",
+    "secuencia": "V901 Mis visitas → V916 Historial → V917 Quiero alquilar → V407 Requisitos",
+    "vistas": [
+      "V901",
+      "V916",
+      "V917",
+      "V407"
+    ],
+    "operaciones": [
+      "F105",
+      "F105",
+      "F109",
+      "F095"
+    ],
+    "fase": "P8"
+  },
+  "V09.13": {
+    "id": "V09.13",
+    "nombre": "Recuperar la cita",
+    "secuencia": "V925 Sin visitas → V918 Correo → V919 Enlace privado → V901 Mis visitas",
+    "vistas": [
+      "V925",
+      "V918",
+      "V919",
+      "V901"
+    ],
+    "operaciones": [
+      "F105",
+      "F110",
+      "F110",
+      "F105"
+    ],
+    "fase": "P8"
+  },
+  "V09.14": {
+    "id": "V09.14",
+    "nombre": "Enlace vencido",
+    "secuencia": "V920 Caducado → V918 Recuperar → V919 Revisar correo",
+    "vistas": [
+      "V920",
+      "V918",
+      "V919"
+    ],
+    "operaciones": [
+      "F110",
+      "F110",
+      "F110"
+    ],
+    "fase": "P8"
+  },
+  "V10.01": {
+    "id": "V10.01",
+    "nombre": "Abrir la ayuda",
+    "secuencia": "V102 Opciones → V1001 Ayuda → V1010 Acceso por QR → V101 Catálogo",
+    "vistas": [
+      "V102",
+      "V1001",
+      "V1010",
+      "V101"
+    ],
+    "operaciones": [
+      "F089",
+      "F077",
+      "F077",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V10.02": {
+    "id": "V10.02",
+    "nombre": "Encontrar guardados",
+    "secuencia": "V1001 Ayuda → V1011 Instrucciones → V602 Guardados",
+    "vistas": [
+      "V1001",
+      "V1011",
+      "V602"
+    ],
+    "operaciones": [
+      "F077",
+      "F077",
+      "F098"
+    ],
+    "fase": "P7"
+  },
+  "V10.03": {
+    "id": "V10.03",
+    "nombre": "Costos del alquiler",
+    "secuencia": "V1001 Ayuda → V405 Gastos → V406 Condiciones",
+    "vistas": [
+      "V1001",
+      "V405",
+      "V406"
+    ],
+    "operaciones": [
+      "F077",
+      "F095",
+      "F095"
+    ],
+    "fase": "P7"
+  },
+  "V10.04": {
+    "id": "V10.04",
+    "nombre": "Recuperar una visita",
+    "secuencia": "V1001 Ayuda → V918 Recuperar → V919 Enlace",
+    "vistas": [
+      "V1001",
+      "V918",
+      "V919"
+    ],
+    "operaciones": [
+      "F077",
+      "F110",
+      "F110"
+    ],
+    "fase": "P8"
+  },
+  "V10.05": {
+    "id": "V10.05",
+    "nombre": "Guía del recorrido",
+    "secuencia": "V1001 Ayuda → V516 Instrucciones → V512 Recorrido",
+    "vistas": [
+      "V1001",
+      "V516",
+      "V512"
+    ],
+    "operaciones": [
+      "F077",
+      "F097",
+      "F097"
+    ],
+    "fase": "P7"
+  },
+  "V10.06": {
+    "id": "V10.06",
+    "nombre": "Ajustar la lectura",
+    "secuencia": "V1001 Ayuda → V1002 Accesibilidad → V1003 Vista previa → V525 Descripción",
+    "vistas": [
+      "V1001",
+      "V1002",
+      "V1003",
+      "V525"
+    ],
+    "operaciones": [
+      "F077",
+      "F076",
+      "F076",
+      "F097"
+    ],
+    "fase": "P7"
+  },
+  "V10.07": {
+    "id": "V10.07",
+    "nombre": "Privacidad",
+    "secuencia": "V102 Opciones → V1004 Preferencias → V1005 Borrar historial → V216 Sin búsquedas",
+    "vistas": [
+      "V102",
+      "V1004",
+      "V1005",
+      "V216"
+    ],
+    "operaciones": [
+      "F089",
+      "F111",
+      "F111",
+      "F091"
+    ],
+    "fase": "P7"
+  },
+  "V10.08": {
+    "id": "V10.08",
+    "nombre": "Administrar alertas",
+    "secuencia": "V1004 Privacidad → V711 Alertas → V712 Eliminar",
+    "vistas": [
+      "V1004",
+      "V711",
+      "V712"
+    ],
+    "operaciones": [
+      "F111",
+      "F103",
+      "F103"
+    ],
+    "fase": "P8"
+  },
+  "V10.09": {
+    "id": "V10.09",
+    "nombre": "Instalar acceso directo",
+    "secuencia": "V1001 Ayuda → V1006 Instalar → V101 Catálogo",
+    "vistas": [
+      "V1001",
+      "V1006",
+      "V101"
+    ],
+    "operaciones": [
+      "F077",
+      "F080",
+      "F060"
+    ],
+    "fase": "P7"
+  },
+  "V10.10": {
+    "id": "V10.10",
+    "nombre": "Reportar anuncio",
+    "secuencia": "V410 Opciones → V1007 Motivo → V1008 Revisar → V1009 Reportado",
+    "vistas": [
+      "V410",
+      "V1007",
+      "V1008",
+      "V1009"
+    ],
+    "operaciones": [
+      "F095",
+      "F112",
+      "F112",
+      "F112"
+    ],
+    "fase": "P7"
+  }
+}

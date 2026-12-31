@@ -1,0 +1,14 @@
+.interest-demo label {
+  display: block;
+  margin-block: 1rem 0.5rem;
+  font-weight: 700;
+}
+.interest-demo textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  color: var(--ink);
+  background: var(--subtle);
+  font: inherit;
+}

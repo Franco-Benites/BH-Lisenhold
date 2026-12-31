@@ -1,0 +1,1661 @@
+{
+  "vistas": [
+    {
+      "ID": "A1201",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Reportes",
+      "Estado o variante": "Balance",
+      "Presentación": "Consulta o detalle",
+      "Fondo": "—",
+      "Función": "F068",
+      "Responsabilidad": "Consultar balance, ocupación y movimientos",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A02.06, A12.01, A12.02, A12.03, A12.07, A12.08",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1201M.png",
+        "docs/referencias/A12/A1201E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1201M",
+          "Formato": "Móvil",
+          "Vista": "Reportes",
+          "Botones y acciones directas": "Exportar reporte, Registrar gasto",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Todos los inmuebles, Ingresos cobrados, Gastos propios, Por cobrar, Ocupación, Julio 2026, Filtrar, @ChevronLeft, @ChartNoAxesCombined, @CalendarDays, @ListFilter",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "Wifi, ChevronLeft, Building2, ChevronRight, ChartNoAxesCombined, Wallet, Receipt, Clock, House, CalendarDays, ListFilter, Download",
+          "IDs de 06 y 07": "F068, U01, U02, U03, U04, U05, U09, U25, U32, U45",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1201E",
+          "Formato": "Escritorio",
+          "Vista": "Reportes",
+          "Botones y acciones directas": "Registrar, Registrar gasto, Exportar reporte",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Balance, Ingresos, Gastos, Ocupación, Exportaciones, Todos los inmuebles, Ingresos cobrados, Gastos propios, Por cobrar, Julio 2026, Filtrar, @Search, @Bell, @ChartNoAxesCombined, @CalendarDays, @ListFilter",
+          "Pestañas, navegación y contexto": "Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "House, Building2, Calendar, Wallet, Wrench, MessageSquare, Layers, Users, CalendarDays, ChartColumn, Settings, Ellipsis, Search, Bell, ChevronDown, Plus, ChevronRight, Receipt, LayoutGrid, Download, ChartNoAxesCombined, Clock, ListFilter",
+          "IDs de 06 y 07": "F068, R01, R03, R04, U01, U02, U03, U04, U05, U07, U08, U09, U25, U32, U44, U45",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1201",
+        "Título": "Reportes",
+        "Móvil": "Una columna",
+        "Escritorio": "Contexto y detalle",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "Registrar",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Mantener el contenido central y añadir contexto mediante composición.",
+        "PNG móvil": "A1201M",
+        "PNG escritorio": "A1201E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1201M",
+          "Textos y opciones identificados": "Reportes, Todos los inmuebles, Balance de julio, S/ 10,800, Cobrado menos gastos propios, Ingresos cobrados, S/ 12,600, Gastos propios, S/ 1,800, Por cobrar, S/ 2,400, Ocupación, 80%, Julio 2026, Filtrar, Exportar reporte, Registrar gasto",
+          "Botón (variante, alto lógico)": "Exportar reporte (blue, 52), Registrar gasto (link, 46)",
+          "Tipos de bloque": "blue, g, quick, r",
+          "Botones": 2,
+          "Filas item": 5,
+          "Iconos": 16
+        },
+        {
+          "PNG": "A1201E",
+          "Textos y opciones identificados": "BH-Lisenhold, Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes, Diego Rojas, Administrador, Julio 2026, Registrar, Julio de 2026, Balance, Ingresos, Gastos, Ocupación, Exportaciones, Registrar gasto, Balance del mes, Todos los inmuebles, Balance de julio, S/ 10,800, Cobrado menos gastos propios, Ingresos cobrados, S/ 12,600, Gastos propios, S/ 1,800, Por cobrar, S/ 2,400, 80%, Filtrar, Exportar reporte",
+          "Botón (variante, alto lógico)": "Registrar (blue, 48), Registrar gasto (soft, 52), Exportar reporte (blue, 52), Registrar gasto (link, 46)",
+          "Tipos de bloque": "blue, g, quick, r",
+          "Botones": 4,
+          "Filas item": 10,
+          "Iconos": 41
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1201",
+          "Etiqueta": "Exportar reporte",
+          "PNG": "A1201M, A1201E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F070",
+          "Pasos desde la vista": "A702, A1202, A1206–1207, A1209",
+          "Flujos de 08": "A02.06, A12.01, A12.02, A12.03, A12.07, A12.08",
+          "Criterio de implementación": "Fijar filtros y formato al crear informe"
+        },
+        {
+          "Vista": "A1201",
+          "Etiqueta": "Registrar gasto",
+          "PNG": "A1201M, A1201E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A702, A1202, A1206–1207, A1209",
+          "Flujos de 08": "A02.06, A12.01, A12.02, A12.03, A12.07, A12.08",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        },
+        {
+          "Vista": "A1201",
+          "Etiqueta": "Registrar",
+          "PNG": "A1201E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F006",
+          "Pasos desde la vista": "A702, A1202, A1206–1207, A1209",
+          "Flujos de 08": "A02.06, A12.01, A12.02, A12.03, A12.07, A12.08",
+          "Criterio de implementación": "Abrir selector de intención. Si hay borrador, ofrecer conservarlo"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A02.06",
+        "A12.01",
+        "A12.02",
+        "A12.03",
+        "A12.07",
+        "A12.08"
+      ]
+    },
+    {
+      "ID": "A1202",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Ingresos",
+      "Estado o variante": "Ingresos",
+      "Presentación": "Consulta o detalle",
+      "Fondo": "—",
+      "Función": "F068",
+      "Responsabilidad": "Consultar balance, ocupación y movimientos",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A12.02",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1202M.png",
+        "docs/referencias/A12/A1202E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1202M",
+          "Formato": "Móvil",
+          "Vista": "Ingresos",
+          "Botones y acciones directas": "Ver cobros, Exportar ingresos",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "@ChevronLeft",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "Wifi, ChevronLeft, Wallet",
+          "IDs de 06 y 07": "F068, U01, U02, U03, U04, U05, U10, U29, U31, U32, U45",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1202E",
+          "Formato": "Escritorio",
+          "Vista": "Ingresos",
+          "Botones y acciones directas": "Registrar, Registrar gasto, Ver cobros, Exportar ingresos",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Balance, Ingresos, Gastos, Ocupación, Exportaciones, @Search, @Bell",
+          "Pestañas, navegación y contexto": "Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "House, Building2, Calendar, Wallet, Wrench, MessageSquare, Layers, Users, CalendarDays, ChartColumn, Settings, Ellipsis, Search, Bell, ChevronDown, Plus, ChevronRight, Receipt, LayoutGrid, Download",
+          "IDs de 06 y 07": "F068, R01, R03, R04, U01, U02, U03, U04, U05, U07, U08, U09, U10, U29, U31, U32, U44, U45",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1202",
+        "Título": "Ingresos",
+        "Móvil": "Una columna",
+        "Escritorio": "Contexto y detalle",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "Registrar, Registrar gasto",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Mantener el contenido central y añadir contexto mediante composición.",
+        "PNG móvil": "A1202M",
+        "PNG escritorio": "A1202E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1202M",
+          "Textos y opciones identificados": "Ingresos, Cobrado en julio, S/ 12,600, Meta del mes · S/ 15,000, 84%, Últimos 6 meses, Soles, Feb, 12,500, Mar, 13,300, Abr, 12,100, May, 14,100, Jun, 13,500, Jul, 12,600, Los Olivos, S/ 5,100, Casa Grau, S/ 4,300, Las Palmeras, S/ 3,200, Ver cobros, Exportar ingresos",
+          "Botón (variante, alto lógico)": "Ver cobros (blue, 52), Exportar ingresos (link, 46)",
+          "Tipos de bloque": "a, b, history, info, ratio",
+          "Botones": 2,
+          "Filas item": 0,
+          "Iconos": 3
+        },
+        {
+          "PNG": "A1202E",
+          "Textos y opciones identificados": "BH-Lisenhold, Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes, Diego Rojas, Administrador, Julio 2026, Registrar, Julio de 2026, Balance, Ingresos, Gastos, Ocupación, Exportaciones, Registrar gasto, Cobrado en julio, S/ 12,600, Meta del mes · S/ 15,000, 84%, Últimos 6 meses, Soles, Feb, 12,500, Mar, 13,300, Abr, 12,100, May, 14,100, Jun, 13,500, Jul, 12,600, Los Olivos, S/ 5,100, Casa Grau, S/ 4,300, Las Palmeras, S/ 3,200, Ver cobros, Exportar ingresos",
+          "Botón (variante, alto lógico)": "Registrar (blue, 48), Registrar gasto (soft, 52), Ver cobros (blue, 52), Exportar ingresos (link, 46)",
+          "Tipos de bloque": "a, b, history, info, ratio",
+          "Botones": 4,
+          "Filas item": 5,
+          "Iconos": 28
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1202",
+          "Etiqueta": "Ver cobros",
+          "PNG": "A1202M, A1202E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Acceder a contexto",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A701",
+          "Flujos de 08": "A12.02",
+          "Criterio de implementación": "Usar un destino autorizado del recurso y preservar el origen"
+        },
+        {
+          "Vista": "A1202",
+          "Etiqueta": "Exportar ingresos",
+          "PNG": "A1202M, A1202E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F070",
+          "Pasos desde la vista": "A701",
+          "Flujos de 08": "A12.02",
+          "Criterio de implementación": "Fijar filtros y formato al crear informe"
+        },
+        {
+          "Vista": "A1202",
+          "Etiqueta": "Registrar",
+          "PNG": "A1202E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F006",
+          "Pasos desde la vista": "A701",
+          "Flujos de 08": "A12.02",
+          "Criterio de implementación": "Abrir selector de intención. Si hay borrador, ofrecer conservarlo"
+        },
+        {
+          "Vista": "A1202",
+          "Etiqueta": "Registrar gasto",
+          "PNG": "A1202E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A701",
+          "Flujos de 08": "A12.02",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A12.02"
+      ]
+    },
+    {
+      "ID": "A1203",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Gastos propios",
+      "Estado o variante": "Gastos",
+      "Presentación": "Consulta o detalle",
+      "Fondo": "—",
+      "Función": "F068",
+      "Responsabilidad": "Consultar balance, ocupación y movimientos",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A03.12, A12.04, A12.05, A12.06",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1203M.png",
+        "docs/referencias/A12/A1203E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1203M",
+          "Formato": "Móvil",
+          "Vista": "Gastos propios",
+          "Botones y acciones directas": "Registrar gasto, Ver todos los gastos",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Cambio de empaque, Pintura, @ChevronLeft, @Receipt",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "Wifi, ChevronLeft, Receipt, Wrench, ChevronRight, Paintbrush, Plus",
+          "IDs de 06 y 07": "F068, U01, U02, U03, U04, U05, U09, U10, U32, U45",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1203E",
+          "Formato": "Escritorio",
+          "Vista": "Gastos propios",
+          "Botones y acciones directas": "Registrar, Registrar gasto, Ver todos los gastos",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Balance, Ingresos, Gastos, Ocupación, Exportaciones, Cambio de empaque, Pintura, @Search, @Bell, @Receipt",
+          "Pestañas, navegación y contexto": "Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "House, Building2, Calendar, Wallet, Wrench, MessageSquare, Layers, Users, CalendarDays, ChartColumn, Settings, Ellipsis, Search, Bell, ChevronDown, Plus, ChevronRight, Receipt, LayoutGrid, Download, Paintbrush",
+          "IDs de 06 y 07": "F068, R01, R03, R04, U01, U02, U03, U04, U05, U07, U08, U09, U10, U32, U44, U45",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1203",
+        "Título": "Gastos propios",
+        "Móvil": "Una columna",
+        "Escritorio": "Contexto y detalle",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "Registrar",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Mantener el contenido central y añadir contexto mediante composición.",
+        "PNG móvil": "A1203M",
+        "PNG escritorio": "A1203E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1203M",
+          "Textos y opciones identificados": "Gastos propios, Gastos de julio, S/ 1,800, 3 inmuebles, Por categoría, Mantenimiento, S/ 1,100, Administración, S/ 500, Otros, S/ 200, Recientes, Cambio de empaque, 8 jul · Los Olivos, S/ 80, Pintura, 6 jul · Casa Grau, S/ 350, Registrar gasto, Ver todos los gastos",
+          "Botón (variante, alto lógico)": "Registrar gasto (blue, 52), Ver todos los gastos (link, 46)",
+          "Tipos de bloque": "b, blue, g, info, r",
+          "Botones": 2,
+          "Filas item": 2,
+          "Iconos": 8
+        },
+        {
+          "PNG": "A1203E",
+          "Textos y opciones identificados": "BH-Lisenhold, Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes, Diego Rojas, Administrador, Julio 2026, Registrar, Julio de 2026, Balance, Ingresos, Gastos, Ocupación, Exportaciones, Registrar gasto, Gastos propios, Gastos de julio, S/ 1,800, 3 inmuebles, Por categoría, Mantenimiento, S/ 1,100, Administración, S/ 500, Otros, S/ 200, Recientes, Cambio de empaque, 8 jul · Los Olivos, S/ 80, Pintura, 6 jul · Casa Grau, S/ 350, Ver todos los gastos",
+          "Botón (variante, alto lógico)": "Registrar (blue, 48), Registrar gasto (soft, 52), Registrar gasto (blue, 52), Ver todos los gastos (link, 46)",
+          "Tipos de bloque": "b, blue, g, info, r",
+          "Botones": 4,
+          "Filas item": 7,
+          "Iconos": 33
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1203",
+          "Etiqueta": "Registrar gasto",
+          "PNG": "A1203M, A1203E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A1204, A1211",
+          "Flujos de 08": "A03.12, A12.04, A12.05, A12.06",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        },
+        {
+          "Vista": "A1203",
+          "Etiqueta": "Ver todos los gastos",
+          "PNG": "A1203M, A1203E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Acceder a contexto",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1204, A1211",
+          "Flujos de 08": "A03.12, A12.04, A12.05, A12.06",
+          "Criterio de implementación": "Usar un destino autorizado del recurso y preservar el origen"
+        },
+        {
+          "Vista": "A1203",
+          "Etiqueta": "Registrar",
+          "PNG": "A1203E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F006",
+          "Pasos desde la vista": "A1204, A1211",
+          "Flujos de 08": "A03.12, A12.04, A12.05, A12.06",
+          "Criterio de implementación": "Abrir selector de intención. Si hay borrador, ofrecer conservarlo"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A03.12",
+        "A12.04",
+        "A12.05",
+        "A12.06"
+      ]
+    },
+    {
+      "ID": "A1204",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Registrar gasto",
+      "Estado o variante": "Registrar gasto",
+      "Presentación": "Formulario o selección",
+      "Fondo": "—",
+      "Función": "F069",
+      "Responsabilidad": "Registrar o eliminar gasto propio",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A03.12, A09.09, A12.04, A12.05",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1204M.png",
+        "docs/referencias/A12/A1204E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1204M",
+          "Formato": "Móvil",
+          "Vista": "Registrar gasto",
+          "Botones y acciones directas": "Guardar gasto, Cancelar",
+          "Campos y selectores": "Inmueble (Select), Categoría (Select), Concepto (Input), Monto (Input), Fecha (Select)",
+          "Filas, menús y discos": "Boleta.pdf, @ChevronLeft, @FileText",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "Wifi, ChevronLeft, House, ChevronDown, Wrench, Pencil, Wallet, Calendar, FileText, Eye, Check",
+          "IDs de 06 y 07": "F069, U01, U02, U03, U04, U05, U15, U16, U17, U26, U45",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1204E",
+          "Formato": "Escritorio",
+          "Vista": "Registrar gasto",
+          "Botones y acciones directas": "Registrar, Registrar gasto, Guardar gasto, Cancelar",
+          "Campos y selectores": "Inmueble (Select), Categoría (Select), Concepto (Input), Monto (Input), Fecha (Select)",
+          "Filas, menús y discos": "Balance, Ingresos, Gastos, Ocupación, Exportaciones, Boleta.pdf, @Search, @Bell, @FileText",
+          "Pestañas, navegación y contexto": "Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "House, Building2, Calendar, Wallet, Wrench, MessageSquare, Layers, Users, CalendarDays, ChartColumn, Settings, Ellipsis, Search, Bell, ChevronDown, Plus, ChevronRight, Receipt, LayoutGrid, Download, Pencil, FileText, Eye, Check",
+          "IDs de 06 y 07": "F069, R01, R03, R04, U01, U02, U03, U04, U05, U07, U08, U09, U15, U16, U17, U26, U44, U45",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1204",
+        "Título": "Registrar gasto",
+        "Móvil": "Una columna",
+        "Escritorio": "Contexto y detalle",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "Registrar, Registrar gasto",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Mantener el contenido central y añadir contexto mediante composición.",
+        "PNG móvil": "A1204M",
+        "PNG escritorio": "A1204E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1204M",
+          "Textos y opciones identificados": "Registrar gasto, Inmueble, Los Olivos · Dpto. 302, Categoría, Mantenimiento, Concepto, Cambio de empaque, Monto, S/ 80, Fecha, 8 jul 2026, Boleta.pdf, PDF · 240 KB, Guardar gasto, Cancelar",
+          "Botón (variante, alto lógico)": "Guardar gasto (blue, 52), Cancelar (link, 46)",
+          "Tipos de bloque": "file, i",
+          "Botones": 2,
+          "Filas item": 0,
+          "Iconos": 13
+        },
+        {
+          "PNG": "A1204E",
+          "Textos y opciones identificados": "BH-Lisenhold, Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes, Diego Rojas, Administrador, Julio 2026, Registrar, Julio de 2026, Balance, Ingresos, Gastos, Ocupación, Exportaciones, Registrar gasto, Inmueble, Los Olivos · Dpto. 302, Categoría, Mantenimiento, Concepto, Cambio de empaque, Monto, S/ 80, Fecha, 8 jul 2026, Boleta.pdf, PDF · 240 KB, Guardar gasto, Cancelar",
+          "Botón (variante, alto lógico)": "Registrar (blue, 48), Registrar gasto (soft, 52), Guardar gasto (blue, 52), Cancelar (link, 46)",
+          "Tipos de bloque": "file, i",
+          "Botones": 4,
+          "Filas item": 5,
+          "Iconos": 38
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1204",
+          "Etiqueta": "Guardar gasto",
+          "PNG": "A1204M, A1204E",
+          "Anfitrión": "F069",
+          "Tratamiento sugerido": "Procesar en contexto",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1205",
+          "Flujos de 08": "A03.12, A09.09, A12.04, A12.05",
+          "Criterio de implementación": "Validar antes de proceder. Separar activación local, paso intermedio y envío efectivo"
+        },
+        {
+          "Vista": "A1204",
+          "Etiqueta": "Cancelar",
+          "PNG": "A1204M, A1204E",
+          "Anfitrión": "F069",
+          "Tratamiento sugerido": "Cerrar o conservar",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1205",
+          "Flujos de 08": "A03.12, A09.09, A12.04, A12.05",
+          "Criterio de implementación": "Respetar el alcance del diálogo y evitar perder cambios sin aviso"
+        },
+        {
+          "Vista": "A1204",
+          "Etiqueta": "Registrar",
+          "PNG": "A1204E",
+          "Anfitrión": "F069",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F006",
+          "Pasos desde la vista": "A1205",
+          "Flujos de 08": "A03.12, A09.09, A12.04, A12.05",
+          "Criterio de implementación": "Abrir selector de intención. Si hay borrador, ofrecer conservarlo"
+        },
+        {
+          "Vista": "A1204",
+          "Etiqueta": "Registrar gasto",
+          "PNG": "A1204E",
+          "Anfitrión": "F069",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A1205",
+          "Flujos de 08": "A03.12, A09.09, A12.04, A12.05",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A03.12",
+        "A09.09",
+        "A12.04",
+        "A12.05"
+      ]
+    },
+    {
+      "ID": "A1205",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Detalle del gasto",
+      "Estado o variante": "Gasto",
+      "Presentación": "Consulta o detalle",
+      "Fondo": "—",
+      "Función": "F069",
+      "Responsabilidad": "Registrar o eliminar gasto propio",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A09.09, A12.04, A12.05, A12.06",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1205M.png",
+        "docs/referencias/A12/A1205E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1205M",
+          "Formato": "Móvil",
+          "Vista": "Detalle del gasto",
+          "Botones y acciones directas": "Editar gasto, Eliminar gasto",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Ver solicitud 024, Boleta.pdf, @ChevronLeft, @FileText",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "Registrado",
+          "Avisos y errores": "Este gasto se descuenta del balance del propietario. No se cobra a Lucía.",
+          "Glifos identificados": "Wifi, ChevronLeft, FileText, Download, Wrench, ChevronRight, Info, Pencil",
+          "IDs de 06 y 07": "F069, U01, U02, U03, U04, U05, U06, U09, U10, U12, U26, U32, U45",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1205E",
+          "Formato": "Escritorio",
+          "Vista": "Detalle del gasto",
+          "Botones y acciones directas": "Registrar, Registrar gasto, Editar gasto, Eliminar gasto",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Balance, Ingresos, Gastos, Ocupación, Exportaciones, Ver solicitud 024, Boleta.pdf, @Search, @Bell, @FileText",
+          "Pestañas, navegación y contexto": "Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes",
+          "Estados y etiquetas": "Registrado",
+          "Avisos y errores": "Este gasto se descuenta del balance del propietario. No se cobra a Lucía.",
+          "Glifos identificados": "House, Building2, Calendar, Wallet, Wrench, MessageSquare, Layers, Users, CalendarDays, ChartColumn, Settings, Ellipsis, Search, Bell, ChevronDown, Plus, ChevronRight, Receipt, LayoutGrid, Download, FileText, Info, Pencil",
+          "IDs de 06 y 07": "F069, R01, R03, R04, U01, U02, U03, U04, U05, U06, U07, U08, U09, U10, U12, U26, U32, U44, U45",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1205",
+        "Título": "Detalle del gasto",
+        "Móvil": "Una columna",
+        "Escritorio": "Contexto y detalle",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "Registrar, Registrar gasto",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Mantener el contenido central y añadir contexto mediante composición.",
+        "PNG móvil": "A1205M",
+        "PNG escritorio": "A1205E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1205M",
+          "Textos y opciones identificados": "Detalle del gasto, Cambio de empaque, S/ 80, Registrado, Ubicación, Los Olivos · 302, Fecha, 8 jul 2026, Categoría, Mantenimiento, Boleta.pdf, PDF · 240 KB, Ver solicitud 024, Este gasto se descuenta del balance del, propietario. No se cobra a Lucía., Editar gasto, Eliminar gasto",
+          "Botón (variante, alto lógico)": "Editar gasto (blue, 52), Eliminar gasto (link, 46)",
+          "Tipos de bloque": "a, file, g, info, n, r",
+          "Botones": 2,
+          "Filas item": 1,
+          "Iconos": 8
+        },
+        {
+          "PNG": "A1205E",
+          "Textos y opciones identificados": "BH-Lisenhold, Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes, Diego Rojas, Administrador, Julio 2026, Registrar, Julio de 2026, Balance, Ingresos, Gastos, Ocupación, Exportaciones, Registrar gasto, Detalle del gasto, Cambio de empaque, S/ 80, Registrado, Ubicación, Los Olivos · 302, Fecha, 8 jul 2026, Categoría, Mantenimiento, Boleta.pdf, PDF · 240 KB, Ver solicitud 024, Este gasto se descuenta del balance del propietario. No se cobra a, Lucía., Editar gasto, Eliminar gasto",
+          "Botón (variante, alto lógico)": "Registrar (blue, 48), Registrar gasto (soft, 52), Editar gasto (blue, 52), Eliminar gasto (link, 46)",
+          "Tipos de bloque": "a, file, g, info, n, r",
+          "Botones": 4,
+          "Filas item": 6,
+          "Iconos": 33
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1205",
+          "Etiqueta": "Editar gasto",
+          "PNG": "A1205M, A1205E",
+          "Anfitrión": "F069",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A1203–1204, A1210",
+          "Flujos de 08": "A09.09, A12.04, A12.05, A12.06",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        },
+        {
+          "Vista": "A1205",
+          "Etiqueta": "Eliminar gasto",
+          "PNG": "A1205M, A1205E",
+          "Anfitrión": "F069",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A1203–1204, A1210",
+          "Flujos de 08": "A09.09, A12.04, A12.05, A12.06",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        },
+        {
+          "Vista": "A1205",
+          "Etiqueta": "Registrar",
+          "PNG": "A1205E",
+          "Anfitrión": "F069",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F006",
+          "Pasos desde la vista": "A1203–1204, A1210",
+          "Flujos de 08": "A09.09, A12.04, A12.05, A12.06",
+          "Criterio de implementación": "Abrir selector de intención. Si hay borrador, ofrecer conservarlo"
+        },
+        {
+          "Vista": "A1205",
+          "Etiqueta": "Registrar gasto",
+          "PNG": "A1205E",
+          "Anfitrión": "F069",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A1203–1204, A1210",
+          "Flujos de 08": "A09.09, A12.04, A12.05, A12.06",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A09.09",
+        "A12.04",
+        "A12.05",
+        "A12.06"
+      ]
+    },
+    {
+      "ID": "A1206",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Ocupación",
+      "Estado o variante": "Ocupacion",
+      "Presentación": "Consulta o detalle",
+      "Fondo": "—",
+      "Función": "F068",
+      "Responsabilidad": "Consultar balance, ocupación y movimientos",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A12.07",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1206M.png",
+        "docs/referencias/A12/A1206E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1206M",
+          "Formato": "Móvil",
+          "Vista": "Ocupación",
+          "Botones y acciones directas": "Ver disponibilidad, Exportar ocupación",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Espacios disponibles, Historial por espacio, @ChevronLeft",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "Wifi, ChevronLeft, House, ChevronRight, History, LayoutGrid",
+          "IDs de 06 y 07": "F068, R05, U01, U02, U03, U04, U05, U09, U29, U30, U45",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1206E",
+          "Formato": "Escritorio",
+          "Vista": "Ocupación",
+          "Botones y acciones directas": "Registrar, Registrar gasto, Ver disponibilidad, Exportar ocupación",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Balance, Ingresos, Gastos, Ocupación, Exportaciones, Espacios disponibles, Historial por espacio, @Search, @Bell",
+          "Pestañas, navegación y contexto": "Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "House, Building2, Calendar, Wallet, Wrench, MessageSquare, Layers, Users, CalendarDays, ChartColumn, Settings, Ellipsis, Search, Bell, ChevronDown, Plus, ChevronRight, Receipt, LayoutGrid, Download, History",
+          "IDs de 06 y 07": "F068, R01, R03, R04, R05, U01, U02, U03, U04, U05, U07, U08, U09, U29, U30, U44, U45",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1206",
+        "Título": "Ocupación",
+        "Móvil": "Una columna",
+        "Escritorio": "Contexto y detalle",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "Registrar, Registrar gasto",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Mantener el contenido central y añadir contexto mediante composición.",
+        "PNG móvil": "A1206M",
+        "PNG escritorio": "A1206E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1206M",
+          "Textos y opciones identificados": "Ocupación, 80%, 12 ocupados, 3 disponibles, Los Olivos · Surco, 5 de 5, Casa Grau · Barranco, 4 de 5, Las Palmeras · San Miguel, 3 de 5, Espacios disponibles, 3, Historial por espacio, Ver disponibilidad, Exportar ocupación",
+          "Botón (variante, alto lógico)": "Ver disponibilidad (blue, 52), Exportar ocupación (link, 46)",
+          "Tipos de bloque": "g, r, ratio, ring",
+          "Botones": 2,
+          "Filas item": 2,
+          "Iconos": 7
+        },
+        {
+          "PNG": "A1206E",
+          "Textos y opciones identificados": "BH-Lisenhold, Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes, Diego Rojas, Administrador, Julio 2026, Registrar, Julio de 2026, Balance, Ingresos, Gastos, Ocupación, Exportaciones, Registrar gasto, 80%, 12 ocupados, 3 disponibles, Los Olivos · Surco, 5 de 5, Casa Grau · Barranco, 4 de 5, Las Palmeras · San Miguel, 3 de 5, Espacios disponibles, 3, Historial por espacio, Ver disponibilidad, Exportar ocupación",
+          "Botón (variante, alto lógico)": "Registrar (blue, 48), Registrar gasto (soft, 52), Ver disponibilidad (blue, 52), Exportar ocupación (link, 46)",
+          "Tipos de bloque": "g, r, ratio, ring",
+          "Botones": 4,
+          "Filas item": 7,
+          "Iconos": 32
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1206",
+          "Etiqueta": "Ver disponibilidad",
+          "PNG": "A1206M, A1206E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Acceder a contexto",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A401",
+          "Flujos de 08": "A12.07",
+          "Criterio de implementación": "Usar un destino autorizado del recurso y preservar el origen"
+        },
+        {
+          "Vista": "A1206",
+          "Etiqueta": "Exportar ocupación",
+          "PNG": "A1206M, A1206E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F070",
+          "Pasos desde la vista": "A401",
+          "Flujos de 08": "A12.07",
+          "Criterio de implementación": "Fijar filtros y formato al crear informe"
+        },
+        {
+          "Vista": "A1206",
+          "Etiqueta": "Registrar",
+          "PNG": "A1206E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F006",
+          "Pasos desde la vista": "A401",
+          "Flujos de 08": "A12.07",
+          "Criterio de implementación": "Abrir selector de intención. Si hay borrador, ofrecer conservarlo"
+        },
+        {
+          "Vista": "A1206",
+          "Etiqueta": "Registrar gasto",
+          "PNG": "A1206E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A401",
+          "Flujos de 08": "A12.07",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A12.07"
+      ]
+    },
+    {
+      "ID": "A1207",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Exportar reporte",
+      "Estado o variante": "Exportar",
+      "Presentación": "Hoja / diálogo",
+      "Fondo": "A1201",
+      "Función": "F070",
+      "Responsabilidad": "Generar y descargar reporte",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A07.13, A12.08, A12.09",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1207M.png",
+        "docs/referencias/A12/A1207E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1207M",
+          "Formato": "Móvil",
+          "Vista": "Exportar reporte",
+          "Botones y acciones directas": "Generar reporte, Volver",
+          "Campos y selectores": "Ingresos (ChoiceRow), Gastos propios (ChoiceRow), Ocupación (ChoiceRow), PDF para compartir (ChoiceRow), Hoja de cálculo (.xlsx) (ChoiceRow)",
+          "Filas, menús y discos": "@X",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "X, ChartColumn, SquareCheck, FileText, CircleCheck, Table2, Circle, Download",
+          "IDs de 06 y 07": "F070, U01, U02, U03, U04, U05, U14, U22",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1207E",
+          "Formato": "Escritorio",
+          "Vista": "Exportar reporte",
+          "Botones y acciones directas": "Generar reporte, Volver",
+          "Campos y selectores": "Ingresos (ChoiceRow), Gastos propios (ChoiceRow), Ocupación (ChoiceRow), PDF para compartir (ChoiceRow), Hoja de cálculo (.xlsx) (ChoiceRow)",
+          "Filas, menús y discos": "@X",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "X, ChartColumn, SquareCheck, FileText, CircleCheck, Table2, Circle, Download",
+          "IDs de 06 y 07": "F070, U01, U02, U03, U04, U05, U14, U22",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1207",
+        "Título": "Exportar reporte",
+        "Móvil": "Hoja inferior",
+        "Escritorio": "Diálogo centrado",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "—",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Conservar formulario, foco y borrador al cambiar el contenedor.",
+        "PNG móvil": "A1207M",
+        "PNG escritorio": "A1207E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1207M",
+          "Textos y opciones identificados": "Exportar reporte, Julio de 2026, Todos los inmuebles, Contenido, Ingresos, S/ 12,600, Gastos propios, S/ 1,800, Ocupación, 80%, Formato, PDF para compartir, Hoja de cálculo (.xlsx), Generar reporte, Volver",
+          "Botón (variante, alto lógico)": "Generar reporte (blue, 52), Volver (link, 46)",
+          "Tipos de bloque": "b, choice, g, m, pick",
+          "Botones": 2,
+          "Filas item": 0,
+          "Iconos": 10
+        },
+        {
+          "PNG": "A1207E",
+          "Textos y opciones identificados": "Exportar reporte, Julio de 2026, Todos los inmuebles, Contenido, Ingresos, S/ 12,600, Gastos propios, S/ 1,800, Ocupación, 80%, Formato, PDF para compartir, Hoja de cálculo (.xlsx), Generar reporte, Volver",
+          "Botón (variante, alto lógico)": "Generar reporte (blue, 52), Volver (link, 46)",
+          "Tipos de bloque": "b, choice, g, m, pick",
+          "Botones": 2,
+          "Filas item": 0,
+          "Iconos": 10
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1207",
+          "Etiqueta": "Generar reporte",
+          "PNG": "A1207M, A1207E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F070",
+          "Pasos desde la vista": "A1208",
+          "Flujos de 08": "A07.13, A12.08, A12.09",
+          "Criterio de implementación": "Fijar filtros y formato al crear informe"
+        },
+        {
+          "Vista": "A1207",
+          "Etiqueta": "Volver",
+          "PNG": "A1207M, A1207E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Navegar",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1208",
+          "Flujos de 08": "A07.13, A12.08, A12.09",
+          "Criterio de implementación": "Resolver ruta por contexto. Recuperar filtros, selección y foco si se vuelve"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A07.13",
+        "A12.08",
+        "A12.09"
+      ]
+    },
+    {
+      "ID": "A1208",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Reporte generado",
+      "Estado o variante": "Listo",
+      "Presentación": "Estado",
+      "Fondo": "—",
+      "Función": "F070",
+      "Responsabilidad": "Generar y descargar reporte",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A12.08",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1208M.png",
+        "docs/referencias/A12/A1208E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1208M",
+          "Formato": "Móvil",
+          "Vista": "Reporte generado",
+          "Botones y acciones directas": "Ver vista previa, Descargar PDF, Volver al balance",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Balance-julio.pdf, Ver vista previa, @ChevronLeft, @FileText",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "Tu reporte está listo",
+          "Avisos y errores": "—",
+          "Glifos identificados": "Wifi, ChevronLeft, FileCheck, FileText, Eye, Download",
+          "IDs de 06 y 07": "F070, U01, U02, U03, U04, U05, U13, U26, U45",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1208E",
+          "Formato": "Escritorio",
+          "Vista": "Reporte generado",
+          "Botones y acciones directas": "Registrar, Registrar gasto, Ver vista previa, Descargar PDF, Volver al balance",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Balance, Ingresos, Gastos, Ocupación, Exportaciones, Balance-julio.pdf, Ver vista previa, @Search, @Bell, @FileText",
+          "Pestañas, navegación y contexto": "Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes",
+          "Estados y etiquetas": "Tu reporte está listo",
+          "Avisos y errores": "—",
+          "Glifos identificados": "House, Building2, Calendar, Wallet, Wrench, MessageSquare, Layers, Users, CalendarDays, ChartColumn, Settings, Ellipsis, Search, Bell, ChevronDown, Plus, ChevronRight, Receipt, LayoutGrid, Download, FileCheck, FileText, Eye",
+          "IDs de 06 y 07": "F070, R01, R03, R04, U01, U02, U03, U04, U05, U07, U08, U09, U13, U26, U44, U45",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1208",
+        "Título": "Reporte generado",
+        "Móvil": "Una columna",
+        "Escritorio": "Contexto y detalle",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "Registrar, Registrar gasto",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Mantener el contenido central y añadir contexto mediante composición.",
+        "PNG móvil": "A1208M",
+        "PNG escritorio": "A1208E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1208M",
+          "Textos y opciones identificados": "Reporte generado, Tu reporte está listo, Julio de 2026 · Tres inmuebles. El archivo incluye, totales sin datos de contacto., Balance-julio.pdf, PDF · 186 KB, Ver vista previa, Descargar PDF, Volver al balance",
+          "Botón (variante, alto lógico)": "Ver vista previa (soft, 46), Descargar PDF (blue, 52), Volver al balance (link, 46)",
+          "Tipos de bloque": "file, mini, state",
+          "Botones": 3,
+          "Filas item": 0,
+          "Iconos": 7
+        },
+        {
+          "PNG": "A1208E",
+          "Textos y opciones identificados": "BH-Lisenhold, Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes, Diego Rojas, Administrador, Julio 2026, Registrar, Julio de 2026, Balance, Ingresos, Gastos, Ocupación, Exportaciones, Registrar gasto, Reporte generado, Tu reporte está listo, Julio de 2026 · Tres inmuebles. El archivo incluye totales sin datos de, contacto., Balance-julio.pdf, PDF · 186 KB, Ver vista previa, Descargar PDF, Volver al balance",
+          "Botón (variante, alto lógico)": "Registrar (blue, 48), Registrar gasto (soft, 52), Ver vista previa (soft, 46), Descargar PDF (blue, 52), Volver al balance (link, 46)",
+          "Tipos de bloque": "file, mini, state",
+          "Botones": 5,
+          "Filas item": 5,
+          "Iconos": 32
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1208",
+          "Etiqueta": "Ver vista previa",
+          "PNG": "A1208M, A1208E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Acceder a contexto",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1212",
+          "Flujos de 08": "A12.08",
+          "Criterio de implementación": "Usar un destino autorizado del recurso y preservar el origen"
+        },
+        {
+          "Vista": "A1208",
+          "Etiqueta": "Descargar PDF",
+          "PNG": "A1208M, A1208E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Salida externa",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1212",
+          "Flujos de 08": "A12.08",
+          "Criterio de implementación": "Verificar permiso y disponibilidad. Anunciar solo el resultado comprobable"
+        },
+        {
+          "Vista": "A1208",
+          "Etiqueta": "Volver al balance",
+          "PNG": "A1208M, A1208E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Navegar",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1212",
+          "Flujos de 08": "A12.08",
+          "Criterio de implementación": "Resolver ruta por contexto. Recuperar filtros, selección y foco si se vuelve"
+        },
+        {
+          "Vista": "A1208",
+          "Etiqueta": "Registrar",
+          "PNG": "A1208E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F006",
+          "Pasos desde la vista": "A1212",
+          "Flujos de 08": "A12.08",
+          "Criterio de implementación": "Abrir selector de intención. Si hay borrador, ofrecer conservarlo"
+        },
+        {
+          "Vista": "A1208",
+          "Etiqueta": "Registrar gasto",
+          "PNG": "A1208E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A1212",
+          "Flujos de 08": "A12.08",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A12.08"
+      ]
+    },
+    {
+      "ID": "A1209",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Filtrar reporte",
+      "Estado o variante": "Filtros",
+      "Presentación": "Hoja / diálogo",
+      "Fondo": "A1201",
+      "Función": "F068",
+      "Responsabilidad": "Consultar balance, ocupación y movimientos",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A12.01",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1209M.png",
+        "docs/referencias/A12/A1209E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1209M",
+          "Formato": "Móvil",
+          "Vista": "Filtrar reporte",
+          "Botones y acciones directas": "Aplicar filtros, Restablecer",
+          "Campos y selectores": "Desde (Select), Hasta (Select), Los Olivos (ChoiceRow), Casa Grau (ChoiceRow), Las Palmeras (ChoiceRow)",
+          "Filas, menús y discos": "@X",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "X, Calendar, ChevronDown, SquareCheck",
+          "IDs de 06 y 07": "F068, U01, U02, U03, U04, U05, U14, U15, U17, U22, U47",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1209E",
+          "Formato": "Escritorio",
+          "Vista": "Filtrar reporte",
+          "Botones y acciones directas": "Aplicar filtros, Restablecer",
+          "Campos y selectores": "Desde (Select), Hasta (Select), Los Olivos (ChoiceRow), Casa Grau (ChoiceRow), Las Palmeras (ChoiceRow)",
+          "Filas, menús y discos": "@X",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "X, Calendar, ChevronDown, SquareCheck",
+          "IDs de 06 y 07": "F068, U01, U02, U03, U04, U05, U14, U15, U17, U22, U47",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1209",
+        "Título": "Filtrar reporte",
+        "Móvil": "Hoja inferior",
+        "Escritorio": "Diálogo centrado",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "—",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Conservar formulario, foco y borrador al cambiar el contenedor.",
+        "PNG móvil": "A1209M",
+        "PNG escritorio": "A1209E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1209M",
+          "Textos y opciones identificados": "Filtrar reporte, Desde, 1 jul 2026, Hasta, 31 jul 2026, Inmuebles, Los Olivos, Surco, Casa Grau, Barranco, Las Palmeras, San Miguel, Aplicar filtros, Restablecer",
+          "Botón (variante, alto lógico)": "Aplicar filtros (blue, 52), Restablecer (link, 46)",
+          "Tipos de bloque": "b, i, pick",
+          "Botones": 2,
+          "Filas item": 0,
+          "Iconos": 8
+        },
+        {
+          "PNG": "A1209E",
+          "Textos y opciones identificados": "Filtrar reporte, Desde, 1 jul 2026, Hasta, 31 jul 2026, Inmuebles, Los Olivos, Surco, Casa Grau, Barranco, Las Palmeras, San Miguel, Aplicar filtros, Restablecer",
+          "Botón (variante, alto lógico)": "Aplicar filtros (blue, 52), Restablecer (link, 46)",
+          "Tipos de bloque": "b, i, pick",
+          "Botones": 2,
+          "Filas item": 0,
+          "Iconos": 8
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1209",
+          "Etiqueta": "Aplicar filtros",
+          "PNG": "A1209M, A1209E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Consultar",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1201",
+          "Flujos de 08": "A12.01",
+          "Criterio de implementación": "Unificar filtros y descartar respuestas obsoletas"
+        },
+        {
+          "Vista": "A1209",
+          "Etiqueta": "Restablecer",
+          "PNG": "A1209M, A1209E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Según contexto",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1201",
+          "Flujos de 08": "A12.01",
+          "Criterio de implementación": "Distinguir cobrado, esperado y gasto por periodo"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A12.01"
+      ]
+    },
+    {
+      "ID": "A1210",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Eliminar gasto",
+      "Estado o variante": "Eliminar",
+      "Presentación": "Hoja / diálogo",
+      "Fondo": "A1205",
+      "Función": "F069",
+      "Responsabilidad": "Registrar o eliminar gasto propio",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A12.06",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1210M.png",
+        "docs/referencias/A12/A1210E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1210M",
+          "Formato": "Móvil",
+          "Vista": "Eliminar gasto",
+          "Botones y acciones directas": "Eliminar gasto, Cancelar",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "@X",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "X, Receipt, Trash2",
+          "IDs de 06 y 07": "F069, U01, U02, U03, U04, U05, U14, U33",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1210E",
+          "Formato": "Escritorio",
+          "Vista": "Eliminar gasto",
+          "Botones y acciones directas": "Eliminar gasto, Cancelar",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "@X",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "X, Receipt, Trash2",
+          "IDs de 06 y 07": "F069, U01, U02, U03, U04, U05, U14, U33",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1210",
+        "Título": "Eliminar gasto",
+        "Móvil": "Hoja inferior",
+        "Escritorio": "Diálogo centrado",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "—",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Conservar formulario, foco y borrador al cambiar el contenedor.",
+        "PNG móvil": "A1210M",
+        "PNG escritorio": "A1210E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1210M",
+          "Textos y opciones identificados": "Eliminar gasto, Cambio de empaque, Los Olivos · S/ 80, El gasto se quitará del balance. Se mantendrá el, historial de la reparación., Balance actualizado, S/ 10,880, Cancelar",
+          "Botón (variante, alto lógico)": "Eliminar gasto (red, 52), Cancelar (link, 46)",
+          "Tipos de bloque": "formula, g, m, p",
+          "Botones": 2,
+          "Filas item": 0,
+          "Iconos": 3
+        },
+        {
+          "PNG": "A1210E",
+          "Textos y opciones identificados": "Eliminar gasto, Cambio de empaque, Los Olivos · S/ 80, El gasto se quitará del balance. Se mantendrá el historial de la, reparación., Balance actualizado, S/ 10,880, Cancelar",
+          "Botón (variante, alto lógico)": "Eliminar gasto (red, 52), Cancelar (link, 46)",
+          "Tipos de bloque": "formula, g, m, p",
+          "Botones": 2,
+          "Filas item": 0,
+          "Iconos": 3
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1210",
+          "Etiqueta": "Eliminar gasto",
+          "PNG": "A1210M, A1210E",
+          "Anfitrión": "F069",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A1203",
+          "Flujos de 08": "A12.06",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        },
+        {
+          "Vista": "A1210",
+          "Etiqueta": "Cancelar",
+          "PNG": "A1210M, A1210E",
+          "Anfitrión": "F069",
+          "Tratamiento sugerido": "Cerrar o conservar",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1203",
+          "Flujos de 08": "A12.06",
+          "Criterio de implementación": "Respetar el alcance del diálogo y evitar perder cambios sin aviso"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A12.06"
+      ]
+    },
+    {
+      "ID": "A1211",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Movimientos",
+      "Estado o variante": "Movimientos",
+      "Presentación": "Consulta o detalle",
+      "Fondo": "—",
+      "Función": "F068",
+      "Responsabilidad": "Consultar balance, ocupación y movimientos",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A12.05",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1211M.png",
+        "docs/referencias/A12/A1211E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1211M",
+          "Formato": "Móvil",
+          "Vista": "Movimientos",
+          "Botones y acciones directas": "Registrar gasto, Exportar gastos",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Cambio de empaque, Pintura, Administración, Otros gastos, Reparación de techo, @ChevronLeft",
+          "Pestañas, navegación y contexto": "Todos, Mantenimiento, Otros",
+          "Estados y etiquetas": "Todos, Mantenimiento, Otros",
+          "Avisos y errores": "—",
+          "Glifos identificados": "Wifi, ChevronLeft, Wrench, ChevronRight, Paintbrush, Files, Receipt, Hammer, Plus",
+          "IDs de 06 y 07": "F068, U01, U02, U03, U04, U05, U06, U09, U24, U33, U45",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1211E",
+          "Formato": "Escritorio",
+          "Vista": "Movimientos",
+          "Botones y acciones directas": "Registrar, Registrar gasto, Exportar gastos",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Balance, Ingresos, Gastos, Ocupación, Exportaciones, Cambio de empaque, Pintura, Administración, Otros gastos, Reparación de techo, @Search, @Bell",
+          "Pestañas, navegación y contexto": "Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes, Todos, Mantenimiento, Otros",
+          "Estados y etiquetas": "Todos, Mantenimiento, Otros",
+          "Avisos y errores": "—",
+          "Glifos identificados": "House, Building2, Calendar, Wallet, Wrench, MessageSquare, Layers, Users, CalendarDays, ChartColumn, Settings, Ellipsis, Search, Bell, ChevronDown, Plus, ChevronRight, Receipt, LayoutGrid, Download, Paintbrush, Files, Hammer",
+          "IDs de 06 y 07": "F068, R01, R03, R04, U01, U02, U03, U04, U05, U06, U07, U08, U09, U24, U33, U44, U45",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1211",
+        "Título": "Movimientos",
+        "Móvil": "Una columna",
+        "Escritorio": "Contexto y detalle",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "Registrar",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Mantener el contenido central y añadir contexto mediante composición.",
+        "PNG móvil": "A1211M",
+        "PNG escritorio": "A1211E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1211M",
+          "Textos y opciones identificados": "Movimientos, Todos, Mantenimiento, Otros, Cambio de empaque, 8 jul · Los Olivos, S/ 80, Pintura, 6 jul · Casa Grau, S/ 350, Administración, 5 jul · Todos, S/ 500, Otros gastos, 4 jul · Las Palmeras, S/ 200, Reparación de techo, 2 jul · Las Palmeras, S/ 670, Julio de 2026, S/ 1,800, Registrar gasto, Exportar gastos",
+          "Botón (variante, alto lógico)": "Registrar gasto (blue, 52), Exportar gastos (link, 46)",
+          "Tipos de bloque": "chips, formula, g, r",
+          "Botones": 2,
+          "Filas item": 5,
+          "Iconos": 13
+        },
+        {
+          "PNG": "A1211E",
+          "Textos y opciones identificados": "BH-Lisenhold, Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes, Diego Rojas, Administrador, Julio 2026, Registrar, Julio de 2026, Balance, Ingresos, Gastos, Ocupación, Exportaciones, Registrar gasto, Movimientos, Todos, Mantenimiento, Otros, Cambio de empaque, 8 jul · Los Olivos, S/ 80, Pintura, 6 jul · Casa Grau, S/ 350, Administración, 5 jul · Todos, S/ 500, Otros gastos, 4 jul · Las Palmeras, S/ 200, Reparación de techo, 2 jul · Las Palmeras, S/ 670, S/ 1,800, Exportar gastos",
+          "Botón (variante, alto lógico)": "Registrar (blue, 48), Registrar gasto (soft, 52), Registrar gasto (blue, 52), Exportar gastos (link, 46)",
+          "Tipos de bloque": "chips, formula, g, r",
+          "Botones": 4,
+          "Filas item": 10,
+          "Iconos": 38
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1211",
+          "Etiqueta": "Registrar gasto",
+          "PNG": "A1211M, A1211E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A1205",
+          "Flujos de 08": "A12.05",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        },
+        {
+          "Vista": "A1211",
+          "Etiqueta": "Exportar gastos",
+          "PNG": "A1211M, A1211E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F070",
+          "Pasos desde la vista": "A1205",
+          "Flujos de 08": "A12.05",
+          "Criterio de implementación": "Fijar filtros y formato al crear informe"
+        },
+        {
+          "Vista": "A1211",
+          "Etiqueta": "Registrar",
+          "PNG": "A1211E",
+          "Anfitrión": "F068",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F006",
+          "Pasos desde la vista": "A1205",
+          "Flujos de 08": "A12.05",
+          "Criterio de implementación": "Abrir selector de intención. Si hay borrador, ofrecer conservarlo"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A12.05"
+      ]
+    },
+    {
+      "ID": "A1212",
+      "Perfil": "Administrador",
+      "Módulo": "Gastos y reportes",
+      "Título de referencia": "Vista previa",
+      "Estado o variante": "Reporte",
+      "Presentación": "Documento",
+      "Fondo": "—",
+      "Función": "F070",
+      "Responsabilidad": "Generar y descargar reporte",
+      "Ruta anfitriona": "/admin/reportes",
+      "Acceso previsto": "Administrador propietario",
+      "Flujos de 08": "A12.08, A12.09",
+      "Fase": "P9",
+      "referencias": [
+        "docs/referencias/A12/A1212M.png",
+        "docs/referencias/A12/A1212E.png"
+      ],
+      "controles": [
+        {
+          "PNG": "A1212M",
+          "Formato": "Móvil",
+          "Vista": "Vista previa",
+          "Botones y acciones directas": "Cambiar formato, Descargar reporte, Volver",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Cambiar formato, @ChevronLeft",
+          "Pestañas, navegación y contexto": "—",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "Wifi, ChevronLeft, FileSpreadsheet, Download",
+          "IDs de 06 y 07": "F070, U01, U02, U03, U04, U05, U27, U45",
+          "Evidencia": "Traza coincidente"
+        },
+        {
+          "PNG": "A1212E",
+          "Formato": "Escritorio",
+          "Vista": "Vista previa",
+          "Botones y acciones directas": "Registrar, Registrar gasto, Cambiar formato, Descargar reporte, Volver",
+          "Campos y selectores": "—",
+          "Filas, menús y discos": "Balance, Ingresos, Gastos, Ocupación, Exportaciones, Cambiar formato, @Search, @Bell",
+          "Pestañas, navegación y contexto": "Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes",
+          "Estados y etiquetas": "—",
+          "Avisos y errores": "—",
+          "Glifos identificados": "House, Building2, Calendar, Wallet, Wrench, MessageSquare, Layers, Users, CalendarDays, ChartColumn, Settings, Ellipsis, Search, Bell, ChevronDown, Plus, ChevronRight, Receipt, LayoutGrid, Download, FileSpreadsheet",
+          "IDs de 06 y 07": "F070, R01, R03, R04, U01, U02, U03, U04, U05, U07, U08, U09, U27, U44, U45",
+          "Evidencia": "Traza coincidente"
+        }
+      ],
+      "adaptacion": {
+        "ID": "A1212",
+        "Título": "Vista previa",
+        "Móvil": "Una columna",
+        "Escritorio": "Contexto y detalle",
+        "Botón solo en móvil": "—",
+        "Botón solo en escritorio": "Registrar, Registrar gasto",
+        "Campo solo en móvil": "—",
+        "Campo solo en escritorio": "—",
+        "Criterio de diseño": "Mantener el contenido central y añadir contexto mediante composición.",
+        "PNG móvil": "A1212M",
+        "PNG escritorio": "A1212E"
+      },
+      "detalle": [
+        {
+          "PNG": "A1212M",
+          "Textos y opciones identificados": "Vista previa, BH-Lisenhold, Balance mensual, Julio de 2026, Tres inmuebles · Lima, Perú, Ingresos, S/ 12,600, Gastos, S/ 1,800, Balance, S/ 10,800, Ocupación del 80% · 1 de 1, Cambiar formato, Descargar reporte, Volver",
+          "Botón (variante, alto lógico)": "Cambiar formato (soft, 46), Descargar reporte (blue, 52), Volver (link, 46)",
+          "Tipos de bloque": "doc, mini",
+          "Botones": 3,
+          "Filas item": 0,
+          "Iconos": 4
+        },
+        {
+          "PNG": "A1212E",
+          "Textos y opciones identificados": "BH-Lisenhold, Inicio, Inmuebles, Alquileres, Cobros, Servicios, Mensajes, Publicaciones, Inquilinos, Visitas, Reportes, Ajustes, Diego Rojas, Administrador, Julio 2026, Registrar, Julio de 2026, Balance, Ingresos, Gastos, Ocupación, Exportaciones, Registrar gasto, Vista previa, Balance mensual, Tres inmuebles · Lima, Perú, S/ 12,600, S/ 1,800, S/ 10,800, Ocupación del 80% · 1 de 1, Cambiar formato, Descargar reporte, Volver",
+          "Botón (variante, alto lógico)": "Registrar (blue, 48), Registrar gasto (soft, 52), Cambiar formato (soft, 46), Descargar reporte (blue, 52), Volver (link, 46)",
+          "Tipos de bloque": "doc, mini",
+          "Botones": 5,
+          "Filas item": 5,
+          "Iconos": 29
+        }
+      ],
+      "acciones": [
+        {
+          "Vista": "A1212",
+          "Etiqueta": "Cambiar formato",
+          "PNG": "A1212M, A1212E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Cambiar paso u opción",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1207",
+          "Flujos de 08": "A12.08, A12.09",
+          "Criterio de implementación": "Mantener datos válidos y distinguir revisión de confirmación"
+        },
+        {
+          "Vista": "A1212",
+          "Etiqueta": "Descargar reporte",
+          "PNG": "A1212M, A1212E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Salida externa",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1207",
+          "Flujos de 08": "A12.08, A12.09",
+          "Criterio de implementación": "Verificar permiso y disponibilidad. Anunciar solo el resultado comprobable"
+        },
+        {
+          "Vista": "A1212",
+          "Etiqueta": "Volver",
+          "PNG": "A1212M, A1212E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Navegar",
+          "Destino sugerido": "—",
+          "Pasos desde la vista": "A1207",
+          "Flujos de 08": "A12.08, A12.09",
+          "Criterio de implementación": "Resolver ruta por contexto. Recuperar filtros, selección y foco si se vuelve"
+        },
+        {
+          "Vista": "A1212",
+          "Etiqueta": "Registrar",
+          "PNG": "A1212E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F006",
+          "Pasos desde la vista": "A1207",
+          "Flujos de 08": "A12.08, A12.09",
+          "Criterio de implementación": "Abrir selector de intención. Si hay borrador, ofrecer conservarlo"
+        },
+        {
+          "Vista": "A1212",
+          "Etiqueta": "Registrar gasto",
+          "PNG": "A1212E",
+          "Anfitrión": "F070",
+          "Tratamiento sugerido": "Abrir operación",
+          "Destino sugerido": "F069",
+          "Pasos desde la vista": "A1207",
+          "Flujos de 08": "A12.08, A12.09",
+          "Criterio de implementación": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos"
+        }
+      ],
+      "mapa": "docs/referencias/A12/A-12-00.png",
+      "guia": "docs/referencias/guias/A-00-00.png",
+      "modulo": "A12",
+      "recorridos": [
+        "A12.08",
+        "A12.09"
+      ]
+    }
+  ],
+  "primera_necesidad": [
+    {
+      "ID": "F068",
+      "Componente": "PortfolioReport",
+      "Nivel": 4,
+      "Responsabilidad": "Consultar balance, ocupación y movimientos",
+      "Propiedades": "scope, resourceId, initialStep, onDone",
+      "Variantes": "Reportes, Ingresos, Gastos propios, Ocupación, Filtrar reporte, Movimientos",
+      "Tamaños propuestos": "Según contenedor",
+      "Estados": "Balance, Ingresos, Gastos, Ocupacion, Filtros, Movimientos",
+      "Composición": "Vista y modelo de reporte",
+      "Dependencias base": "Button, IconButton, PageHeader, ListRow, Metric",
+      "Adaptación": "Un estado por operación. Hoja y diálogo.",
+      "Accesibilidad": "Foco inicial, errores asociados y anuncio del resultado",
+      "Referencias visuales": "M A1201–1203, A1206, A1209, A1211\nE A1201–1203, A1206, A1209, A1211",
+      "Archivo propuesto": "src/features/report/portfolio-report/PortfolioReport.tsx"
+    },
+    {
+      "ID": "F069",
+      "Componente": "ManageExpense",
+      "Nivel": 4,
+      "Responsabilidad": "Registrar o eliminar gasto propio",
+      "Propiedades": "scope, resourceId, initialStep, onDone",
+      "Variantes": "Registrar gasto, Detalle del gasto, Eliminar gasto",
+      "Tamaños propuestos": "Según contenedor",
+      "Estados": "Registrar gasto, Gasto, Eliminar",
+      "Composición": "Vista y modelo de gasto",
+      "Dependencias base": "Button, IconButton, FileRow, PageHeader, ListRow",
+      "Adaptación": "Un estado por operación. Hoja y diálogo.",
+      "Accesibilidad": "Foco inicial, errores asociados y anuncio del resultado",
+      "Referencias visuales": "M A1204–1205, A1210\nE A1204–1205, A1210",
+      "Archivo propuesto": "src/features/report/manage-expense/ManageExpense.tsx"
+    },
+    {
+      "ID": "F070",
+      "Componente": "ExportReport",
+      "Nivel": 4,
+      "Responsabilidad": "Generar y descargar reporte",
+      "Propiedades": "scope, resourceId, initialStep, onDone",
+      "Variantes": "Exportar reporte, Reporte generado, Vista previa",
+      "Tamaños propuestos": "Según contenedor",
+      "Estados": "Exportar, Listo, Reporte",
+      "Composición": "Vista y modelo de reporte",
+      "Dependencias base": "Button, IconButton, PageHeader, Avatar, Image",
+      "Adaptación": "Un estado por operación. Hoja y diálogo.",
+      "Accesibilidad": "Foco inicial, errores asociados y anuncio del resultado",
+      "Referencias visuales": "M A1207–1208, A1212\nE A1207–1208, A1212",
+      "Archivo propuesto": "src/features/report/export-report/ExportReport.tsx"
+    }
+  ],
+  "operaciones": [
+    {
+      "ID": "F068",
+      "Funcionalidad": "PortfolioReport",
+      "Dominio": "report",
+      "Vistas propias": "A1201–1203, A1206, A1209, A1211",
+      "Orígenes en mapas": "A202, A304, A1205, A1210",
+      "Orígenes": 4,
+      "Salidas en mapas": "A401, A701–702, A1204–1205, A1207",
+      "Campos de referencia": "Desde, Hasta, Los Olivos, Casa Grau, Las Palmeras",
+      "Regla propuesta": "Distinguir cobrado, esperado y gasto por periodo",
+      "Respuesta propuesta": "Mantener filtros y mostrar periodos sin datos",
+      "Carpeta": "src/features/report/portfolio-report",
+      "Fase": "P9"
+    },
+    {
+      "ID": "F069",
+      "Funcionalidad": "ManageExpense",
+      "Dominio": "report",
+      "Vistas propias": "A1204–1205, A1210",
+      "Orígenes en mapas": "A203, A913, A1203, A1211",
+      "Orígenes": 4,
+      "Salidas en mapas": "A1203",
+      "Campos de referencia": "Inmueble, Categoría, Concepto, Monto, Fecha",
+      "Regla propuesta": "Monto, inmueble, concepto y fecha. Separar de gastos repartidos",
+      "Respuesta propuesta": "Pedir confirmación al eliminar y recalcular balance",
+      "Carpeta": "src/features/report/manage-expense",
+      "Fase": "P9"
+    },
+    {
+      "ID": "F070",
+      "Funcionalidad": "ExportReport",
+      "Dominio": "report",
+      "Vistas propias": "A1207–1208, A1212",
+      "Orígenes en mapas": "A717, A1201",
+      "Orígenes": 2,
+      "Salidas en mapas": "—",
+      "Campos de referencia": "Ingresos, Gastos propios, Ocupación, PDF para compartir, Hoja de cálculo",
+      "Regla propuesta": "Fijar filtros y formato al crear informe",
+      "Respuesta propuesta": "Permitir repetir descarga sin crear otro reporte",
+      "Carpeta": "src/features/report/export-report",
+      "Fase": "P9"
+    }
+  ],
+  "recorridos_que_cierran": [
+    "A02.06",
+    "A03.12",
+    "A07.13",
+    "A09.09",
+    "A12.01",
+    "A12.02",
+    "A12.03",
+    "A12.04",
+    "A12.05",
+    "A12.06",
+    "A12.07",
+    "A12.08",
+    "A12.09"
+  ]
+}

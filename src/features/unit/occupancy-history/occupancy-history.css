@@ -1,0 +1,71 @@
+.occupancy-history {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.occupancy-history > .bh-button:last-child {
+  margin-top: auto;
+}
+.occupancy-history h3 {
+  color: var(--sub);
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+.occupancy-history p {
+  color: var(--sub);
+  margin: 0.5rem 0;
+}
+.occupancy-history__context,
+.occupancy-history__summary {
+  background: var(--subtle);
+  border-radius: 1rem;
+}
+.occupancy-history__current {
+  background: var(--soft);
+  border-radius: 1rem;
+}
+.occupancy-history__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.occupancy-history__list li + li {
+  border-top: 1px solid var(--line);
+}
+.occupancy-history__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding: 1rem;
+}
+.occupancy-history__summary span,
+.occupancy-history__summary small {
+  color: var(--sub);
+}
+.occupancy-history__summary small {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+}
+.occupancy-history__facts {
+  margin: 0;
+}
+.occupancy-history__facts div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.occupancy-history__facts div:last-child {
+  border-bottom: 0;
+}
+.occupancy-history__facts dt {
+  color: var(--sub);
+}
+.occupancy-history__facts dd {
+  margin: 0;
+  font-weight: 600;
+}

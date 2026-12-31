@@ -1,0 +1,30 @@
+.visitor-settings {
+  max-width: 50rem;
+}
+.visitor-settings-fields {
+  display: grid;
+  gap: 0.75rem;
+}
+.visitor-settings-fields select {
+  padding: 0.8rem;
+  background: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+.visitor-preview {
+  padding: 1rem;
+  color: var(--ink);
+  background: var(--canvas);
+  border-radius: 1rem;
+}
+.visitor-preview .bh-image {
+  max-width: 24rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+.visitor-preferences-overlay a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

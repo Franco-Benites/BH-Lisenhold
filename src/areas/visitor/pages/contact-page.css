@@ -1,0 +1,64 @@
+.contact-layout {
+  display: grid;
+  gap: 2rem;
+  max-width: 100rem;
+  margin: 0 auto;
+  padding: 2rem;
+  align-items: start;
+}
+.contact-context .bh-image {
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+.contact-context p {
+  color: var(--sub);
+}
+.contact-context h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 1rem;
+}
+.contact-context-photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.contact-context-photos .bh-image {
+  border-radius: 0.75rem;
+}
+.visit-context-nav {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.visit-context-nav a {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--subtle);
+}
+@media (min-width: 60rem) {
+  .contact-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 59.999rem) {
+  .contact-context {
+    display: none;
+  }
+  .contact-layout {
+    padding: 1rem;
+  }
+  .contact-context--visit.has-photo {
+    display: block;
+    height: 11rem;
+    overflow: hidden;
+  }
+  .contact-context--visit.has-photo > :not(.bh-image) {
+    display: none;
+  }
+  .contact-context--visit.has-photo + .visit-demo {
+    position: relative;
+    margin-top: -5.5rem;
+  }
+}

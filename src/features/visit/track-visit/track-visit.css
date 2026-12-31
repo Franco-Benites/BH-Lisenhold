@@ -1,0 +1,45 @@
+.tracking-demo .bh-button {
+  margin-block: 0.3rem;
+}
+.tracking-demo > a {
+  display: block;
+  margin-block: 0.7rem;
+}
+.tracking-cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  margin-block: 1rem;
+}
+.tracking-cover strong {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1rem;
+  color: white;
+  background: linear-gradient(transparent, rgb(0 0 0 / 80%));
+}
+.tracking-steps {
+  display: grid;
+  gap: 0.75rem;
+  padding-inline-start: 1.5rem;
+}
+.tracking-steps span {
+  display: block;
+  color: var(--sub);
+}
+.tracking-overlay label {
+  display: block;
+  margin-block: 1rem 0.5rem;
+  font-weight: 700;
+}
+.tracking-overlay input,
+.tracking-overlay select,
+.tracking-overlay textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--subtle);
+  color: var(--ink);
+  font: inherit;
+}

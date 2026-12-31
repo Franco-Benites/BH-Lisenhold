@@ -1,0 +1,87 @@
+.contact-person {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.contact-visit-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.contact-visit-link strong {
+  flex: 1;
+}
+.contact-visit-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+.contact-primary-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  color: white;
+  background: var(--primary);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.contact-primary-link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+.contact-person h2,
+.contact-person p {
+  margin: 0;
+}
+.contact-person p {
+  color: var(--sub);
+}
+.contact-person-avatar {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--subtle);
+}
+.contact-note {
+  color: var(--sub);
+  background: var(--subtle);
+  border-radius: 0.8rem;
+  padding: 1rem;
+}
+.contact-alternative {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.contact-alternative h2,
+.contact-alternative p {
+  margin: 0;
+}
+.contact-overlay .bh-overlay-body label {
+  display: block;
+  margin-block: 1rem 0.5rem;
+  font-weight: 600;
+}
+.contact-overlay .bh-overlay-body textarea {
+  width: 100%;
+  padding: 0.8rem;
+  color: var(--ink);
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  font: inherit;
+  resize: vertical;
+}

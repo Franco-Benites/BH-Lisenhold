@@ -1,0 +1,121 @@
+@import 'tailwindcss' source(none);
+@import './primitives.css';
+@import './motion.css';
+@source "../../";
+@source "../../../stories";
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+[data-theme] {
+  color-scheme: var(--theme-scheme);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+[data-theme='light'].bh-high-contrast {
+  --ink: #000;
+  --sub: #222a37;
+  --line: #707c8a;
+  --primary: #004fae;
+  --link: #003c92;
+}
+[data-theme='dark'].bh-high-contrast {
+  --ink: #fff;
+  --sub: #f2f2f2;
+  --line: #b8bbc3;
+  --link: #c6e4ff;
+}
+.bh-large-controls {
+  --target-sm: 52px;
+  --target-md: 56px;
+  --target-lg: 62px;
+}
+.bh-large-controls
+  :is(button, input:not([type='checkbox'], [type='radio'], [type='range']), select) {
+  min-height: 56px;
+}
+.listing-photo-description {
+  display: none;
+}
+.bh-photo-descriptions .listing-photo-description {
+  display: block;
+}
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button:not(:disabled),
+select,
+a {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+button,
+textarea,
+input,
+select {
+  color: inherit;
+}
+button,
+a,
+label,
+p,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+}
+svg[data-icon] {
+  flex: none;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+[tabindex='-1']:focus {
+  outline: none;
+}
+::selection {
+  color: var(--ink);
+  background: var(--soft);
+}
+.bh-reduced-motion,
+.bh-reduced-motion::before,
+.bh-reduced-motion::after,
+.bh-reduced-motion *,
+.bh-reduced-motion *::before,
+.bh-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (forced-colors: active) {
+  button,
+  input,
+  a,
+  select {
+    border: 1px solid ButtonText !important;
+  }
+  [aria-pressed='true'],
+  [aria-current='page'] {
+    outline: 2px solid Highlight;
+  }
+}

@@ -1,0 +1,25 @@
+.bh-demo-file-sources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.bh-demo-file-sources button {
+  display: grid;
+  min-height: 5.5rem;
+  justify-items: center;
+  align-content: center;
+  gap: 0.4rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.bh-demo-file-sources button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.bh-demo-file-sources svg {
+  color: var(--link);
+}

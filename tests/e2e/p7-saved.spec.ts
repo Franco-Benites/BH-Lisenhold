@@ -1,0 +1,130 @@
+import { expect, test } from '@playwright/test'
+
+for (const width of [390, 1440]) {
+  test(`guardar, comparar y borrar selectivamente a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/catalogo')
+    await page.evaluate(() => localStorage.setItem('bh.test.unrelated', 'conservar'))
+    await page.getByRole('button', { name: 'Guardar Casa Grau' }).click()
+    await page.getByRole('button', { name: 'Guardar Minidepa de ejemplo' }).click()
+    await page.getByRole('link', { name: /Guardados/ }).click()
+    await expect(page.getByRole('heading', { name: 'Guardados' })).toBeVisible()
+    await page.getByRole('button', { name: 'Quitar Casa Grau de guardados' }).click()
+    const removal = page.getByRole('dialog', { name: 'Quitar de guardados' })
+    await expect(removal).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('button', { name: 'Quitar Casa Grau de guardados' })).toBeFocused()
+    await page.getByRole('button', { name: 'Quitar Casa Grau de guardados' }).click()
+    await removal.getByRole('button', { name: 'Quitar', exact: true }).click()
+    await expect(page.getByRole('status')).toContainText('Se quitó Casa Grau')
+    await expect(page.getByRole('button', { name: 'Deshacer' })).toBeFocused()
+    await page.getByRole('button', { name: 'Deshacer' }).click()
+    await expect(page.getByRole('heading', { name: 'Guardados' })).toBeFocused()
+    await page.getByRole('button', { name: 'Comparar espacios' }).click()
+    await page.getByLabel(/Casa Grau ·/).check()
+    await page.getByLabel(/Minidepa de ejemplo ·/).check()
+    await page.getByRole('button', { name: 'Comparar selección' }).click()
+    await expect(
+      page.getByRole('table', { name: 'Comparación de dos espacios de ejemplo' }),
+    ).toBeVisible()
+    await expect(page.getByRole('row', { name: /Alquiler mensual/ })).toContainText('1,800')
+    await page.getByRole('button', { name: 'Comparar gastos' }).click()
+    await expect(page.getByRole('heading', { name: 'Gastos de ingreso' })).toBeVisible()
+    await expect(page.getByRole('row', { name: /Ingreso de ejemplo/ })).toContainText('2,500')
+    await expect(page.getByRole('row', { name: /Garantía de ejemplo/ })).toContainText('1,250')
+    await expect(page.getByRole('row', { name: /Servicios de ejemplo/ })).toContainText(
+      'Agua compartida',
+    )
+    await page.getByRole('link', { name: 'Ver Minidepa de ejemplo' }).click()
+    await expect(page.getByRole('heading', { name: 'Minidepa de ejemplo', level: 1 })).toBeVisible()
+    await page.goBack()
+    await expect(page.getByRole('heading', { name: 'Guardados' })).toBeVisible()
+    await page.getByRole('button', { name: 'Compartir selección de ejemplo' }).click()
+    const share = page.getByRole('dialog', { name: 'Compartir selección' })
+    await share.getByLabel(/Casa Grau ·/).check()
+    await share.getByRole('button', { name: 'Ver selección' }).click()
+    const sharePreview = page.getByRole('dialog', { name: 'Selección de ejemplo' })
+    await expect(sharePreview).toContainText('No se ha enviado ni copiado')
+    await expect(sharePreview).not.toContainText('Minidepa')
+    await expect(sharePreview.getByRole('button', { name: 'Comparar selección' })).toHaveCount(0)
+    await sharePreview.getByRole('button', { name: 'Cambiar selección' }).click()
+    await share.getByLabel(/Minidepa de ejemplo ·/).check()
+    await share.getByRole('button', { name: 'Ver selección' }).click()
+    await expect(sharePreview).toContainText('Casa Grau')
+    await expect(sharePreview).toContainText('Minidepa de ejemplo')
+    await expect(sharePreview.getByText('Sin foto', { exact: true })).toBeVisible()
+    const beforeComparison = await page.evaluate(() =>
+      localStorage.getItem('bh.visitor.saved-examples'),
+    )
+    await sharePreview.getByRole('button', { name: 'Comparar selección' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(sharePreview).toHaveCount(0)
+    const compareHeading = page.getByRole('heading', { name: 'Comparar espacios', level: 1 })
+    await expect(compareHeading).toBeFocused()
+    await expect(page.getByRole('table')).toContainText('Casa Grau')
+    await expect(page.getByRole('table')).toContainText('Minidepa de ejemplo')
+    expect(await page.evaluate(() => localStorage.getItem('bh.visitor.saved-examples'))).toBe(
+      beforeComparison,
+    )
+    await page.getByRole('button', { name: 'Cambiar selección' }).click()
+    await page.getByRole('button', { name: 'Volver a guardados' }).click()
+    await page.getByRole('button', { name: 'Compartir selección de ejemplo' }).click()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('button', { name: 'Compartir selección de ejemplo' })).toBeFocused()
+    await page.getByRole('button', { name: 'Borrar guardados de ejemplo' }).click()
+    await page
+      .getByRole('dialog', { name: 'Borrar guardados de ejemplo' })
+      .getByRole('button', { name: 'Borrar guardados', exact: true })
+      .click()
+    await expect(page.getByText('Aún no tienes espacios guardados.')).toBeVisible()
+    expect(await page.evaluate(() => localStorage.getItem('bh.test.unrelated'))).toBe('conservar')
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    ).toBeTruthy()
+  })
+
+  test(`recuperar guardados vacíos y comparar los tres ejemplos a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/guardados')
+    await expect(page.getByText('Aún no tienes espacios guardados.')).toBeVisible()
+    await page.getByRole('link', { name: 'Ver catálogo' }).click()
+    await page.getByRole('link', { name: /Casa Grau · Departamento/ }).click()
+    await page.waitForLoadState('networkidle')
+    await page.getByRole('button', { name: 'Guardar', exact: true }).click()
+    const confirmation = page.getByRole('dialog', { name: 'Anuncio guardado' })
+    await expect(confirmation).toContainText('se guardó en este dispositivo')
+    await confirmation.getByRole('button', { name: 'Seguir explorando' }).click()
+    await expect(page.getByText('Guardado en este dispositivo.')).toBeVisible()
+    await page.getByRole('link', { name: 'Explorar espacios' }).click()
+    await page.waitForLoadState('networkidle')
+    await page.getByRole('button', { name: 'Explorar', exact: true }).click()
+    await expect(page.getByRole('dialog', { name: 'Explorar' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    expect(await page.locator('[role="dialog"] .catalog-recent-card').count()).toBe(0)
+    await page.getByRole('button', { name: 'Guardar Minidepa de ejemplo' }).click()
+    await page.getByRole('button', { name: 'Guardar Habitación de ejemplo' }).click()
+    await page.getByRole('link', { name: /Casa Grau · Departamento/ }).click()
+    await page.waitForLoadState('networkidle')
+    await page.getByRole('button', { name: 'Más detalles' }).click()
+    await page.getByRole('button', { name: 'Opciones del anuncio' }).click()
+    await page.getByRole('link', { name: 'Comparar espacios guardados' }).click()
+    for (const [first, second, destination] of [
+      ['Minidepa de ejemplo', 'Habitación de ejemplo', 'Habitación de ejemplo'],
+      ['Casa Grau', 'Habitación de ejemplo', 'Casa Grau'],
+    ]) {
+      await page.getByRole('button', { name: 'Comparar espacios' }).click()
+      await page.getByLabel(new RegExp(`${first} ·`)).check()
+      await page.getByLabel(new RegExp(`${second} ·`)).check()
+      await page.getByRole('button', { name: 'Comparar selección' }).click()
+      await expect(page.getByRole('table')).toContainText(first)
+      await expect(page.getByRole('table')).toContainText(second)
+      await page.getByRole('link', { name: `Ver ${destination}` }).click()
+      await expect(
+        page.getByRole('heading', { name: destination, exact: true, level: 1 }),
+      ).toBeVisible()
+      await page.goBack()
+      await expect(page.getByRole('heading', { name: 'Guardados' })).toBeVisible()
+    }
+  })
+}
